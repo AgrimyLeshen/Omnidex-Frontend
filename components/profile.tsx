@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
 
 
-export default function Profile({xp, name, backgroundPic}: Profil ) {
+export default function Profile({xp, name, profilePic}: Profil ) {
     return(
     <View style={style.wrapper}>
         <View style={style.progressContainer}>
@@ -22,7 +22,7 @@ export default function Profile({xp, name, backgroundPic}: Profil ) {
                 rotation={0}
             />
             <Image
-                source={backgroundPic}
+                source={profilePic}
                 style={style.picture}
             />
         </View>
