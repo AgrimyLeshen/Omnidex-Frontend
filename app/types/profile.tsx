@@ -3,5 +3,5 @@ export type Profil = {
     name: string
     profilePic: string
     id?: number
-
+    level?: number
 }

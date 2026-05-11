@@ -1,6 +1,8 @@
 import { Profil } from "@/app/types/profile";
+import { Fonts } from "@/constants/fonts";
 import { Image } from "expo-image";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { ThemedText } from "./themed-text";
 
 export default function FriendEntry({ profilePic, name, id }: Profil) {
     const picMap: Record<string, any> = {
@@ -13,8 +15,8 @@ export default function FriendEntry({ profilePic, name, id }: Profil) {
                 source={picMap[profilePic] ?? picMap["@/assets/images/FriendPic.gif"]}
             />
             <View style={styles.textContainer}>
-                <Text style={styles.nameStyle}>{name}</Text>
-                <Text style={styles.idStyle}>#{id}</Text>
+                <ThemedText style={styles.nameStyle}>{name}</ThemedText>
+                <ThemedText style={styles.idStyle}>#{id}</ThemedText>
             </View>
         </View>
     );
@@ -39,10 +41,11 @@ const styles = StyleSheet.create({
         height: 70,
         borderWidth: 2,
         borderRadius: 70 / 2,
-        objectFit: "cover"
+        objectFit: "cover",
+        borderColor: '#9292920'
     },
     nameStyle: {
-        fontWeight: "bold",
+        fontFamily: Fonts.semiBold,
         fontSize: 20,
     },
     idStyle: {

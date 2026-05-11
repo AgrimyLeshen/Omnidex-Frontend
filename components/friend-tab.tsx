@@ -1,16 +1,18 @@
 import { Profil } from "@/app/types/profile";
+import { Fonts } from "@/constants/fonts";
+import { ArrowRight } from 'lucide-react-native';
 import { useState } from "react";
 import {
     Image,
     Modal,
     ScrollView,
     StyleSheet,
-    Text,
     TouchableOpacity,
     View
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import FriendEntry from "./friend-entry";
+import { ThemedText } from "./themed-text";
 
 export default function FriendTab() {
     const [modalVisible, setModalVisible] = useState(false);
@@ -22,44 +24,41 @@ export default function FriendTab() {
 
     return (
         <View style={styles.wrapper}>
-
             <View style={styles.previewSection}>
-                <Text style={styles.sectionTitle}>Freunde</Text>
+                <ThemedText style={styles.sectionTitle}>Freunde</ThemedText>
 
                 <ScrollView
                     horizontal
                     showsHorizontalScrollIndicator={false}
                     style={styles.previewRow}
+                    contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
+                    
                 >
                     <View style={styles.rowContent}>
                         <View style={styles.avatarRow}>
                             {customData.slice(0, 4).map((friend: Profil) => (
-                                <Image
-                                    key={friend.id}
-                                    source={images[friend.profilePic] ?? images.FriendPic}
-                                    style={styles.avatar}
-                                />
+                                <View key={friend.id} style={styles.friendItem}>
+                                    <Image
+                                        key={friend.id}
+                                        source={images[friend.profilePic] ?? images.FriendPic}
+                                        style={styles.avatar}
+                                    />
+                                    <ThemedText>{friend.name}</ThemedText>
+                                </View>
                             ))}
-                            <TouchableOpacity
-                                style={styles.seeAllButton}
-                                onPress={() => setModalVisible(true)}
-                            >
-                                <Text style={styles.seeAllText}>Alle{'\n'}anzeigen</Text>
-                            </TouchableOpacity>
                         </View>
-                        <View style={styles.nameRow}>
-                            {customData.slice(0, 4).map((friend: Profil) => (
-                                <Text key={friend.id} style={styles.friendName} numberOfLines={1}>
-                                    {friend.name}
-                                </Text>
-                            ))}
 
-                            <View style={styles.namePlaceholder} />
-                        </View>
+                        <TouchableOpacity
+                            onPress={() => setModalVisible(true)} style={styles.seeAllRow}
+                        >
+                            <ThemedText style={styles.seeAllText}>Mehr <ArrowRight size={16} color="#888" /> </ThemedText>
+                            
+                        </TouchableOpacity>
+                           
                     </View>
                 </ScrollView>
-
             </View>
+
             <Modal
                 animationType="slide"
                 transparent
@@ -69,10 +68,10 @@ export default function FriendTab() {
                 <View style={styles.overlay}>
                     <SafeAreaView style={styles.modalContainer}>
                         <View style={styles.header}>
-                            <Text style={styles.title}>Freunde</Text>
+                            <ThemedText style={styles.title}>Freunde</ThemedText>
 
                             <TouchableOpacity onPress={() => setModalVisible(false)}>
-                                <Text style={styles.closeButton}>✕</Text>
+                                <ThemedText style={styles.closeButton}>✕</ThemedText>
                             </TouchableOpacity>
                         </View>
 
@@ -96,21 +95,30 @@ export default function FriendTab() {
 
 const styles = StyleSheet.create({
     wrapper: {
-        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        height:'auto',
+
     },
 
     previewSection: {
-        height: 130,
-        width: "100%",
+        width: "90%",
         padding: 10,
-        borderRadius: 10,
+        borderRadius: 16,
         backgroundColor: "#fff",
-        alignItems: "flex-start",
+        display:'flex',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 3 },
+        shadowOpacity: 0.2,
+        shadowRadius: 2,  
+        elevation: 3,
+        alignItems: 'center',
+        justifyContent: 'center'
     },
 
     sectionTitle: {
-        fontSize: 16,
-        fontWeight: "700",
+        fontSize: 18,
+        fontFamily: Fonts.semiBold,
         color: "#111",
         marginBottom: 10,
     },
@@ -119,11 +127,15 @@ const styles = StyleSheet.create({
         width: "100%",
     },
 
+    previewRowContent: {      
+        justifyContent: 'center',
+        alignItems: 'center',
+     },
+
     friendItem: {
         alignItems: "center",
-        marginRight: 12,
+        marginRight: 2,
     },
-
 
     overlay: {
         flex: 1,
@@ -149,7 +161,7 @@ const styles = StyleSheet.create({
 
     title: {
         fontSize: 20,
-        fontWeight: "700",
+        fontFamily: Fonts.semiBold
     },
 
     closeButton: {
@@ -159,25 +171,27 @@ const styles = StyleSheet.create({
     },
     rowContent: {
         flexDirection: "column",
+        width: '100%'
     },
 
     avatarRow: {
         flexDirection: "row",
-        alignItems: "center",
-        gap: 12,
+        alignItems:'center',
+        justifyContent:'center',
+        gap: 18, 
+        width: '100%' 
     },
 
-    nameRow: {
-        flexDirection: "row",
-        marginTop: 4,
-        gap: 12,
+    rowContainerStyle: {
+        alignItems:'center',
+        justifyContent:'center'
     },
 
     avatar: {
-        width: 52,
-        height: 52,
-        borderRadius: 26,
-        borderWidth: 1,
+        width: 60,
+        height: 60,
+        borderRadius: 40,
+        borderWidth: 2,
         backgroundColor: "#E5E7EB",
     },
 
@@ -188,23 +202,17 @@ const styles = StyleSheet.create({
         textAlign: "center",
     },
 
-    namePlaceholder: {
-        width: 52,    
-    },
-
-    seeAllButton: {
-        alignItems: "center",
-        justifyContent: "center",
-        width: 52,
-        height: 52,
-        borderRadius: 26,
-        backgroundColor: "#4A90E2",
-    },
-
     seeAllText: {
-        color: "#fff",
-        fontSize: 10,
-        fontWeight: "600",
-        textAlign: "center",    
+        color: '#000',
+        fontSize: 18,
+    },
+
+    seeAllRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginTop: 10, 
     }
+
+
 });
