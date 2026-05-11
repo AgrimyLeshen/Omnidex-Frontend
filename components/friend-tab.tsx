@@ -48,11 +48,8 @@ export default function FriendTab() {
                             ))}
                         </View>
 
-                        <TouchableOpacity
-                            onPress={() => setModalVisible(true)} style={styles.seeAllRow}
-                        >
+                        <TouchableOpacity onPress={() => setModalVisible(true)} style={styles.seeAllRow} >
                             <ThemedText style={styles.seeAllText}>Mehr <ArrowRight size={16} color="#888" /> </ThemedText>
-                            
                         </TouchableOpacity>
                            
                     </View>
