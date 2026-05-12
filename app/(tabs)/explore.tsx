@@ -1,5 +1,7 @@
-import FriendTab from "@/components/friend-tab";
-import Profile from "@/components/profile";
+import AchievementsEntry from "@/components/profile/achievements-entry";
+import AchievementsTab from "@/components/profile/achievements-tab";
+import FriendTab from "@/components/profile/friend-tab";
+import Profile from "@/components/profile/profile";
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -15,6 +17,18 @@ export default function TabTwoScreen() {
         />
       
         <FriendTab/>
+        <AchievementsEntry 
+          isDone={true} 
+          name="Goone 5 mal" 
+          xp={30} 
+          xpForAchievementDone={140}
+          xpForAchievement={60} 
+          icon='https://cdn-icons-png.flaticon.com/512/1375/1375106.png' />
+        
+        <AchievementsTab />
+        
+
+
       </View>
     </SafeAreaView>
   )
@@ -23,6 +37,8 @@ export default function TabTwoScreen() {
 const style = StyleSheet.create({
   placeholder: {
     paddingTop: 90,
-    gap: 15
+    gap: 15,
+    justifyContent: 'center',
+    alignItems: 'center'
   }
 })
