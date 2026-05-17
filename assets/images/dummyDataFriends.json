@@ -1,0 +1,62 @@
+[
+  {
+    "profilePic": "@/assets/images/FriendPic.gif",
+    "name": "Jürgen",
+    "id": 420420
+  },
+  {
+    "profilePic": "@/assets/images/FriendPic.gif",
+    "name": "Anna",
+    "id": 102938
+  },
+  {
+    "profilePic": "@/assets/images/FriendPic1.gif",
+    "name": "Max",
+    "id": 564738
+  },
+  {
+    "profilePic": "@/assets/images/FriendPic.gif",
+    "name": "Lisa",
+    "id": 847362
+  },
+  {
+    "profilePic": "@/assets/images/FriendPic.gif",
+    "name": "Tom",
+    "id": 192837
+  },
+  {
+    "profilePic": "@/assets/images/FriendPic.gif",
+    "name": "Sophie",
+    "id": 675849
+  },
+  {
+    "profilePic": "@/assets/images/FriendPic.gif",
+    "name": "David",
+    "id": 309485
+  },
+  {
+    "profilePic": "@/assets/images/FriendPic.gif",
+    "name": "Laura",
+    "id": 918273
+  },
+  {
+    "profilePic": "@/assets/images/FriendPic.gif",
+    "name": "Felix",
+    "id": 746281
+  },
+  {
+    "profilePic": "@/assets/images/FriendPic.gif",
+    "name": "Mia",
+    "id": 555111
+  },
+  {
+    "profilePic": "@/assets/images/FriendPic.gif",
+    "name": "Jonas",
+    "id": 888222
+  },
+  {
+    "profilePic": "@/assets/images/FriendPic.gif",
+    "name": "Lea",
+    "id": 333999
+  }
+]
