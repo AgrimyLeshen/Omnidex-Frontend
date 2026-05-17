@@ -2,7 +2,7 @@ import { Profil } from "@/app/types/profile";
 import { Fonts } from "@/constants/fonts";
 import { Image } from "expo-image";
 import { StyleSheet, View } from "react-native";
-import { ThemedText } from "./themed-text";
+import { ThemedText } from "../themed-text";
 
 export default function FriendEntry({ profilePic, name, id }: Profil) {
     const picMap: Record<string, any> = {

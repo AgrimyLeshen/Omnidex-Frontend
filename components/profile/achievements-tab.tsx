@@ -1,31 +1,20 @@
-import { Profil } from "@/app/types/profile";
+import { Achievements } from "@/app/types/achievement";
+import { achievementsData } from "@/constants/dummyDataAchievements";
 import { Fonts } from "@/constants/fonts";
-import { ArrowRight } from 'lucide-react-native';
+import { ArrowRight } from "lucide-react-native";
 import { useState } from "react";
-import {
-    Image,
-    Modal,
-    ScrollView,
-    StyleSheet,
-    TouchableOpacity,
-    View
-} from "react-native";
+import { Modal, ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import FriendEntry from "./friend-entry";
-import { ThemedText } from "./themed-text";
+import { ThemedText } from "../themed-text";
+import AchievementsEntry from "./achievements-entry";
+import AchievementsEntryPreview from "./achievements-entry-preview";
 
-export default function FriendTab() {
+function AchievementsTab() {
     const [modalVisible, setModalVisible] = useState(false);
-    const customData: Profil[] = require('@/assets/images/dummyDataFriends.json');
-
-    const images: Record<string, any> = {
-        FriendPic: require('@/assets/images/FriendPic.gif'),
-    };
-
-    return (
+    return(
         <View style={styles.wrapper}>
             <View style={styles.previewSection}>
-                <ThemedText style={styles.sectionTitle}>Freunde</ThemedText>
+                <ThemedText style={styles.sectionTitle}>Achievement</ThemedText>
 
                 <ScrollView
                     horizontal
@@ -36,56 +25,55 @@ export default function FriendTab() {
                 >
                     <View style={styles.rowContent}>
                         <View style={styles.avatarRow}>
-                            {customData.slice(0, 4).map((friend: Profil) => (
-                                <View key={friend.id} style={styles.friendItem}>
-                                    <Image
-                                        key={friend.id}
-                                        source={images[friend.profilePic] ?? images.FriendPic}
-                                        style={styles.avatar}
-                                    />
-                                    <ThemedText>{friend.name}</ThemedText>
-                                </View>
-                            ))}
-                        </View>
-
-                        <TouchableOpacity onPress={() => setModalVisible(true)} style={styles.seeAllRow} >
-                            <ThemedText style={styles.seeAllText}>Mehr <ArrowRight size={16} color="#888" /> </ThemedText>
-                        </TouchableOpacity>
-                           
-                    </View>
-                </ScrollView>
-            </View>
-
-            <Modal
-                animationType="slide"
-                transparent
-                visible={modalVisible}
-                onRequestClose={() => setModalVisible(false)}
-            >
-                <View style={styles.overlay}>
-                    <SafeAreaView style={styles.modalContainer}>
-                        <View style={styles.header}>
-                            <ThemedText style={styles.title}>Freunde</ThemedText>
-
-                            <TouchableOpacity onPress={() => setModalVisible(false)}>
-                                <ThemedText style={styles.closeButton}>✕</ThemedText>
-                            </TouchableOpacity>
-                        </View>
-
-                        <ScrollView>
-                            {customData.map((friend: Profil) => (
-                                <FriendEntry
-                                    key={friend.id}
-                                    name={friend.name}
-                                    id={friend.id}
-                                    profilePic={friend.profilePic}
+                            {achievementsData.slice(0, 4).map((achievement: Achievements, id: number) => (
+                                <AchievementsEntryPreview 
+                                    xpForAchievement={achievement.xpForAchievement} 
+                                    xp={achievement.xp} 
+                                    icon={achievement.icon} 
+                                    isDone={achievement.isDone}
                                 />
                             ))}
-                        </ScrollView>
-                    </SafeAreaView>
-                </View>
-            </Modal>
+                        </View>     
+                    </View>
+                </ScrollView>
 
+                <TouchableOpacity onPress={() => setModalVisible(true)} style={styles.seeAllRow} >
+                    <ThemedText style={styles.seeAllText}>Mehr <ArrowRight size={16} color="#888" /> </ThemedText>
+                </TouchableOpacity>
+
+                <Modal
+                    animationType="slide"
+                    transparent
+                    visible={modalVisible}
+                    onRequestClose={() => setModalVisible(false)}
+                >
+                    <View style={styles.overlay}>
+                        <SafeAreaView style={styles.modalContainer}>
+                            <View style={styles.header}>
+                                <ThemedText style={styles.title}>Achievements</ThemedText>
+
+                                <TouchableOpacity onPress={() => setModalVisible(false)}>
+                                    <ThemedText style={styles.closeButton}>✕</ThemedText>
+                                </TouchableOpacity>
+                            </View>
+
+                            <ScrollView>
+                                {achievementsData.map((achievement: Achievements, id: number) => (
+                                    <AchievementsEntry
+                                        key={id}
+                                        name={achievement.name}
+                                        isDone={achievement.isDone}
+                                        icon={achievement.icon}
+                                        xp={achievement.xp}
+                                        xpForAchievement={achievement.xpForAchievement}
+                                        xpForAchievementDone={achievement.xpForAchievementDone}
+                                    />
+                                ))}
+                            </ScrollView>
+                        </SafeAreaView>
+                    </View>
+                </Modal>                
+            </View>
         </View>
     );
 }
@@ -95,7 +83,6 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         height:'auto',
-
     },
 
     previewSection: {
@@ -201,7 +188,7 @@ const styles = StyleSheet.create({
 
     seeAllText: {
         color: '#000',
-        fontSize: 18,
+        fontFamily: Fonts.semiBold
     },
 
     seeAllRow: {
@@ -213,3 +200,5 @@ const styles = StyleSheet.create({
 
 
 });
+
+export default AchievementsTab;

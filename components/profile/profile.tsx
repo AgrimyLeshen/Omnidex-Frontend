@@ -4,7 +4,7 @@ import { Image } from 'expo-image';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AnimatedCircularProgress } from 'react-native-circular-progress';
-import { ThemedText } from './themed-text';
+import { ThemedText } from '../themed-text';
 
 
 export default function Profile({xp, name, profilePic, level}: Profil ) {
@@ -30,7 +30,6 @@ export default function Profile({xp, name, profilePic, level}: Profil ) {
         <ThemedText style={style.name} >{name}</ThemedText>
         <View>
             <ThemedText>Level {level}</ThemedText>
-            
         </View>
         
     </View>
@@ -54,6 +53,7 @@ const style = StyleSheet.create({
     name: {
         marginTop: 8,
         fontSize: 20,
-        fontFamily: Fonts.bold
+        fontFamily: Fonts.bold,
+        
     }
 });
