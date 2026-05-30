@@ -1,5 +1,6 @@
 
 import { Achievements } from "@/app/types/achievement";
+import { Profil } from "@/app/types/profile";
 
 export const achievementsData: Achievements[] = [
   {
@@ -67,3 +68,11 @@ export const achievementsData: Achievements[] = [
     xpForAchievementDone: 100
   }
 ];
+
+export const profileData: Profil = {
+  name: "MasterMind776",
+  profilePic: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjtHioeP3798yMa6QIJsA3piLZlDdOMuA17Q&s",
+  xp:44,
+  level: 43,
+  id:42
+}
