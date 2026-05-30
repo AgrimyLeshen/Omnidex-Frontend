@@ -1,59 +1,44 @@
-import { Card } from '@/components/card';
-import { ScrollView, StyleSheet } from 'react-native';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-
+import AchievementsEntry from "@/components/profile/achievements-entry";
+import AchievementsTab from "@/components/profile/achievements-tab";
+import FriendTab from "@/components/profile/friend-tab";
+import Profile from "@/components/profile/profile";
+import { StyleSheet, View } from 'react-native';
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function TabTwoScreen() {
   return (
-    <SafeAreaProvider>
-      <SafeAreaView>
-        <ScrollView>
-          <Card 
-            nameHeading='MysteriösesWesen' 
-            number='00001'
-            img="https://i.redd.it/the-among-us-with-big-lips-its-an-edited-version-of-the-v0-v19gmjw2poue1.png?width=720&format=png&auto=webp&s=7a0d8176fc9833e86a1c1eb0e378d7bd315908ba"
-            description='Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet'
-          />
-          <Card 
-            nameHeading='MysteriösesWesen' 
-            number='00001'
-            img="https://i.redd.it/the-among-us-with-big-lips-its-an-edited-version-of-the-v0-v19gmjw2poue1.png?width=720&format=png&auto=webp&s=7a0d8176fc9833e86a1c1eb0e378d7bd315908ba"
-            description='Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet'
-          />
-          <Card 
-            nameHeading='MysteriösesWesen' 
-            number='00001'
-            img="https://i.redd.it/the-among-us-with-big-lips-its-an-edited-version-of-the-v0-v19gmjw2poue1.png?width=720&format=png&auto=webp&s=7a0d8176fc9833e86a1c1eb0e378d7bd315908ba"
-            description='Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet'
-          />
-          <Card 
-            nameHeading='MysteriösesWesen' 
-            number='00001'
-            img="https://i.redd.it/the-among-us-with-big-lips-its-an-edited-version-of-the-v0-v19gmjw2poue1.png?width=720&format=png&auto=webp&s=7a0d8176fc9833e86a1c1eb0e378d7bd315908ba"
-             description='Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet'
-          />
-          <Card 
-            nameHeading='MysteriösesWesen' 
-            number='00001'
-            img="https://i.redd.it/the-among-us-with-big-lips-its-an-edited-version-of-the-v0-v19gmjw2poue1.png?width=720&format=png&auto=webp&s=7a0d8176fc9833e86a1c1eb0e378d7bd315908ba"
-             description='Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet'
-            
-          />
-        </ScrollView>
-      </SafeAreaView>
-    </SafeAreaProvider>
-  );
-}
+    <SafeAreaView>
+      <View style={style.placeholder}>
+        <Profile 
+          xp={50} 
+          profilePic={require('../../assets/images/PICA.jpg')}
+          name="xX_GOING_HARD_AF_Xx"
+          level={2}
+        />
+      
+        <FriendTab/>
+        <AchievementsEntry 
+          isDone={true} 
+          name="Goone 5 mal" 
+          xp={30} 
+          xpForAchievementDone={140}
+          xpForAchievement={60} 
+          icon='https://cdn-icons-png.flaticon.com/512/1375/1375106.png' />
+        
+        <AchievementsTab />
+        
 
-const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
-  },
-  titleContainer: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-});
+
+      </View>
+    </SafeAreaView>
+  )
+};
+
+const style = StyleSheet.create({
+  placeholder: {
+    paddingTop: 90,
+    gap: 15,
+    justifyContent: 'center',
+    alignItems: 'center'
+  }
+})

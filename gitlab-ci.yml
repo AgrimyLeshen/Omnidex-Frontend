@@ -1,0 +1,30 @@
+stages:
+ - build
+ - test
+
+build:
+ stage: build
+ image: node:latest
+ artifacts:
+ untracked: true
+ script:
+ - npm install
+# only:
+# - main
+# - dev
+
+unit-test:
+ image: node:latest
+ stage: test
+ dependencies:
+ - build
+ script:
+ - npm run test:ci
+ coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
+ artifacts:
+ paths:
+ - coverage/
+ when: always
+ reports:
+ junit:
+ - junit.xml
