@@ -28,7 +28,7 @@ function AchievementsTab() {
                             {achievementsData.slice(0, 4).map((achievement: Achievements, id: number) => (
                                 <AchievementsEntryPreview 
                                     xpForAchievement={achievement.xpForAchievement} 
-                                    xp={achievement.xp} 
+                                    xpUser={achievement.xpUser} 
                                     icon={achievement.icon} 
                                     isDone={achievement.isDone}
                                 />
@@ -64,9 +64,9 @@ function AchievementsTab() {
                                         name={achievement.name}
                                         isDone={achievement.isDone}
                                         icon={achievement.icon}
-                                        xp={achievement.xp}
+                                        xpUser={achievement.xpUser}
                                         xpForAchievement={achievement.xpForAchievement}
-                                        xpForAchievementDone={achievement.xpForAchievementDone}
+                                        xpForAchievementReward={achievement.xpForAchievementReward}
                                     />
                                 ))}
                             </ScrollView>

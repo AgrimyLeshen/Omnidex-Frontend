@@ -6,8 +6,12 @@ type ProgressBar = {
 }
 function ProgressBar({progress, isTaskDone}: ProgressBar) {
     return(
-        <View style={isTaskDone ? styles.isDone : styles.isNotDone}>
-            <View style={[isTaskDone ? styles.progressisDone : styles.progress, { width: `${(progress / 100) * 100}%`}]} />
+        <View
+          testID="progress-container"
+          style={isTaskDone ? styles.isDone : styles.isNotDone}>
+            <View 
+              testID="progress-bar"
+              style={[isTaskDone ? styles.progressisDone : styles.progress, { width: `${progress}%`}]} />
         </View>
     );
 }

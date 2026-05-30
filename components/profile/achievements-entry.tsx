@@ -6,7 +6,7 @@ import { ThemedText } from "../themed-text";
 import ProgressBar from "../ui/progressBar";
 
 
-function AchievementsEntry({name, icon, isDone, xp, xpForAchievement, xpForAchievementDone}:Achievements) {
+function AchievementsEntry({name, icon, isDone, xpUser, xpForAchievement, xpForAchievementReward}:Achievements) {
     return(
         <View style={styles.wrapper}>
             
@@ -18,15 +18,15 @@ function AchievementsEntry({name, icon, isDone, xp, xpForAchievement, xpForAchie
                 >
                 </Image>
                 <View>
-                    <ProgressBar progress={(xp / xpForAchievement) * 100} isTaskDone={isDone} />
-                    <ThemedText style={styles.xpForAchievements}>{xp}/{xpForAchievement}</ThemedText>
+                    <ProgressBar progress={(xpUser / xpForAchievement) * 100} isTaskDone={isDone} />
+                    <ThemedText style={styles.xpForAchievements}>{xpUser}/{xpForAchievement}</ThemedText>
                 </View>
                
             </View>
 
             <View style={styles.colStyles}>
                 <ThemedText>Aufgabe: {name}</ThemedText>
-                <ThemedText style={styles.xpReward}>+{xpForAchievementDone} EXP</ThemedText>
+                <ThemedText style={styles.xpReward}>+{xpForAchievementReward} EXP</ThemedText>
             </View>
         </View>
     )
