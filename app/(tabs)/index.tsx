@@ -20,10 +20,9 @@ export default function HomeScreen() {
           name = "Mint"
           id= {1}
           number='001'
-          category='Plants'
+          category='tiere'
           description='Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.'
           img='mint'
-          icon='plants'
         >
         </Card>
       </ThemedView>

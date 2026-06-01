@@ -1,11 +1,17 @@
 import { CollectionType } from "@/app/types/collection-header";
+import { CATEGORIES } from "@/constants/categories";
 import { StyleSheet, View } from 'react-native';
 import { ThemedText } from "../themed-text";
 
-export default function CollectionHeader({name, totalCards, color, icon: Icon}: CollectionType){
+export default function CollectionHeader({name, totalCards, icon: Icon, category}: CollectionType){
+
+  const theme = CATEGORIES[category];
+  
     return(
         <View style={styles.container}>
-            <ThemedText style={styles.name}>{name}</ThemedText>
+            <View style={styles.namebox}>
+              <ThemedText style={styles.name}>{name}</ThemedText>
+            </View>
             <View style={styles.counterContainer}>
                 <ThemedText style={styles.icon}>
                   <Icon width={22} height={22} />
@@ -18,14 +24,23 @@ export default function CollectionHeader({name, totalCards, color, icon: Icon}: 
 
 const styles = StyleSheet.create({
   container: {
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+
+  namebox: {
+    width: 340,
+    height: 50,
+    borderRadius: 28,
+    backgroundColor: '#ffffff',
+    justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 20,
   },
 
   name: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '700',
-    color: '#000',
+    color: '#000000'
   },
 
   counterContainer: {

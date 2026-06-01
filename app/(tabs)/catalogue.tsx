@@ -10,8 +10,8 @@ export default function Catalogue() {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator = {false}>
         <CollectionHeader
           name= "Collection"
-          color='black'
           totalCards={234}
+          category='pflanzen'
           icon= {CardCounter}
         />
         <CategoryGrid/>

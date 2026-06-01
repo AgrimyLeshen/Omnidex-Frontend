@@ -1,9 +1,14 @@
-import { CategoryType } from '@/app/types/category';
+import { CategoryButtonType } from '@/app/types/category-button';
+import { CATEGORIES } from "@/constants/categories";
 import { StyleSheet, View } from 'react-native';
 
-export default function CategoryButton({icon: Icon, color, name}: CategoryType) {
+export default function CategoryButton({category}: CategoryButtonType) {
+
+  const theme = CATEGORIES[category];
+    const Icon = theme.Icon;
+
     return (
-        <View style={[styles.button, {backgroundColor: color}]}>
+        <View style={[styles.button, {backgroundColor: theme.colors.primary}]}>
           <Icon width={64} height={64} />
         </View>
     );

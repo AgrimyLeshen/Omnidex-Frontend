@@ -1,13 +1,17 @@
 import { CardType } from "@/app/types/card";
+import { CATEGORIES } from "@/constants/categories";
 import { Fonts } from "@/constants/fonts";
 import { Image } from "expo-image";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { ThemedText } from "./themed-text";
 
-export function Card({ name, id, img, description, category, icon, number }: CardType) {
+export function Card({ name, id, img, description, category, number }: CardType) {
 const picMap: Record<string, any> = {
         "@/assets/images/plant.jpg": require("@/assets/images/plant.jpg"),
     };
+    const theme = CATEGORIES[category];
+    const Icon = theme.Icon;
+
 
     return (
         <TouchableOpacity
@@ -20,22 +24,26 @@ const picMap: Record<string, any> = {
                 contentFit="cover"
             />
 
-            <View style={styles.nameContainer}>
+            <View style={styles.header}>
     
-                <View style={styles.leftOverlay}>
+                <View style={styles.nameContainer}>
                     <ThemedText style={styles.textHeading}>{name}</ThemedText>
-
-                    <View style={styles.numberContainer}>
-                        <ThemedText style={styles.textNumber}>{number}</ThemedText>
-                    </View>
+                </View>
+                <View style={styles.numberContainer}>
+                    <ThemedText style={styles.textNumber}>{number}</ThemedText>
                 </View>
             </View>
 
+
             <View style={styles.iconContainer}>
-                <ThemedText>🍃</ThemedText>
+                <View style={[styles.iconBadge, { backgroundColor: theme.colors.primary }]}>
+                    <ThemedText>
+                        <Icon width={22} height={22} /> 
+                    </ThemedText>
+                </View>
             </View>
 
-            <View style={styles.descriptionContainer}>
+            <View style={[styles.descriptionContainer, { backgroundColor: theme.colors.primary }]}>
                 <View style={styles.descriptionBox}>
                     <ThemedText style={styles.textDescription}>
                         {description}
@@ -51,43 +59,43 @@ const styles = StyleSheet.create({
         position: "relative",
         width: 350,
         height: 536,
-        backgroundColor: "#ffffff",
+
+        backgroundColor: "#FFFFFF",
+
         borderRadius: 25,
-        margin: 10,
-        borderWidth: 8,
-        borderColor: "#ffffff",
+        borderWidth: 10,
+        borderColor: "#FFFFFF",
+
         overflow: "hidden",
 
-        shadowColor: "#000000",
+        shadowColor: "#000",
         shadowOffset: {
             width: 0,
-            height: 5,
+            height: 8,
         },
-        shadowOpacity: 0.2,
-        shadowRadius: 8,
+        shadowOpacity: 0.15,
+        shadowRadius: 12,
 
-        elevation: 6,
+        elevation: 8,
     },
 
     coverImage: {
         height: 364,
         width: 332,
-        borderBottomRightRadius: 6,
-        borderBottomLeftRadius: 6,
         borderTopLeftRadius: 12,
         borderTopRightRadius: 12
     },
 
-    nameContainer: {
+    header: {
         position: "absolute",
-        top: 15,
-        left: 15,
-        right: 15,
+        top: 5,
+        left: 5,
+        right: 5,
     },
 
     textHeading: {
         fontFamily: Fonts.semiBold,
-        fontSize: 32,
+        fontSize: 20,
         color: "#000000",
         textShadowColor: "#fff",
         textShadowOffset: { width: 0, height: 0},
@@ -102,44 +110,63 @@ const styles = StyleSheet.create({
         borderRadius: 15,
         paddingHorizontal: 12,
         paddingVertical: 4,
+        justifyContent: "center",
+        alignItems: "center"
     },
 
     textNumber: {
-        fontSize: 18,
+        fontFamily: Fonts.semiBold,
+        fontSize: 14,
         color: "#000000",
-        alignItems: "flex-start"
+        textAlign: "center",
     },
 
-    leftOverlay: {
-        flexDirection: "column",
+    nameContainer: {
+        width: 242,
+        height: 30,
         backgroundColor: "rgba(255,255,255,0.5)",
-        borderRadius: 15,
+        borderRadius: 18,
+        paddingLeft: 5,
+        justifyContent: "center",
     },
 
     iconContainer: {
         position: "absolute",
-        width: 55,
-        height: 55,
+        top: 5,
+        right: 5,
+        width: 46,
+        height: 46,
         borderRadius: 30,
         backgroundColor: "rgba(255,255,255,0.5)",
         justifyContent: "center",
         alignItems: "center",
     },
+    iconBadge: {
+        position: "absolute",
+        width: 40,
+        height: 40,
+        borderRadius: 30,
+        borderWidth: 2,
+        borderColor: "#FFFFFF",
+        justifyContent: "center",
+        alignItems: "center",
+    },
 
     descriptionContainer: {
-        backgroundColor: "#B9D83B",
-        padding: 16,
+    paddingHorizontal: 20,
+    paddingVertical: 18,
     },
 
     descriptionBox: {
-        backgroundColor: "#D8EAAE",
-        borderRadius: 15,
-        padding: 16,
-        minHeight: 140,
+        backgroundColor: "rgba(255,255,255,0.5)",
+        borderRadius: 18,
+        paddingHorizontal: 20,
+        paddingVertical: 18,
     },
 
     textDescription: {
-        fontSize: 16,
-        lineHeight: 24,
+        fontSize: 13,
+        lineHeight: 16,
+        color: "#000000",
     },
 });

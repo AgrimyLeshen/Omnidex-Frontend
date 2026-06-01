@@ -1,62 +1,35 @@
 import { StyleSheet, View } from 'react-native';
-import Butterfly from '../../assets/icons/Butterfly.svg';
-import Circuitry from '../../assets/icons/Circuitry.svg';
-import Diamond from '../../assets/icons/Diamond.svg';
-import Gears from '../../assets/icons/Gears.svg';
-import Hamburger from '../../assets/icons/Hamburger.svg';
-import Leaf from '../../assets/icons/Leaf.svg';
-import PawPrint from '../../assets/icons/PawPrint.svg';
-import QuestionMark from '../../assets/icons/QuestionMark.svg';
-import Shapes from '../../assets/icons/Shapes.svg';
 import CategoryButton from './category-button';
 
 export default function CategoryGrid(){
     return(
         <View style = {styles.container}>
             <CategoryButton
-                name = "Pflanzen"
-                color = "#81D244"
-                icon = {Leaf}
+                category='pflanzen'
             />
             <CategoryButton
-                name = "Tiere"
-                color = "#E96E35"
-                icon = {PawPrint}
+                category='tiere'
             />
             <CategoryButton
-                name = "Insekten"
-                color = "#CFDA4F"
-                icon = {Butterfly}
+                category='insekten'
             />
             <CategoryButton
-                name = "Nahrung"
-                color = "#DA5454"
-                icon = {Hamburger}
+                category='nahrung'
             />
             <CategoryButton
-                name = "Technik"
-                color = "#4C65D0"
-                icon = {Circuitry}
+                category='technik'
             />
             <CategoryButton
-                name = "Mechanik"
-                color = "#7B3D3E"
-                icon = {Gears}
+                category='mechanik'
             />
             <CategoryButton
-                name = "Gestein"
-                color = "#E17DCD"
-                icon = {Diamond}
+                category='gestein'
             />
             <CategoryButton
-                name = "Unbekannt"
-                color = "#B1B1B1"
-                icon = {QuestionMark}
+                category='unbekannt'
             />
             <CategoryButton
-                name = "Gegenstände"
-                color = "#8834AC"
-                icon = {Shapes}
+                category='gegenstände'
             />
         </View>
     )
