@@ -2,6 +2,7 @@ import CategoryGrid from '@/components/collection/category-grid';
 import CollectionHeader from '@/components/collection/collection-header';
 import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
+import CardCounter from "../../assets/icons/CardCounter.svg";
 
 export default function Catalogue() {
   return (
@@ -11,7 +12,7 @@ export default function Catalogue() {
           name= "Collection"
           color='black'
           totalCards={234}
-          icon='dfgh'
+          icon= {CardCounter}
         />
         <CategoryGrid/>
       </ScrollView>

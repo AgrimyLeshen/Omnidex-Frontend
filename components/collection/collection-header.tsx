@@ -2,12 +2,14 @@ import { CollectionType } from "@/app/types/collection-header";
 import { StyleSheet, View } from 'react-native';
 import { ThemedText } from "../themed-text";
 
-export default function CollectionHeader({name, totalCards, color, icon}: CollectionType){
+export default function CollectionHeader({name, totalCards, color, icon: Icon}: CollectionType){
     return(
         <View style={styles.container}>
             <ThemedText style={styles.name}>{name}</ThemedText>
             <View style={styles.counterContainer}>
-                <ThemedText style={styles.icon}>{icon}</ThemedText>
+                <ThemedText style={styles.icon}>
+                  <Icon width={22} height={22} />
+                </ThemedText>
                 <ThemedText style={styles.counterContainer}>{totalCards}</ThemedText>
             </View>
         </View>
