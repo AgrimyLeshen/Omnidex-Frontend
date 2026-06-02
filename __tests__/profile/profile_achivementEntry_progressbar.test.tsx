@@ -17,7 +17,6 @@ describe("progressbar", () => {
         );
 
         const container = getByTestId("progress-container");
-
         const style = container.props.style;
 
         const styleObj = Array.isArray(style)
@@ -33,7 +32,6 @@ describe("progressbar", () => {
         );
 
         const container = getByTestId("progress-container");
-
         const style = container.props.style;
 
         const styleObj = Array.isArray(style)
@@ -49,7 +47,6 @@ describe("progressbar", () => {
         );
 
         const bar = getByTestId("progress-bar");
-
         const style = bar.props.style;
 
         const styleObj = Array.isArray(style)
@@ -65,7 +62,6 @@ describe("progressbar", () => {
         );
 
         const bar = getByTestId("progress-bar");
-
         const style = bar.props.style;
 
         const styleObj = Array.isArray(style)
@@ -81,7 +77,6 @@ describe("progressbar", () => {
         );
 
         const bar = getByTestId("progress-bar");
-
         const style = bar.props.style;
 
         const styleObj = Array.isArray(style)

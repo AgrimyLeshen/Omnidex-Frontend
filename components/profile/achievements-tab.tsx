@@ -27,6 +27,7 @@ function AchievementsTab() {
                         <View style={styles.avatarRow}>
                             {achievementsData.slice(0, 4).map((achievement: Achievements, id: number) => (
                                 <AchievementsEntryPreview 
+                                    key={id}
                                     xpForAchievement={achievement.xpForAchievement} 
                                     xpUser={achievement.xpUser} 
                                     icon={achievement.icon} 
