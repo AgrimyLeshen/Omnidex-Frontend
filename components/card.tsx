@@ -6,7 +6,7 @@ import { useMemo } from "react";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { ThemedText } from "./themed-text";
 
-export function Card({ name, id, img, description, category, number, size = "full" }: CardType) {
+export function Card({ name, id, img, description, category, number, size = "full", onPress }: CardType) {
 const picMap: Record<string, any> = {
         "@/assets/images/plant.jpg": require("@/assets/images/plant.jpg"),
     };
@@ -20,43 +20,44 @@ const picMap: Record<string, any> = {
     );
 
     return (
-        <TouchableOpacity
-            style={styles.container}
-            activeOpacity={0.9}
-        >
-            <Image
-                style={styles.coverImage}
-                source={picMap[img] ?? picMap["@/assets/images/plant.jpg"]}
-                contentFit="cover"
-            />
+            <TouchableOpacity
+                style={styles.container}
+                activeOpacity={0.9}
+                onPress={onPress}
+            >
+                <Image
+                    style={styles.coverImage}
+                    source={picMap[img] ?? picMap["@/assets/images/plant.jpg"]}
+                    contentFit="cover"
+                />
 
-            <View style={styles.header}>
-    
-                <View style={styles.nameContainer}>
-                    <ThemedText style={styles.textHeading}>{name}</ThemedText>
+                <View style={styles.header}>
+        
+                    <View style={styles.nameContainer}>
+                        <ThemedText style={styles.textHeading}>{name}</ThemedText>
+                    </View>
+                    <View style={styles.numberContainer}>
+                        <ThemedText style={styles.textNumber}>{number}</ThemedText>
+                    </View>
                 </View>
-                <View style={styles.numberContainer}>
-                    <ThemedText style={styles.textNumber}>{number}</ThemedText>
-                </View>
-            </View>
 
 
-            <View style={styles.iconContainer}>
-                <View style={[styles.iconBadge, { backgroundColor: theme.colors.primary }]}>
-                    <ThemedText>
-                        <Icon width={22} height={22} /> 
-                    </ThemedText>
+                <View style={styles.iconContainer}>
+                    <View style={[styles.iconBadge, { backgroundColor: theme.colors.primary }]}>
+                        <ThemedText>
+                            <Icon width={22} height={22} /> 
+                        </ThemedText>
+                    </View>
                 </View>
-            </View>
 
-            <View style={[styles.descriptionContainer, { backgroundColor: theme.colors.primary }]}>
-                <View style={styles.descriptionBox}>
-                    <ThemedText style={styles.textDescription}>
-                        {description}
-                    </ThemedText>
+                <View style={[styles.descriptionContainer, { backgroundColor: theme.colors.primary }]}>
+                    <View style={styles.descriptionBox}>
+                        <ThemedText style={styles.textDescription}>
+                            {description}
+                        </ThemedText>
+                    </View>
                 </View>
-            </View>
-        </TouchableOpacity>
+            </TouchableOpacity>
     );
 }
 

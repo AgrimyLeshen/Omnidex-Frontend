@@ -22,6 +22,7 @@ export interface CategoryDefinition {
 export const CATEGORIES = {
   standard: {
     key: "standard",
+    name: "Collection",
     colors: {
       primary: "#BDCAD6",
       secondary: "#D8EAAE",

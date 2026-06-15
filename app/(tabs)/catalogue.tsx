@@ -1,11 +1,19 @@
+import { Card } from '@/components/card';
 import CardGrid from '@/components/collection/card-grid';
 import CategoryGrid from '@/components/collection/category-grid';
 import CollectionHeader from '@/components/collection/collection-header';
-import { ScrollView, StyleSheet } from 'react-native';
+import { useState } from 'react';
+import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import CardCounter from "../../assets/icons/CardCounter.svg";
+import { CardType } from '../types/card';
 
 export default function Catalogue() {
+
+  const [selectedCard, setselectedCard] = useState<CardType | null>(null);
+
+  //alle Karten fetchen und ins CardGrid laden
+
   return (
     <SafeAreaView style ={styles.container}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator = {false}>
@@ -16,8 +24,29 @@ export default function Catalogue() {
           icon= {CardCounter}
         />
         <CategoryGrid/>
-        <CardGrid/>
+        <CardGrid
+          onCardPress={setselectedCard}
+        />
       </ScrollView>
+      <Modal
+        visible={!!selectedCard}
+        transparent
+        animationType='fade'
+        onRequestClose={() => setselectedCard(null)}
+      >
+        <View style={styles.overlay}>
+          <Pressable
+            style={StyleSheet.absoluteFill}
+            onPress={() => setselectedCard(null)}
+          />
+          {selectedCard && (
+              <Card
+                  {...selectedCard}
+                  size="full"
+              />
+          )}
+        </View>
+      </Modal>
     </SafeAreaView>
   )
 };
@@ -40,5 +69,12 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     rowGap: 16,
+  },
+
+  overlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.5)",
+    justifyContent: "center",
+    alignItems: "center"
   },
 })

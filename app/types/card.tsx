@@ -1,4 +1,4 @@
-import { Category } from "./categories"
+import { Category } from "./categories";
 
 export type CardType = {
     name: string, 
@@ -8,4 +8,5 @@ export type CardType = {
     description: string,
     category: Category,
     size?: "full" | "grid"
+    onPress?: () => void;
 }
