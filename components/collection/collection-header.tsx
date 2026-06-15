@@ -9,7 +9,7 @@ export default function CollectionHeader({name, totalCards, icon: Icon, category
   
     return(
         <View style={styles.container}>
-            <View style={styles.namebox}>
+            <View style={[styles.namebox, {borderColor: theme.colors.primary}]}>
               <ThemedText style={styles.name}>{name}</ThemedText>
             </View>
             <View style={styles.counterContainer}>
@@ -33,6 +33,7 @@ const styles = StyleSheet.create({
     height: 50,
     borderRadius: 28,
     backgroundColor: '#ffffff',
+    borderWidth: 3,
     justifyContent: 'center',
     alignItems: 'center',
   },

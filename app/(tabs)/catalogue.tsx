@@ -1,3 +1,4 @@
+import CardGrid from '@/components/collection/card-grid';
 import CategoryGrid from '@/components/collection/category-grid';
 import CollectionHeader from '@/components/collection/collection-header';
 import { ScrollView, StyleSheet } from 'react-native';
@@ -11,10 +12,11 @@ export default function Catalogue() {
         <CollectionHeader
           name= "Collection"
           totalCards={234}
-          category='pflanzen'
+          category='standard'
           icon= {CardCounter}
         />
         <CategoryGrid/>
+        <CardGrid/>
       </ScrollView>
     </SafeAreaView>
   )
