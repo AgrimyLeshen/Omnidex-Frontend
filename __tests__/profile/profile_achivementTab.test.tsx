@@ -5,6 +5,15 @@ jest.mock('react-native-safe-area-context', () => {
     };
 });
 
+jest.mock('lucide-react-native', () => ({
+    ArrowRight: () => null,
+    X: () => {
+        const React = require('react');
+        const { Text } = require('react-native');
+        return React.createElement(Text, null, '✕');
+    },
+}));
+
 jest.mock('@/components/profile/achievements-entry', () => {
     const React = require('react');
     return jest.fn(() => null);
@@ -15,9 +24,7 @@ jest.mock('@/components/profile/achievements-entry-preview', () => {
     return jest.fn(() => null);
 });
 
-jest.mock('lucide-react-native', () => ({
-    ArrowRight: () => null,
-}));
+
 
 import AchievementsEntry from '@/components/profile/achievements-entry';
 import AchievementsEntryPreview from '@/components/profile/achievements-entry-preview';

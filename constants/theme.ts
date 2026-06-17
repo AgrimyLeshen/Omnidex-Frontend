@@ -18,7 +18,7 @@ export const Colors = {
     tabIconSelected: tintColorLight,
   },
   dark: {
-    text: '#ECEDEE',
+    text: '#000000',
     background: 'transparent',
     tint: tintColorDark,
     icon: '#9BA1A6',

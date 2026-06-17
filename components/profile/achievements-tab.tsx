@@ -1,7 +1,7 @@
 import { Achievements } from "@/app/types/achievement";
 import { achievementsData } from "@/constants/dummyDataAchievements";
 import { Fonts } from "@/constants/fonts";
-import { ArrowRight } from "lucide-react-native";
+import { ArrowRight, X } from "lucide-react-native";
 import { useState } from "react";
 import { Modal, ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -20,18 +20,15 @@ function AchievementsTab() {
                     horizontal
                     showsHorizontalScrollIndicator={false}
                     style={styles.previewRow}
-                    contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
+                    contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', paddingHorizontal: 10, }}
                     
                 >
                     <View style={styles.rowContent}>
-                        <View style={styles.avatarRow}>
+                        <View style={styles.achievementRow}>
                             {achievementsData.slice(0, 4).map((achievement: Achievements, id: number) => (
                                 <AchievementsEntryPreview 
                                     key={id}
-                                    xpForAchievement={achievement.xpForAchievement} 
-                                    xpUser={achievement.xpUser} 
-                                    icon={achievement.icon} 
-                                    isDone={achievement.isDone}
+                                    {...achievement}
                                 />
                             ))}
                         </View>     
@@ -53,8 +50,8 @@ function AchievementsTab() {
                             <View style={styles.header}>
                                 <ThemedText style={styles.title}>Achievements</ThemedText>
 
-                                <TouchableOpacity onPress={() => setModalVisible(false)}>
-                                    <ThemedText style={styles.closeButton}>✕</ThemedText>
+                                <TouchableOpacity onPress={() => setModalVisible(false)} testID="close-button">
+                                    <ThemedText style={styles.closeButton}> <X /> </ThemedText>
                                 </TouchableOpacity>
                             </View>
 
@@ -62,12 +59,7 @@ function AchievementsTab() {
                                 {achievementsData.map((achievement: Achievements, id: number) => (
                                     <AchievementsEntry
                                         key={id}
-                                        name={achievement.name}
-                                        isDone={achievement.isDone}
-                                        icon={achievement.icon}
-                                        xpUser={achievement.xpUser}
-                                        xpForAchievement={achievement.xpForAchievement}
-                                        xpForAchievementReward={achievement.xpForAchievementReward}
+                                        {...achievement}
                                     />
                                 ))}
                             </ScrollView>
@@ -83,12 +75,12 @@ const styles = StyleSheet.create({
     wrapper: {
         alignItems: 'center',
         justifyContent: 'center',
-        height:'auto',
+        paddingHorizontal: 16, 
     },
 
     previewSection: {
         width: "90%",
-        padding: 10,
+        marginBottom: 10,
         borderRadius: 16,
         backgroundColor: "#fff",
         display:'flex',
@@ -110,16 +102,6 @@ const styles = StyleSheet.create({
 
     previewRow: {
         width: "100%",
-    },
-
-    previewRowContent: {      
-        justifyContent: 'center',
-        alignItems: 'center',
-     },
-
-    friendItem: {
-        alignItems: "center",
-        marginRight: 2,
     },
 
     overlay: {
@@ -159,32 +141,17 @@ const styles = StyleSheet.create({
         width: '100%'
     },
 
-    avatarRow: {
+    achievementRow: {
         flexDirection: "row",
         alignItems:'center',
         justifyContent:'center',
-        gap: 18, 
+        gap: 6, 
         width: '100%' 
     },
 
     rowContainerStyle: {
         alignItems:'center',
         justifyContent:'center'
-    },
-
-    avatar: {
-        width: 60,
-        height: 60,
-        borderRadius: 40,
-        borderWidth: 2,
-        backgroundColor: "#E5E7EB",
-    },
-
-    friendName: {
-        fontSize: 11,
-        color: "#111",
-        width: 52,          
-        textAlign: "center",
     },
 
     seeAllText: {
@@ -198,8 +165,6 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         marginTop: 10, 
     }
-
-
 });
 
 export default AchievementsTab;
