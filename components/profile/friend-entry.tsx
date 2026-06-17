@@ -1,18 +1,15 @@
-import { Profil } from "@/app/types/profile";
+import { Friend } from "@/app/types/friend";
 import { Fonts } from "@/constants/fonts";
 import { Image } from "expo-image";
 import { StyleSheet, View } from "react-native";
 import { ThemedText } from "../themed-text";
 
-export default function FriendEntry({ profilePic, name, id }: Profil) {
-    const picMap: Record<string, any> = {
-        "@/assets/images/FriendPic.gif":  require('@/assets/images/FriendPic.gif'),
-    };
+export default function FriendEntry({ profilePic, name, id }: Friend) {
     return (
         <View style={styles.wrapper}>
             <Image
                 style={styles.profileImg}
-                source={picMap[profilePic] ?? picMap["@/assets/images/FriendPic.gif"]}
+                source={profilePic}
             />
             <View style={styles.textContainer}>
                 <ThemedText style={styles.nameStyle}>{name}</ThemedText>

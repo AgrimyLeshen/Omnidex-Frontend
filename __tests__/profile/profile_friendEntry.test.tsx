@@ -5,8 +5,6 @@ jest.mock('expo-image', () => {
     };
 });
 
-jest.mock('@/assets/images/FriendPic.gif', () => 'mocked-gif', { virtual: true });
-
 import FriendEntry from '@/components/profile/friend-entry';
 import { render } from '@testing-library/react-native';
 import { Image } from 'expo-image';
@@ -15,7 +13,7 @@ import React from 'react';
 const baseProps = {
     name: 'Simon',
     id: 1234,
-    profilePic: '@/assets/images/FriendPic.gif',
+    profilePic: 'mocked-gif',
     xp: 0,
     level: 1,
 };
@@ -25,7 +23,6 @@ describe('FriendEntry', () => {
         expect(() => render(<FriendEntry {...baseProps} />)).not.toThrow();
     });
 
-   
     test('displays the name correctly', () => {
         const { getByText } = render(<FriendEntry {...baseProps} />);
         expect(getByText(baseProps.name)).toBeTruthy();
@@ -46,24 +43,15 @@ describe('FriendEntry', () => {
         expect(getByText('#9999')).toBeTruthy();
     });
 
-
     test('renders an Image component', () => {
         const { UNSAFE_getAllByType } = render(<FriendEntry {...baseProps} />);
         const images = UNSAFE_getAllByType(Image);
         expect(images.length).toBeGreaterThan(0);
     });
 
-    test('uses fallback image for unknown profilePic', () => {
-        const { UNSAFE_getAllByType } = render(
-            <FriendEntry {...baseProps} profilePic="@/assets/images/unknown.gif" />
-        );
-        const images = UNSAFE_getAllByType(Image);
-        expect(images[0].props.source).toBe('mocked-gif');
-    });
-
     test('uses correct image for known profilePic', () => {
         const { UNSAFE_getAllByType } = render(
-            <FriendEntry {...baseProps} profilePic="@/assets/images/FriendPic.gif" />
+            <FriendEntry {...baseProps} profilePic="mocked-gif" />
         );
         const images = UNSAFE_getAllByType(Image);
         expect(images[0].props.source).toBe('mocked-gif');

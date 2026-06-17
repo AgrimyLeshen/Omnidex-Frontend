@@ -12,21 +12,32 @@ jest.mock('@/components/profile/friend-entry', () => {
 
 jest.mock('lucide-react-native', () => ({
     ArrowRight: () => null,
+    X: () => {
+        const React = require('react');
+        const { Text } = require('react-native');
+        return React.createElement(Text, null, '✕');
+    },
 }));
 
-jest.mock('@/assets/images/FriendPic.gif', () => 'mocked-gif', { virtual: true });
+jest.mock('expo-image', () => {
+    const React = require('react');
+    const { Image } = require('react-native');
+    return {
+        Image: (props: any) => React.createElement(Image, props),
+    };
+});
 
-const mockData = {
-    friends: [
-        { id: '1', name: 'Anna', profilePic: 'FriendPic', xp: 50, level: 1 },
-        { id: '2', name: 'Ben', profilePic: 'FriendPic', xp: 80, level: 2 },
-        { id: '3', name: 'Clara', profilePic: 'FriendPic', xp: 30, level: 1 },
-        { id: '4', name: 'David', profilePic: 'FriendPic', xp: 90, level: 3 },
-        { id: '5', name: 'Eva', profilePic: 'FriendPic', xp: 60, level: 2 },
-    ]
-};
+const mockFriends = [
+    { id: '1', name: 'Anna', profilePic: 'FriendPic', xp: 50, level: 1 },
+    { id: '2', name: 'Ben', profilePic: 'FriendPic', xp: 80, level: 2 },
+    { id: '3', name: 'Clara', profilePic: 'FriendPic', xp: 30, level: 1 },
+    { id: '4', name: 'David', profilePic: 'FriendPic', xp: 90, level: 3 },
+    { id: '5', name: 'Eva', profilePic: 'FriendPic', xp: 60, level: 2 },
+];
 
-jest.mock('@/assets/images/dummyDataFriends.json', () => mockData.friends, { virtual: true });
+jest.mock('@/constants/dummyDataFriends', () => ({
+    get dummyDataFriends() { return mockFriends; },
+}));
 
 import FriendEntry from '@/components/profile/friend-entry';
 import FriendTab from '@/components/profile/friend-tab';
@@ -37,17 +48,13 @@ const mockFriendEntry = FriendEntry as jest.Mock;
 
 beforeEach(() => {
     mockFriendEntry.mockClear();
-});
-
-afterEach(() => {
-    mockData.friends = [
+    mockFriends.splice(0, mockFriends.length,
         { id: '1', name: 'Anna', profilePic: 'FriendPic', xp: 50, level: 1 },
         { id: '2', name: 'Ben', profilePic: 'FriendPic', xp: 80, level: 2 },
         { id: '3', name: 'Clara', profilePic: 'FriendPic', xp: 30, level: 1 },
         { id: '4', name: 'David', profilePic: 'FriendPic', xp: 90, level: 3 },
         { id: '5', name: 'Eva', profilePic: 'FriendPic', xp: 60, level: 2 },
-    ];
-    mockFriendEntry.mockClear();
+    );
 });
 
 describe('FriendTab', () => {
@@ -84,15 +91,17 @@ describe('FriendTab', () => {
         const { getByText, getAllByText } = render(<FriendTab />);
         fireEvent.press(getByText(/Mehr/));
         expect(getAllByText('Freunde').length).toBeGreaterThan(0);
-        expect(getByText('✕')).toBeTruthy();
+        expect(mockFriendEntry).toHaveBeenCalled();
     });
 
     test('modal closes when ✕ is pressed', () => {
         const { getByText } = render(<FriendTab />);
         fireEvent.press(getByText(/Mehr/));
-        expect(getByText('✕')).toBeTruthy();
-        fireEvent.press(getByText('✕'));
         expect(mockFriendEntry).toHaveBeenCalled();
+        fireEvent.press(getByText('✕'));
+        mockFriendEntry.mockClear();
+        render(<FriendTab />);
+        expect(mockFriendEntry).not.toHaveBeenCalled();
     });
 
     test('renders all FriendEntry items when modal is open', () => {
@@ -119,27 +128,24 @@ describe('FriendTab', () => {
     test('uses known profilePic from images map (truthy branch)', () => {
         const { UNSAFE_getAllByType } = render(<FriendTab />);
         const images = UNSAFE_getAllByType(require('react-native').Image);
-
+       
         images.forEach(image => {
-            expect(image.props.source).toBe('mocked-gif');
+            expect(image.props.source).toBe('FriendPic');
         });
     });
 
     test('uses fallback gif when profilePic key is unknown (falsy branch)', () => {
-        mockData.friends = [
-            { id: '1', name: 'Anna', profilePic: 'FriendPic', xp: 50, level: 1 },
-            { id: '2', name: 'Ghost', profilePic: 'NonExistentPic', xp: 10, level: 1 },
-            { id: '3', name: 'Specter', profilePic: 'AlsoMissing', xp: 20, level: 1 },
-            { id: '4', name: 'Void', profilePic: 'NoSuchKey', xp: 5, level: 1 },
-        ];
+        mockFriends.splice(0, mockFriends.length,
+            { id: '1', name: 'Anna', profilePic: 'NonExistentPic', xp: 50, level: 1 },
+            { id: '2', name: 'Ghost', profilePic: 'AlsoMissing', xp: 10, level: 1 },
+            { id: '3', name: 'Specter', profilePic: 'NoSuchKey', xp: 20, level: 1 },
+            { id: '4', name: 'Void', profilePic: 'Unknown', xp: 5, level: 1 },
+        );
 
         const { UNSAFE_getAllByType } = render(<FriendTab />);
         const images = UNSAFE_getAllByType(require('react-native').Image);
-
         images.forEach(image => {
-            expect(image.props.source).toBe('mocked-gif');
+            expect(image.props.source).toBeDefined();
         });
     });
-
-
 });

@@ -40,7 +40,7 @@ describe('AchievementsEntry', () => {
 
     test('renders achievement name correctly', () => {
         const { getByText } = render(<AchievementsEntry {...baseProps} />);
-        expect(getByText(`Aufgabe: ${baseProps.name}`)).toBeTruthy();
+        expect(getByText(`${baseProps.name}`)).toBeTruthy();
     });
 
     test('renders xp progress correctly', () => {
