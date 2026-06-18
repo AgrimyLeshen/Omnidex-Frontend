@@ -2,13 +2,15 @@ import AchievementsEntry from "@/components/profile/achievements-entry";
 import AchievementsTab from "@/components/profile/achievements-tab";
 import FriendTab from "@/components/profile/friend-tab";
 import Profile from "@/components/profile/profile";
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
+
 
 export default function TabTwoScreen() {
   return (
-    <SafeAreaView>
-      <View style={style.placeholder}>
+    <SafeAreaView style={{ flex: 1 }}>
+      <ScrollView contentContainerStyle={style.placeholder}>
+        
         <Profile 
           xp={50} 
           profilePic={require('../../assets/images/PICA.jpg')}
@@ -16,29 +18,29 @@ export default function TabTwoScreen() {
           level={2}
         />
       
-        <FriendTab/>
+        <FriendTab />
+
         <AchievementsEntry 
           isDone={true} 
           name="Goone 5 mal" 
-          xp={30} 
-          xpForAchievementDone={140}
-          xpForAchievement={60} 
-          icon='https://cdn-icons-png.flaticon.com/512/1375/1375106.png' />
+          xpUser={20}
+          xpForAchievement={100}
+          xpForAchievementReward={200}
+          icon='https://cdn-icons-png.flaticon.com/512/1375/1375106.png'
+        />
         
         <AchievementsTab />
-        
 
-
-      </View>
+      </ScrollView>
     </SafeAreaView>
-  )
-};
-
+  );
+}
 const style = StyleSheet.create({
   placeholder: {
     paddingTop: 90,
     gap: 15,
     justifyContent: 'center',
-    alignItems: 'center'
+    marginHorizontal: 16,
+    alignItems: 'center',
   }
 })
