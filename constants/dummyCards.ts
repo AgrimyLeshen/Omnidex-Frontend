@@ -1,0 +1,45 @@
+import { CardType } from "@/app/types/card";
+
+
+export const cards: CardType[] = [
+  {
+    id: 1,
+    name: "Rittersporn",
+    number: "001",
+    category: "technik",
+    img: "@/assets/images/plant.jpg",
+    description: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+  },
+  {
+    id: 2,
+    name: "Lavendel",
+    number: "002",
+    category: "pflanzen",
+    img: "@/assets/images/plant.jpg",
+    description: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+  },
+  {
+    id: 3,
+    name: "Rose",
+    number: "003",
+    category: "gestein",
+    img: "@/assets/images/plant.jpg",
+    description: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+  },
+  {
+    id: 4,
+    name: "Tulpe",
+    number: "004",
+    category: "tiere",
+    img: "@/assets/images/plant.jpg",
+    description: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+  },
+  {
+    id: 5,
+    name: "Lilie",
+    number: "005",
+    category: "pflanzen",
+    img: "@/assets/images/plant.jpg",
+    description: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+  },
+];
