@@ -1,11 +1,13 @@
+import Trash from '@/assets/icons/Trash.svg';
 import { Card } from '@/components/card';
 import CardGrid from '@/components/collection/card-grid';
 import CategoryGrid from '@/components/collection/category-grid';
 import CollectionHeader from '@/components/collection/collection-header';
+import DeleteButton from '@/components/delete-button';
 import EditButton from '@/components/edit-button';
 import { cards as initialCards } from "@/constants/dummyCards";
 import { useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import CardCounter from "../../assets/icons/CardCounter.svg";
 import { CardType } from '../types/card';
@@ -30,6 +32,25 @@ export default function Catalogue() {
       setCards(prev => prev.map(card => card.id === editedCard.id ? editedCard : card));
     }
     setIsEditMode(prev => !prev);
+  };
+
+  const handleDeletePress = () => {
+    if (!editedCard) return;
+    Alert.alert('Karte löschen', `Möchtest du "${editedCard.name}" wirklich löschen?`,
+      [
+        {
+          text: 'Abbrechen',
+          style: 'cancel',
+        },
+        {
+          text: 'Löschen',
+          style: 'destructive',
+          onPress: () => {setCards(prev => prev.filter(card => card.id !== editedCard.id));
+            closeModal();
+          },
+        },
+      ]
+    );
   };
 
   //alle Karten fetchen und ins CardGrid laden
@@ -62,18 +83,28 @@ export default function Catalogue() {
           />
           {editedCard && (
             <>
-              <View style={styles.editContainer}>
-                <EditButton
+              <View style={styles.cardWrapper}>
+                <View style={styles.editContainer}>
+                  <EditButton
+                    isEditMode={isEditMode}
+                    onPress={handleEditPress}
+                  />
+                </View>
+                <Card
+                  {...editedCard}
+                  size="full"
                   isEditMode={isEditMode}
-                  onPress={handleEditPress}
+                  onCategoryChange={(newCategory) => setEditedCard( prev => prev? {...prev, category: newCategory,}: null)}
                 />
+                {isEditMode && (
+                  <View style={styles.deleteContainer}>
+                    <DeleteButton
+                      Icon={Trash}
+                      handlePress={handleDeletePress}
+                    />
+                  </View>
+                )}
               </View>
-              <Card
-                {...editedCard}
-                size="full"
-                isEditMode={isEditMode}
-                onCategoryChange={(newCategory) => setEditedCard( prev => prev? {...prev, category: newCategory,}: null)}
-              />
             </>
           )}
         </View>
@@ -108,11 +139,16 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  editContainer: {
-    position: 'absolute',
-    top: 110,
-    right: 30,
-    zIndex: 1000,
-    elevation: 1000
+  cardWrapper: {
+    alignItems: "center"
   },
+
+  editContainer: {
+    alignSelf: "flex-end",
+    margin: 12
+  },
+
+  deleteContainer: {
+    marginTop: 12
+  }
 })
