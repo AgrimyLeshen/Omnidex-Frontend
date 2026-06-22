@@ -1,14 +1,14 @@
 import { CardType } from "@/app/types/card";
-import { cards } from "@/constants/dummyCards";
 import { FlatList, View } from "react-native";
 import { Card } from "../card";
 
 
 type CardGridType = {
+  cards: CardType[];
   onCardPress: (card: CardType) => void;
 }
 
-export default function CardGrid({onCardPress}: CardGridType) {
+export default function CardGrid({cards, onCardPress}: CardGridType) {
   return (
     <FlatList
       data={cards}

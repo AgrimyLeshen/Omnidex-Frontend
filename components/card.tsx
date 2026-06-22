@@ -1,4 +1,5 @@
 import { CardType } from "@/app/types/card";
+import { Category } from "@/app/types/categories";
 import { CATEGORIES } from "@/constants/categories";
 import { Fonts } from "@/constants/fonts";
 import { Image } from "expo-image";
@@ -6,7 +7,7 @@ import { useMemo } from "react";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { ThemedText } from "./themed-text";
 
-export function Card({ name, id, img, description, category, number, size = "full", onPress }: CardType) {
+export function Card({ name, id, img, description, category, number, size = "full", onPress, isEditMode = false, onCategoryChange }: CardType) {
 const picMap: Record<string, any> = {
         "@/assets/images/plant.jpg": require("@/assets/images/plant.jpg"),
     };
@@ -50,6 +51,22 @@ const picMap: Record<string, any> = {
                     </View>
                 </View>
 
+                {isEditMode && (
+                    <View style={styles.categorySelector}>
+                        {Object.keys(CATEGORIES).filter((cat) => cat !== "standard").map((cat) => (
+                            <TouchableOpacity
+                                key={cat}
+                                style={styles.categoryButton}
+                                onPress={() =>onCategoryChange?.(cat as Category)}
+                            >
+                                <ThemedText>
+                                    {CATEGORIES[cat as Category].name}
+                                </ThemedText>
+                            </TouchableOpacity>
+                        ))}
+                    </View>
+                )}
+
                 <View style={[styles.descriptionContainer, { backgroundColor: theme.colors.primary }]}>
                     <View style={styles.descriptionBox}>
                         <ThemedText style={styles.textDescription}>
@@ -76,7 +93,7 @@ const createStyles = (scale: number) => {
             borderWidth: s(10),
             borderColor: "#FFFFFF",
 
-            overflow: "hidden",
+            overflow: "visible",
 
             shadowColor: "#000",
             shadowOffset: {
@@ -86,7 +103,7 @@ const createStyles = (scale: number) => {
             shadowOpacity: 0.15,
             shadowRadius: s(12),
 
-            elevation: 8,
+            elevation: 0,
         },
 
         coverImage: {
@@ -101,6 +118,7 @@ const createStyles = (scale: number) => {
             top: s(5),
             left: s(5),
             right: s(5),
+            zIndex: 1
         },
 
         textHeading: {
@@ -150,6 +168,7 @@ const createStyles = (scale: number) => {
             backgroundColor: "rgba(255,255,255,0.5)",
             justifyContent: "center",
             alignItems: "center",
+            zIndex: 1
         },
         iconBadge: {
             position: "absolute",
@@ -163,8 +182,10 @@ const createStyles = (scale: number) => {
         },
 
         descriptionContainer: {
-        paddingHorizontal: s(20),
-        paddingVertical: s(18),
+            paddingHorizontal: s(20),
+            paddingVertical: s(18),
+            zIndex: 1,
+            elevation: 1,
         },
 
         descriptionBox: {
@@ -178,6 +199,31 @@ const createStyles = (scale: number) => {
             fontSize: s(13),
             lineHeight: s(16),
             color: "#000000",
+        },
+        categorySelector: {
+            position: "absolute",
+            top: s(60),
+            right: s(5),
+            backgroundColor: "#fff",
+            borderRadius: s(12),
+            padding: s(8),
+            gap: s(4),
+
+            shadowColor: "#000",
+            shadowOffset: {
+                width: 0,
+                height: 2,
+            },
+            shadowOpacity: 0.15,
+            shadowRadius: 4,
+            elevation: 1000,
+            zIndex: 1000
+        },
+
+        categoryButton: {
+            paddingVertical: s(6),
+            paddingHorizontal: s(10),
+            borderRadius: s(8),
         },
     });
 }

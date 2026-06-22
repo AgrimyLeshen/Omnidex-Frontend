@@ -7,6 +7,8 @@ export type CardType = {
     img: string, // ist temporär hier muss dann der Typ vom aufgenommenen Foto rein
     description: string,
     category: Category,
-    size?: "full" | "grid"
-    onPress?: () => void;
+    size?: "full" | "grid",
+    onPress?: () => void,
+    isEditMode?: boolean,
+    onCategoryChange?: (category: Category) => void,
 }

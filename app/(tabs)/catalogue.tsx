@@ -2,15 +2,35 @@ import { Card } from '@/components/card';
 import CardGrid from '@/components/collection/card-grid';
 import CategoryGrid from '@/components/collection/category-grid';
 import CollectionHeader from '@/components/collection/collection-header';
+import EditButton from '@/components/edit-button';
+import { cards as initialCards } from "@/constants/dummyCards";
 import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import CardCounter from "../../assets/icons/CardCounter.svg";
 import { CardType } from '../types/card';
 
+
 export default function Catalogue() {
 
   const [selectedCard, setselectedCard] = useState<CardType | null>(null);
+  const [isEditMode, setIsEditMode] = useState(false);
+  const [editedCard, setEditedCard] = useState<CardType | null>(null);
+  const [cards, setCards] = useState(initialCards);
+    
+  
+  const closeModal = () => {
+    setselectedCard(null);
+    setEditedCard(null);
+    setIsEditMode(false);
+  };
+  
+  const handleEditPress = () => {
+    if (isEditMode && editedCard) {
+      setCards(prev => prev.map(card => card.id === editedCard.id ? editedCard : card));
+    }
+    setIsEditMode(prev => !prev);
+  };
 
   //alle Karten fetchen und ins CardGrid laden
 
@@ -25,25 +45,36 @@ export default function Catalogue() {
         />
         <CategoryGrid/>
         <CardGrid
-          onCardPress={setselectedCard}
+          cards={cards}
+          onCardPress={(card) => {setselectedCard(card); setEditedCard(card)}}
         />
       </ScrollView>
       <Modal
-        visible={!!selectedCard}
+        visible={!!editedCard}
         transparent
         animationType='fade'
-        onRequestClose={() => setselectedCard(null)}
+        onRequestClose={closeModal}
       >
         <View style={styles.overlay}>
           <Pressable
             style={StyleSheet.absoluteFill}
-            onPress={() => setselectedCard(null)}
+            onPress={closeModal}
           />
-          {selectedCard && (
+          {editedCard && (
+            <>
+              <View style={styles.editContainer}>
+                <EditButton
+                  isEditMode={isEditMode}
+                  onPress={handleEditPress}
+                />
+              </View>
               <Card
-                  {...selectedCard}
-                  size="full"
+                {...editedCard}
+                size="full"
+                isEditMode={isEditMode}
+                onCategoryChange={(newCategory) => setEditedCard( prev => prev? {...prev, category: newCategory,}: null)}
               />
+            </>
           )}
         </View>
       </Modal>
@@ -73,8 +104,15 @@ const styles = StyleSheet.create({
 
   overlay: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.5)",
+    backgroundColor: "rgba(0,0,0,0.6)",
     justifyContent: "center",
-    alignItems: "center"
+    alignItems: "center",
+  },
+  editContainer: {
+    position: 'absolute',
+    top: 110,
+    right: 30,
+    zIndex: 1000,
+    elevation: 1000
   },
 })
