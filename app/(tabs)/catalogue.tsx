@@ -3,6 +3,8 @@ import { Card } from '@/components/card';
 import CardGrid from '@/components/collection/card-grid';
 import CategoryGrid from '@/components/collection/category-grid';
 import CollectionHeader from '@/components/collection/collection-header';
+import SearchBar from '@/components/collection/search-bar';
+import SearchButton from '@/components/collection/search-button';
 import DeleteButton from '@/components/delete-button';
 import EditButton from '@/components/edit-button';
 import { cards as initialCards } from "@/constants/dummyCards";
@@ -19,6 +21,9 @@ export default function Catalogue() {
   const [isEditMode, setIsEditMode] = useState(false);
   const [editedCard, setEditedCard] = useState<CardType | null>(null);
   const [cards, setCards] = useState(initialCards);
+
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [search, setSearch] = useState("");
     
   
   const closeModal = () => {
@@ -53,23 +58,43 @@ export default function Catalogue() {
     );
   };
 
+  const closeSearch = () => {setIsSearchOpen(false); setSearch("");};
+
+
   //alle Karten fetchen und ins CardGrid laden
 
   return (
     <SafeAreaView style ={styles.container}>
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator = {false}>
-        <CollectionHeader
-          name= "Collection"
-          totalCards={234}
-          category='standard'
-          icon= {CardCounter}
-        />
-        <CategoryGrid/>
-        <CardGrid
-          cards={cards}
-          onCardPress={(card) => {setselectedCard(card); setEditedCard(card)}}
-        />
-      </ScrollView>
+      <Pressable onPress={closeSearch} style={{ flex: 1 }}>
+        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator = {false}>
+          <CollectionHeader
+            name= "Collection"
+            totalCards={234}
+            category='standard'
+            icon= {CardCounter}
+          />
+          <CategoryGrid/>
+          <View style={styles.controls}>
+            {isSearchOpen ? (
+              <SearchBar
+                value={search}
+                onChangeText={setSearch}
+                onClose={() => closeSearch}
+              />
+            ) : (
+              <>
+                <SearchButton
+                  onPress={() => setIsSearchOpen(true)}
+                />
+              </>
+            )}
+          </View>
+          <CardGrid
+            cards={cards}
+            onCardPress={(card) => {setselectedCard(card); setEditedCard(card)}}
+          />
+        </ScrollView>
+      </Pressable>
       <Modal
         visible={!!editedCard}
         transparent
@@ -150,5 +175,10 @@ const styles = StyleSheet.create({
 
   deleteContainer: {
     marginTop: 12
-  }
+  },
+
+  controls: {
+    height: 50,
+    justifyContent: "center"
+  } 
 })
