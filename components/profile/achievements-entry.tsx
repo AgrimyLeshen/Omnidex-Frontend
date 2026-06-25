@@ -7,7 +7,7 @@ import ProgressBar from "../ui/progressBar";
 
 
 
-function AchievementsEntry({name, icon, isDone, xpUser, xpForAchievement, xpForAchievementReward}: Achievements) {
+function AchievementsEntry({name, icon, isDone, currentProgress, required, achievementReward}: Achievements) {
     return(
         <View style={styles.wrapper}>
             <Image 
@@ -17,10 +17,10 @@ function AchievementsEntry({name, icon, isDone, xpUser, xpForAchievement, xpForA
             />
             <View style={styles.infoCol}>
                 <ThemedText>{name}</ThemedText>
-                <ProgressBar progress={(xpUser / xpForAchievement) * 100} isTaskDone={isDone} />
-                <ThemedText style={styles.xpForAchievements}>{xpUser}/{xpForAchievement}</ThemedText>
+                <ProgressBar progress={(currentProgress / required) * 100} isTaskDone={isDone} />
+                <ThemedText style={styles.xpForAchievements}>{currentProgress}/{required}</ThemedText>
             </View>
-            <ThemedText style={styles.xpReward}>+{xpForAchievementReward} EXP</ThemedText>
+            <ThemedText style={styles.xpReward}>+{achievementReward} EXP</ThemedText>
         </View>
     )
 }

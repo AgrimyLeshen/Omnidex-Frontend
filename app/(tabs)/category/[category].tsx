@@ -1,11 +1,15 @@
 import { CardType } from '@/app/types/card';
 import { Category } from '@/app/types/categories';
+import { SortOption } from '@/app/types/sort-options';
 import CardCounter from "@/assets/icons/CardCounter.svg";
 import Trash from '@/assets/icons/Trash.svg';
 import { Card } from '@/components/card';
 import CardGrid from '@/components/collection/card-grid';
 import CategoryButton from '@/components/collection/category-button';
 import CollectionHeader from '@/components/collection/collection-header';
+import SearchBar from '@/components/collection/search-bar';
+import SearchButton from '@/components/collection/search-button';
+import SortDropdown from '@/components/collection/sort-dropdown';
 import DeleteButton from '@/components/delete-button';
 import EditButton from '@/components/edit-button';
 import { CATEGORIES } from "@/constants/categories";
@@ -30,6 +34,10 @@ export default function CategoryPage() {
   const [isEditMode, setIsEditMode] = useState(false);
   const [editedCard, setEditedCard] = useState<CardType | null>(null);
   const [cards, setCards] = useState(initialCards);
+
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [sortBy, setSortBy] = useState<SortOption>("newest");
   
 
   const closeModal = () => {
@@ -64,6 +72,18 @@ export default function CategoryPage() {
     );
   };
 
+  const filteredCards = [...cards]
+    .filter(card => card.name.toLowerCase().includes(search.toLowerCase()))
+    .sort((a, b) => {
+      if (sortBy === "name-asc") {
+        return a.name.localeCompare(b.name);
+      }
+      return b.id - a.id;
+  });
+
+  const closeSearch = () => {setIsSearchOpen(false); setSearch("");};
+
+
   //hier fetch nach spezifischer Kategorie via category const
   //um nur gewollte Karten anzuzeigen
 
@@ -81,8 +101,27 @@ export default function CategoryPage() {
             category={category as Category}
             icon= {CardCounter}
           />
+          <View style={styles.controls}>
+            <SortDropdown
+              value={sortBy}
+              onChange={setSortBy}
+            />
+            {isSearchOpen ? (
+              <View style={{ flex: 1 }}>
+                <SearchBar
+                  value={search}
+                  onChangeText={setSearch}
+                  onClose={() => setIsSearchOpen(false)}
+                />
+              </View>
+            ) : (
+              <SearchButton
+                onPress={() => setIsSearchOpen(true)}
+              />
+            )}
+          </View>
           <CardGrid
-            cards={cards}
+            cards={filteredCards}
             onCardPress={(card) => {setselectedCard(card); setEditedCard(card)}}
           />
       </ScrollView>
@@ -132,14 +171,14 @@ export default function CategoryPage() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#DDF5FF',
+    backgroundColor: '#DDF5FF'
   },
 
   content: {
     paddingTop: 20,
     paddingHorizontal: 16,
     paddingBottom: 40,
-    gap: 16,
+    gap: 16
   },
 
   overlay: {
@@ -153,7 +192,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
-    rowGap: 16,
+    rowGap: 16
   },
 
   iconContainer: {
@@ -172,5 +211,10 @@ const styles = StyleSheet.create({
 
   deleteContainer: {
     marginTop: 12
-  }
+  },
+  controls: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10
+  } 
 })

@@ -1,8 +1,8 @@
 export type Achievements = {
     name?: string,
-    xpUser: number,
-    xpForAchievement: number,
+    currentProgress: number,
+    required: number,
     isDone: boolean,
     icon: any,
-    xpForAchievementReward?: number
+    achievementReward?: number
 }

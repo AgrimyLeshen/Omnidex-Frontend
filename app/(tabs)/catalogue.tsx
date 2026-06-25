@@ -5,6 +5,7 @@ import CategoryGrid from '@/components/collection/category-grid';
 import CollectionHeader from '@/components/collection/collection-header';
 import SearchBar from '@/components/collection/search-bar';
 import SearchButton from '@/components/collection/search-button';
+import SortDropdown from '@/components/collection/sort-dropdown';
 import DeleteButton from '@/components/delete-button';
 import EditButton from '@/components/edit-button';
 import { cards as initialCards } from "@/constants/dummyCards";
@@ -13,6 +14,7 @@ import { Alert, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-nat
 import { SafeAreaView } from "react-native-safe-area-context";
 import CardCounter from "../../assets/icons/CardCounter.svg";
 import { CardType } from '../types/card';
+import { SortOption } from '../types/sort-options';
 
 
 export default function Catalogue() {
@@ -24,6 +26,7 @@ export default function Catalogue() {
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const [sortBy, setSortBy] = useState<SortOption>("newest");
     
   
   const closeModal = () => {
@@ -58,6 +61,15 @@ export default function Catalogue() {
     );
   };
 
+  const filteredCards = [...cards]
+    .filter(card => card.name.toLowerCase().includes(search.toLowerCase()))
+    .sort((a, b) => {
+      if (sortBy === "name-asc") {
+        return a.name.localeCompare(b.name);
+      }
+      return b.id - a.id;
+  });
+
   const closeSearch = () => {setIsSearchOpen(false); setSearch("");};
 
 
@@ -75,22 +87,26 @@ export default function Catalogue() {
           />
           <CategoryGrid/>
           <View style={styles.controls}>
+            <SortDropdown
+              value={sortBy}
+              onChange={setSortBy}
+            />
             {isSearchOpen ? (
-              <SearchBar
-                value={search}
-                onChangeText={setSearch}
-                onClose={() => closeSearch}
-              />
-            ) : (
-              <>
-                <SearchButton
-                  onPress={() => setIsSearchOpen(true)}
+              <View style={{ flex: 1 }}>
+                <SearchBar
+                  value={search}
+                  onChangeText={setSearch}
+                  onClose={() => setIsSearchOpen(false)}
                 />
-              </>
+              </View>
+            ) : (
+              <SearchButton
+                onPress={() => setIsSearchOpen(true)}
+              />
             )}
           </View>
           <CardGrid
-            cards={cards}
+            cards={filteredCards}
             onCardPress={(card) => {setselectedCard(card); setEditedCard(card)}}
           />
         </ScrollView>
@@ -141,28 +157,28 @@ export default function Catalogue() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#DDF5FF',
+    backgroundColor: '#DDF5FF'
   },
 
   content: {
     paddingTop: 20,
     paddingHorizontal: 16,
     paddingBottom: 40,
-    gap: 16,
+    gap: 16
   },
 
   cardGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
-    rowGap: 16,
+    rowGap: 16
   },
 
   overlay: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.6)",
     justifyContent: "center",
-    alignItems: "center",
+    alignItems: "center"
   },
   cardWrapper: {
     alignItems: "center"
@@ -178,7 +194,8 @@ const styles = StyleSheet.create({
   },
 
   controls: {
-    height: 50,
-    justifyContent: "center"
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10
   } 
 })

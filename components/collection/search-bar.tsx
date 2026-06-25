@@ -6,9 +6,6 @@ type SearchBarType = {
   onChangeText: (text: string) => void;
   onClose: () => void;
 };
-type SearchButtonType = {
-  onPress: () => void;
-};
 
 export default function SearchBar({value, onChangeText, onClose}: SearchBarType){
 
@@ -17,7 +14,7 @@ export default function SearchBar({value, onChangeText, onClose}: SearchBarType)
                 <SearchIcon width={20} height={20}/>
                 <TextInput
                     autoFocus
-                    placeholder="search card"
+                    placeholder="search"
                     value={value}
                     onChangeText={onChangeText}
                     style={styles.input}

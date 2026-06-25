@@ -42,4 +42,28 @@ export const cards: CardType[] = [
     img: "@/assets/images/plant.jpg",
     description: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
   },
+  {
+    id: 6,
+    name: "Apfel",
+    number: "006",
+    category: "unbekannt",
+    img: "@/assets/images/plant.jpg",
+    description: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+  },
+  {
+    id: 5,
+    name: "Birne",
+    number: "007",
+    category: "mechanik",
+    img: "@/assets/images/plant.jpg",
+    description: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+  },
+  {
+    id: 5,
+    name: "Kuh",
+    number: "008",
+    category: "tiere",
+    img: "@/assets/images/plant.jpg",
+    description: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+  },
 ];

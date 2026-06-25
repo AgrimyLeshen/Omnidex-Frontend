@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
         height: 40,
 
         backgroundColor: "#ffffff",
-        borderRadius: 20,
+        borderRadius: 24,
 
         justifyContent: "center",
         alignItems: "center"
