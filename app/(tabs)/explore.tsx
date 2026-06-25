@@ -23,9 +23,9 @@ export default function TabTwoScreen() {
         <AchievementsEntry 
           isDone={true} 
           name="Goone 5 mal" 
-          xpUser={20}
-          xpForAchievement={100}
-          xpForAchievementReward={200}
+          currentProgress={20}
+          required={100}
+          achievementReward={200}
           icon='https://cdn-icons-png.flaticon.com/512/1375/1375106.png'
         />
         

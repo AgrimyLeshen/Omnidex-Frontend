@@ -75,11 +75,10 @@ const styles = StyleSheet.create({
     wrapper: {
         alignItems: 'center',
         justifyContent: 'center',
-        paddingHorizontal: 16, 
     },
 
     previewSection: {
-        width: "90%",
+        width: "100%",
         marginBottom: 10,
         borderRadius: 16,
         backgroundColor: "#fff",

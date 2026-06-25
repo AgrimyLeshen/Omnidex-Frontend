@@ -3,7 +3,7 @@ import { Fonts } from "@/constants/fonts";
 import { Image, StyleSheet, View } from "react-native";
 import ProgressBar from "../ui/progressBar";
 
-function AchievementsEntryPreview({icon, isDone, xpUser, xpForAchievement}:Achievements) {
+function AchievementsEntryPreview({icon, isDone, currentProgress, required}:Achievements) {
     return(
         <View style={styles.wrapper}>
             <View style={styles.colStyles}>
@@ -13,7 +13,7 @@ function AchievementsEntryPreview({icon, isDone, xpUser, xpForAchievement}:Achie
                     accessibilityLabel="AchievementsEntry Picture"
                 >
                 </Image>
-                <ProgressBar progress={(xpUser / xpForAchievement) * 100} isTaskDone={isDone} />
+                <ProgressBar progress={(currentProgress / required) * 100} isTaskDone={isDone} />
             </View>
         </View>
     )
