@@ -186,6 +186,8 @@ const createStyles = (scale: number) => {
             paddingVertical: s(18),
             zIndex: 1,
             elevation: 1,
+            borderBottomLeftRadius: s(12),
+            borderBottomRightRadius: s(12)
         },
 
         descriptionBox: {
