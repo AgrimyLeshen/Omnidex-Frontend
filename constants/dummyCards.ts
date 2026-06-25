@@ -38,7 +38,7 @@ export const cards: CardType[] = [
     id: 5,
     name: "Lilie",
     number: "005",
-    category: "pflanzen",
+    category: "gegenstände",
     img: "@/assets/images/plant.jpg",
     description: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
   },
@@ -51,7 +51,7 @@ export const cards: CardType[] = [
     description: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
   },
   {
-    id: 5,
+    id: 7,
     name: "Birne",
     number: "007",
     category: "mechanik",
@@ -59,11 +59,19 @@ export const cards: CardType[] = [
     description: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
   },
   {
-    id: 5,
+    id: 8,
     name: "Kuh",
     number: "008",
-    category: "tiere",
+    category: "nahrung",
     img: "@/assets/images/plant.jpg",
     description: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
   },
+  {
+    id: 9,
+    name: "Fliege",
+    number: "009",
+    category: "insekten",
+    img: "@/assets/images/plant.jpg",
+    description: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+  }
 ];

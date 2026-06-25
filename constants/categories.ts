@@ -25,7 +25,7 @@ export const CATEGORIES = {
     name: "Collection",
     colors: {
       primary: "#BDCAD6",
-      secondary: "#D8EAAE",
+      secondary: "#f6ffe1",
     },
     Icon: Leaf,
   },
@@ -34,7 +34,7 @@ export const CATEGORIES = {
     name: "Pflanzen",
     colors: {
       primary: "#81D244",
-      secondary: "#D8EAAE",
+      secondary: "#d6ee4e",
     },
     Icon: Leaf,
   },
@@ -44,7 +44,7 @@ export const CATEGORIES = {
     name: "Tiere",
     colors: {
       primary: "#E96E35",
-      secondary: "#FAD4B5",
+      secondary: "#ffc562",
     },
     Icon: PawPrint,
   },
@@ -52,8 +52,8 @@ export const CATEGORIES = {
     key: "insekten",
     name: "Insekten",
     colors: {
-      primary: "#CDFA4F",
-      secondary: "#FAD4B5",
+      primary: "#d1ff52",
+      secondary: "#ffd5b2",
     },
     Icon: Butterfly,
   },
@@ -61,8 +61,8 @@ export const CATEGORIES = {
     key: "nahrung",
     name: "Nahrung",
     colors: {
-      primary: "#DA5454",
-      secondary: "#FAD4B5",
+      primary: "#c73d3d",
+      secondary: "#ffb36c",
     },
     Icon: Hamburger,
   },
@@ -71,7 +71,7 @@ export const CATEGORIES = {
     name: "Technik",
     colors: {
       primary: "#4C65D0",
-      secondary: "#FAD4B5",
+      secondary: "#9affdd",
     },
     Icon: Circuitry,
   },
@@ -80,7 +80,7 @@ export const CATEGORIES = {
     name: "Mechanik",
     colors: {
       primary: "#7B3D3E",
-      secondary: "#FAD4B5",
+      secondary: "#e07c7b",
     },
     Icon: Gears,
   },
@@ -89,7 +89,7 @@ export const CATEGORIES = {
     name: "Gestein",
     colors: {
       primary: "#E17DCD",
-      secondary: "#FAD4B5",
+      secondary: "#fdd8ad",
     },
     Icon: Diamond,
   },
@@ -98,7 +98,7 @@ export const CATEGORIES = {
     name: "Unbekannt",
     colors: {
       primary: "#B1B1B1",
-      secondary: "#FAD4B5",
+      secondary: "#ede8ff",
     },
     Icon: QuestionMark,
   },
@@ -107,7 +107,7 @@ export const CATEGORIES = {
     name: "Gegenstände",
     colors: {
       primary: "#8834AC",
-      secondary: "#FAD4B5",
+      secondary: "#ffa0e9",
     },
     Icon: Shapes,
   },

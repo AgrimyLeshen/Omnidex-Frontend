@@ -3,6 +3,7 @@ import { Category } from "@/app/types/categories";
 import { CATEGORIES } from "@/constants/categories";
 import { Fonts } from "@/constants/fonts";
 import { Image } from "expo-image";
+import { LinearGradient } from 'expo-linear-gradient';
 import { useMemo } from "react";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { ThemedText } from "./themed-text";
@@ -35,7 +36,7 @@ const picMap: Record<string, any> = {
                 <View style={styles.header}>
         
                     <View style={styles.nameContainer}>
-                        <ThemedText style={styles.textHeading}>{name}</ThemedText>
+                        <ThemedText numberOfLines={1} adjustsFontSizeToFit style={styles.textHeading}>{name}</ThemedText>
                     </View>
                     <View style={styles.numberContainer}>
                         <ThemedText style={styles.textNumber}>{number}</ThemedText>
@@ -66,14 +67,18 @@ const picMap: Record<string, any> = {
                         ))}
                     </View>
                 )}
-
-                <View style={[styles.descriptionContainer, { backgroundColor: theme.colors.primary }]}>
+                <LinearGradient
+                    colors={[theme.colors.secondary, theme.colors.primary]}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 0, y: 1 }}
+                    style={styles.descriptionContainer}
+                >
                     <View style={styles.descriptionBox}>
                         <ThemedText style={styles.textDescription}>
                             {description}
                         </ThemedText>
                     </View>
-                </View>
+                </LinearGradient>
             </TouchableOpacity>
     );
 }
@@ -151,7 +156,7 @@ const createStyles = (scale: number) => {
 
         nameContainer: {
             width: s(242),
-            height: s(30),
+            minHeight: s(30),
             backgroundColor: "rgba(255,255,255,0.5)",
             borderRadius: s(18),
             paddingLeft: s(5),

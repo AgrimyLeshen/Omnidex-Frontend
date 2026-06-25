@@ -1,36 +1,18 @@
+import { CATEGORIES } from '@/constants/categories';
 import { StyleSheet, View } from 'react-native';
 import CategoryButton from './category-button';
 
 export default function CategoryGrid(){
     return(
         <View style = {styles.container}>
-            <CategoryButton
-                category='pflanzen'
-            />
-            <CategoryButton
-                category='tiere'
-            />
-            <CategoryButton
-                category='insekten'
-            />
-            <CategoryButton
-                category='nahrung'
-            />
-            <CategoryButton
-                category='technik'
-            />
-            <CategoryButton
-                category='mechanik'
-            />
-            <CategoryButton
-                category='gestein'
-            />
-            <CategoryButton
-                category='unbekannt'
-            />
-            <CategoryButton
-                category='gegenstände'
-            />
+            {Object.values(CATEGORIES)
+                .filter(category => category.key !== 'standard')
+                .map(category => (
+                <CategoryButton
+                    key={category.key}
+                    category={category.key}
+                />
+            ))}
         </View>
     )
 }
