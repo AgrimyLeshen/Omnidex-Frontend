@@ -14,12 +14,11 @@ import DeleteButton from '@/components/delete-button';
 import EditButton from '@/components/edit-button';
 import { CATEGORIES } from "@/constants/categories";
 import { cards as initialCards } from "@/constants/dummyCards";
+import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
-
-
 
 
 export default function CategoryPage() {
@@ -88,90 +87,94 @@ export default function CategoryPage() {
   //um nur gewollte Karten anzuzeigen
 
   return (
-    <SafeAreaView style ={styles.container}>
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator = {false}>
-        <View style ={styles.iconContainer}>
-          <CategoryButton
-            category={category as Category}
-          />
-        </View>
-          <CollectionHeader
-            name= {title}
-            totalCards={234}
-            category={category as Category}
-            icon= {CardCounter}
-          />
-          <View style={styles.controls}>
-            <SortDropdown
-              value={sortBy}
-              onChange={setSortBy}
+    <LinearGradient
+      colors={['#fdd1fb', '#c5faff']}
+      style={{ flex: 1 }}
+    >
+      <SafeAreaView style ={styles.container}>
+        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator = {false}>
+          <View style ={styles.iconContainer}>
+            <CategoryButton
+              category={category as Category}
             />
-            {isSearchOpen ? (
-              <View style={{ flex: 1 }}>
-                <SearchBar
-                  value={search}
-                  onChangeText={setSearch}
-                  onClose={() => setIsSearchOpen(false)}
-                />
-              </View>
-            ) : (
-              <SearchButton
-                onPress={() => setIsSearchOpen(true)}
-              />
-            )}
           </View>
-          <CardGrid
-            cards={filteredCards}
-            onCardPress={(card) => {setselectedCard(card); setEditedCard(card)}}
-          />
-      </ScrollView>
-      <Modal
-        visible={!!editedCard}
-        transparent
-        animationType='fade'
-        onRequestClose={closeModal}
-      >
-        <View style={styles.overlay}>
-          <Pressable
-            style={StyleSheet.absoluteFill}
-            onPress={closeModal}
-          />
-          {editedCard && (
-            <>
-              <View style={styles.cardWrapper}>
-                <View style={styles.editContainer}>
-                  <EditButton
-                    isEditMode={isEditMode}
-                    onPress={handleEditPress}
+            <CollectionHeader
+              name= {title}
+              totalCards={234}
+              category={category as Category}
+              icon= {CardCounter}
+            />
+            <View style={styles.controls}>
+              <SortDropdown
+                value={sortBy}
+                onChange={setSortBy}
+              />
+              {isSearchOpen ? (
+                <View style={{ flex: 1 }}>
+                  <SearchBar
+                    value={search}
+                    onChangeText={setSearch}
+                    onClose={() => setIsSearchOpen(false)}
                   />
                 </View>
-                <Card
-                  {...editedCard}
-                  size="full"
-                  isEditMode={isEditMode}
-                  onCategoryChange={(newCategory) => setEditedCard( prev => prev? {...prev, category: newCategory,}: null)}
+              ) : (
+                <SearchButton
+                  onPress={() => setIsSearchOpen(true)}
                 />
-                {isEditMode && (
-                  <View style={styles.deleteContainer}>
-                    <DeleteButton
-                      Icon={Trash}
-                      handlePress={handleDeletePress}
+              )}
+            </View>
+            <CardGrid
+              cards={filteredCards}
+              onCardPress={(card) => {setselectedCard(card); setEditedCard(card)}}
+            />
+        </ScrollView>
+        <Modal
+          visible={!!editedCard}
+          transparent
+          animationType='fade'
+          onRequestClose={closeModal}
+        >
+          <View style={styles.overlay}>
+            <Pressable
+              style={StyleSheet.absoluteFill}
+              onPress={closeModal}
+            />
+            {editedCard && (
+              <>
+                <View style={styles.cardWrapper}>
+                  <View style={styles.editContainer}>
+                    <EditButton
+                      isEditMode={isEditMode}
+                      onPress={handleEditPress}
                     />
                   </View>
-                )}
-              </View>
-            </>
-          )}
-        </View>
-      </Modal>
-    </SafeAreaView>
+                  <Card
+                    {...editedCard}
+                    size="full"
+                    isEditMode={isEditMode}
+                    onCategoryChange={(newCategory) => setEditedCard( prev => prev? {...prev, category: newCategory,}: null)}
+                  />
+                  {isEditMode && (
+                    <View style={styles.deleteContainer}>
+                      <DeleteButton
+                        Icon={Trash}
+                        handlePress={handleDeletePress}
+                      />
+                    </View>
+                  )}
+                </View>
+              </>
+            )}
+          </View>
+        </Modal>
+      </SafeAreaView>
+    </LinearGradient>
   )
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#DDF5FF'
   },
 
   content: {

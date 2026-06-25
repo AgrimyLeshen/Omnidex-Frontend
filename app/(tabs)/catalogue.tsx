@@ -9,6 +9,7 @@ import SortDropdown from '@/components/collection/sort-dropdown';
 import DeleteButton from '@/components/delete-button';
 import EditButton from '@/components/edit-button';
 import { cards as initialCards } from "@/constants/dummyCards";
+import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { Alert, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -76,88 +77,92 @@ export default function Catalogue() {
   //alle Karten fetchen und ins CardGrid laden
 
   return (
-    <SafeAreaView style ={styles.container}>
-      <Pressable onPress={closeSearch} style={{ flex: 1 }}>
-        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator = {false}>
-          <CollectionHeader
-            name= "Collection"
-            totalCards={234}
-            category='standard'
-            icon= {CardCounter}
-          />
-          <CategoryGrid/>
-          <View style={styles.controls}>
-            <SortDropdown
-              value={sortBy}
-              onChange={setSortBy}
+    <LinearGradient
+      colors={['#fdd1fb', '#c5faff']}
+      style={{ flex: 1 }}
+    >
+      <SafeAreaView style ={styles.container}>
+        <Pressable onPress={closeSearch} style={{ flex: 1 }}>
+          <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator = {false}>
+            <CollectionHeader
+              name= "Collection"
+              totalCards={234}
+              category='standard'
+              icon= {CardCounter}
             />
-            {isSearchOpen ? (
-              <View style={{ flex: 1 }}>
-                <SearchBar
-                  value={search}
-                  onChangeText={setSearch}
-                  onClose={() => setIsSearchOpen(false)}
-                />
-              </View>
-            ) : (
-              <SearchButton
-                onPress={() => setIsSearchOpen(true)}
+            <CategoryGrid/>
+            <View style={styles.controls}>
+              <SortDropdown
+                value={sortBy}
+                onChange={setSortBy}
               />
-            )}
-          </View>
-          <CardGrid
-            cards={filteredCards}
-            onCardPress={(card) => {setselectedCard(card); setEditedCard(card)}}
-          />
-        </ScrollView>
-      </Pressable>
-      <Modal
-        visible={!!editedCard}
-        transparent
-        animationType='fade'
-        onRequestClose={closeModal}
-      >
-        <View style={styles.overlay}>
-          <Pressable
-            style={StyleSheet.absoluteFill}
-            onPress={closeModal}
-          />
-          {editedCard && (
-            <>
-              <View style={styles.cardWrapper}>
-                <View style={styles.editContainer}>
-                  <EditButton
-                    isEditMode={isEditMode}
-                    onPress={handleEditPress}
+              {isSearchOpen ? (
+                <View style={{ flex: 1 }}>
+                  <SearchBar
+                    value={search}
+                    onChangeText={setSearch}
+                    onClose={() => setIsSearchOpen(false)}
                   />
                 </View>
-                <Card
-                  {...editedCard}
-                  size="full"
-                  isEditMode={isEditMode}
-                  onCategoryChange={(newCategory) => setEditedCard( prev => prev? {...prev, category: newCategory,}: null)}
+              ) : (
+                <SearchButton
+                  onPress={() => setIsSearchOpen(true)}
                 />
-                {isEditMode && (
-                  <View style={styles.deleteContainer}>
-                    <DeleteButton
-                      Icon={Trash}
-                      handlePress={handleDeletePress}
+              )}
+            </View>
+            <CardGrid
+              cards={filteredCards}
+              onCardPress={(card) => {setselectedCard(card); setEditedCard(card)}}
+            />
+          </ScrollView>
+        </Pressable>
+        <Modal
+          visible={!!editedCard}
+          transparent
+          animationType='fade'
+          onRequestClose={closeModal}
+        >
+          <View style={styles.overlay}>
+            <Pressable
+              style={StyleSheet.absoluteFill}
+              onPress={closeModal}
+            />
+            {editedCard && (
+              <>
+                <View style={styles.cardWrapper}>
+                  <View style={styles.editContainer}>
+                    <EditButton
+                      isEditMode={isEditMode}
+                      onPress={handleEditPress}
                     />
                   </View>
-                )}
-              </View>
-            </>
-          )}
-        </View>
-      </Modal>
-    </SafeAreaView>
+                  <Card
+                    {...editedCard}
+                    size="full"
+                    isEditMode={isEditMode}
+                    onCategoryChange={(newCategory) => setEditedCard( prev => prev? {...prev, category: newCategory,}: null)}
+                  />
+                  {isEditMode && (
+                    <View style={styles.deleteContainer}>
+                      <DeleteButton
+                        Icon={Trash}
+                        handlePress={handleDeletePress}
+                      />
+                    </View>
+                  )}
+                </View>
+              </>
+            )}
+          </View>
+        </Modal>
+      </SafeAreaView>
+    </LinearGradient>  
   )
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#DDF5FF'
   },
 
   content: {
