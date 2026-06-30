@@ -1,6 +1,7 @@
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
+    "types": ["jest", "react", "react-native"],
     "strict": true,
     "paths": {
       "@/*": [
@@ -12,6 +13,5 @@
     "**/*.ts",
     "**/*.tsx",
     ".expo/types/**/*.ts",
-    "expo-env.d.ts"
-  ]
+    "expo-env.d.ts", "components/collection/sort-dropdown", "components/collection/sort-dropdown"  ]
 }

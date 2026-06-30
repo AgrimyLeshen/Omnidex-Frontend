@@ -1,9 +1,9 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
+import Catalogue from "@/assets/icons/Catalogue Icon.svg";
+import Home from "@/assets/icons/Home Icon.svg";
+import Profile from "@/assets/icons/Profile.svg";
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function TabLayout() {
@@ -12,22 +12,43 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
+
+        tabBarStyle: {
+          backgroundColor: '#fff',
+          borderColor: '#91cacf',
+          borderTopWidth: 3,
+          elevation: 0,
+          height: 55,
+          paddingTop: 8,
+          paddingBottom: 10
+        },
       }}>
       <Tabs.Screen
-        name="index"
+        name="home"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ color }) => <Home height={28} width={28} color={color}/>,
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="catalogue"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Collection',
+          tabBarIcon: ({ color }) => <Catalogue height={28} width={28} color={color}/>,
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'Profile',
+          tabBarIcon: ({ color }) => <Profile height={28} width={28} color={color}/>,
+        }}
+      />
+      <Tabs.Screen
+        name="category/[category]"
+        options={{
+          href: null,
         }}
       />
     </Tabs>
