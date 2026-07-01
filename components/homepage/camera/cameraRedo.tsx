@@ -6,17 +6,18 @@ type CameraRedoProps = {
     photoUri: string;
     onRetake: () => void;
     onConfirm: () => void;
+    onReturn: () => void;
 };
 
 
-export function CameraRedo({ photoUri, onRetake, onConfirm }: CameraRedoProps) {
+export function CameraRedo({ photoUri, onRetake, onConfirm, onReturn }: CameraRedoProps) {
 
     return (
         <View style={styles.container}>
             <View style={styles.card}>
                 <Image source={{ uri: photoUri }} style={styles.image} />
-                <View style={styles.redoControls}>
-                    <TouchableOpacity onPress={onRetake}>
+                <View style={styles.controls}>
+                    <TouchableOpacity onPress={onReturn}>
                         <Ionicons name="close" size={32} color="#333"/>
                     </TouchableOpacity>
                     <TouchableOpacity style={styles.repeatButton} onPress={onRetake}>

@@ -1,4 +1,4 @@
-import {StyleSheet} from "react-native";
+import { StyleSheet } from "react-native";
 
 
 export const styles = StyleSheet.create({
@@ -7,7 +7,6 @@ export const styles = StyleSheet.create({
             flex: 1,
             alignItems: 'center',
             justifyContent: 'center',
-            backgroundColor: '#ADADAD',
         },
         card: {
             width: '95%',
@@ -27,6 +26,8 @@ export const styles = StyleSheet.create({
         controls: {
             flexDirection: 'row',
             alignItems: 'center',
+            left: '50%',
+            transform: [{translateX: '-50%'}],
             justifyContent: 'center',
             paddingVertical: 20,
             gap: 32,
@@ -45,11 +46,6 @@ export const styles = StyleSheet.create({
             borderRadius: 25,
             backgroundColor: '#909090',
         },
-        cameraIconWrapper: {
-            position: 'absolute',
-            left: 64,
-        },
-
 
         // Camera page redo
         image: {

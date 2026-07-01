@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { StyleSheet } from 'react-native';
 
-import { Card } from '@/components/card';
+import { Homepage } from '@/components/homepage/homepage';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedView } from '@/components/themed-view';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -21,15 +21,7 @@ export default function HomeScreen() {
           />
         }>
         <ThemedView style={styles.stepContainer}>
-          <Card
-            name = "Mint"
-            id= {1}
-            number='001'
-            category='tiere'
-            description='Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.'
-            img='mint'
-          >
-          </Card>
+          <Homepage/>
         </ThemedView>
       </ParallaxScrollView>
     </LinearGradient>

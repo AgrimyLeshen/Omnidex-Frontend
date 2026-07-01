@@ -1,12 +1,19 @@
+import { CardType } from '@/app/types/card';
 import { CameraType, CameraView, useCameraPermissions } from 'expo-camera';
 import { useRef, useState } from 'react';
 import { Animated, Text, TouchableOpacity, View } from 'react-native';
-import { Camera } from "./camera";
+import { Camera } from './camera';
 import { styles } from "./camera-styles";
 import { CameraRedo } from "./cameraRedo";
+
 import ScrollView = Animated.ScrollView;
 
-export function CameraComp() {
+type CameraCompProps = {
+    onReturn: (withPreview?: boolean) => void;
+    setCardData: (card: CardType) => void;
+};
+
+export function CameraComp({ onReturn, setCardData }: CameraCompProps) {
 
     const [permission, requestPermission] = useCameraPermissions();
     const [facing, setFacing] = useState<CameraType>('back');
@@ -15,7 +22,7 @@ export function CameraComp() {
     const cameraRef = useRef<CameraView | null>(null);
 
     if (!permission) {
-        return <View />;
+        return;
     }
 
     if (!permission.granted) {
@@ -46,23 +53,46 @@ export function CameraComp() {
     };
 
     const confirmPicture = () => {
-        // TODO: Hier später z.B. Upload/Navigation einbauen
+        // TODO: KOMMT HIER DER UPLOAD REIN?
         console.log('Foto bestätigt:', photoUri);
+
+        /*
+        const response = await fetch('https://dein-backend.de/api/scan', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ image: photoUri }),
+        });
+
+        const cardData: CardType = await response.json();
+        */
+       const cardDataTEST: CardType = {
+            id: 1,
+            name: "Mint",
+            number: "001",
+            category: "tiere",
+            description: "...",
+            img: "mint",
+        };
+
+        setCardData(cardDataTEST);
         setPhotoUri(null);
+        onReturn(true);
     };
 
     return (
-        <ScrollView>
+        <View>
             {photoUri ? (
                 <CameraRedo
                     photoUri={photoUri}
                     onRetake={retakePicture}
                     onConfirm={confirmPicture}
+                    onReturn={onReturn}
                 />
             ) : (
                 <Camera
                     cameraRef={cameraRef}
                     facing={facing}
+                    onReturn={onReturn}
                     onTakePicture={takePicture}
                     onSwitchCamera={() =>
                         setFacing(current =>
@@ -71,6 +101,6 @@ export function CameraComp() {
                     }
                 />
             )}
-        </ScrollView>
+        </View>
     );
 }
