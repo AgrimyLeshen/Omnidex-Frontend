@@ -8,6 +8,7 @@ type SearchButtonType = {
 export default function SearchButton({ onPress }: SearchButtonType) {
     return (
         <Pressable
+        testID="search-button"
         style={styles.container}
         onPress={onPress}
         >

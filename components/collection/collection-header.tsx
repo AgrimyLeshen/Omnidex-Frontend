@@ -8,13 +8,13 @@ export default function CollectionHeader({name, totalCards, icon: Icon, category
   const theme = CATEGORIES[category];
   
     return(
-        <View style={styles.container}>
-            <View style={[styles.namebox, {borderColor: theme.colors.primary}]}>
+        <View testID="collection-header" style={styles.container}>
+            <View testID="name-box" style={[styles.namebox, {borderColor: theme.colors.primary}]}>
               <ThemedText style={styles.name}>{name}</ThemedText>
             </View>
             <View style={styles.counterContainer}>
                 <ThemedText style={styles.icon}>
-                  <Icon width={22} height={22} />
+                  <Icon testID="collection-icon" width={22} height={22} />
                 </ThemedText>
                 <ThemedText style={styles.counterContainer}>{totalCards}</ThemedText>
             </View>

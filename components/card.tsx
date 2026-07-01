@@ -23,6 +23,7 @@ const picMap: Record<string, any> = {
 
     return (
             <TouchableOpacity
+                testID="card-pressable"
                 style={styles.container}
                 activeOpacity={0.9}
                 onPress={onPress}
@@ -30,6 +31,7 @@ const picMap: Record<string, any> = {
                 <Image
                     style={styles.coverImage}
                     source={picMap[img] ?? picMap["@/assets/images/plant.jpg"]}
+                    alt="card-front"
                     contentFit="cover"
                 />
 
@@ -47,7 +49,7 @@ const picMap: Record<string, any> = {
                 <View style={styles.iconContainer}>
                     <View style={[styles.iconBadge, { backgroundColor: theme.colors.primary }]}>
                         <ThemedText>
-                            <Icon width={22} height={22} /> 
+                            <Icon width={22} height={22}/> 
                         </ThemedText>
                     </View>
                 </View>

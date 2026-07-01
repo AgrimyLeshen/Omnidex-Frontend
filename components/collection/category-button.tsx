@@ -18,9 +18,9 @@ export default function CategoryButton({category}: CategoryButtonType) {
     }
 
     return (
-      <Pressable onPress={handlePress}>
-        <View style={[styles.button, {backgroundColor: theme.colors.primary}]}>
-          <Icon width={64} height={64} />
+      <Pressable testID="category-button" onPress={handlePress}>
+        <View testID="category-button-container" style={[styles.button, {backgroundColor: theme.colors.primary}]}>
+          <Icon testID="category-icon" width={64} height={64} />
         </View>
       </Pressable>
     );
