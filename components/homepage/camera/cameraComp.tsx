@@ -1,12 +1,11 @@
 import { CardType } from '@/app/types/card';
 import { CameraType, CameraView, useCameraPermissions } from 'expo-camera';
 import { useRef, useState } from 'react';
-import { Animated, Text, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
+import { ThemedText } from "../../themed-text";
 import { Camera } from './camera';
-import { styles } from "./camera-styles";
+import { styles } from "./cameraComp-styles";
 import { CameraRedo } from "./cameraRedo";
-
-import ScrollView = Animated.ScrollView;
 
 type CameraCompProps = {
     onReturn: (withPreview?: boolean) => void;
@@ -27,12 +26,12 @@ export function CameraComp({ onReturn, setCardData }: CameraCompProps) {
 
     if (!permission.granted) {
         return (
-            <View style={styles.container}>
+            <View style={styles.componentContainer}>
                 <TouchableOpacity
-                    style={styles.mainButton}
+                    style={styles.permissionButton}
                     onPress={requestPermission}
                 >
-                    <Text>Kamera erlauben</Text>
+                    <ThemedText>Kamera erlauben</ThemedText>
                 </TouchableOpacity>
             </View>
         );
@@ -53,7 +52,6 @@ export function CameraComp({ onReturn, setCardData }: CameraCompProps) {
     };
 
     const confirmPicture = () => {
-        // TODO: KOMMT HIER DER UPLOAD REIN?
         console.log('Foto bestätigt:', photoUri);
 
         /*
@@ -79,20 +77,24 @@ export function CameraComp({ onReturn, setCardData }: CameraCompProps) {
         onReturn(true);
     };
 
+    const exitCam = () => {
+        onReturn(false)
+    }
+
     return (
-        <View>
+        <View style={styles.componentContainer}>
             {photoUri ? (
                 <CameraRedo
                     photoUri={photoUri}
                     onRetake={retakePicture}
                     onConfirm={confirmPicture}
-                    onReturn={onReturn}
+                    onReturn={exitCam}
                 />
             ) : (
                 <Camera
                     cameraRef={cameraRef}
                     facing={facing}
-                    onReturn={onReturn}
+                    onReturn={exitCam}
                     onTakePicture={takePicture}
                     onSwitchCamera={() =>
                         setFacing(current =>

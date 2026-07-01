@@ -1,5 +1,6 @@
+import { ThemedText } from '@/components/themed-text';
 import { Ionicons } from '@expo/vector-icons';
-import { Image, Text, TouchableOpacity, View } from "react-native";
+import { Image, TouchableOpacity, View } from "react-native";
 import { styles } from "./camera-styles";
 
 type CameraRedoProps = {
@@ -13,7 +14,7 @@ type CameraRedoProps = {
 export function CameraRedo({ photoUri, onRetake, onConfirm, onReturn }: CameraRedoProps) {
 
     return (
-        <View style={styles.container}>
+        <View style={styles.cameraContainer}>
             <View style={styles.card}>
                 <Image source={{ uri: photoUri }} style={styles.image} />
                 <View style={styles.controls}>
@@ -21,7 +22,7 @@ export function CameraRedo({ photoUri, onRetake, onConfirm, onReturn }: CameraRe
                         <Ionicons name="close" size={32} color="#333"/>
                     </TouchableOpacity>
                     <TouchableOpacity style={styles.repeatButton} onPress={onRetake}>
-                        <Text>Wiederholen</Text>
+                        <ThemedText>Wiederholen</ThemedText>
                         <Ionicons name="refresh" size={32} color="#333"/>
                     </TouchableOpacity>
                     <TouchableOpacity onPress={onConfirm}>

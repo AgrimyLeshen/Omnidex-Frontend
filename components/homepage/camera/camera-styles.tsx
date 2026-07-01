@@ -2,12 +2,16 @@ import { StyleSheet } from "react-native";
 
 
 export const styles = StyleSheet.create({
-        container: {
-            height: 700,
-            flex: 1,
-            alignItems: 'center',
-            justifyContent: 'center',
+        componentContainer: {
+            height: "100%",
+            width: "100%",
         },
+
+        cameraContainer: {
+            height: "100%",
+            width: "100%",
+        },
+        
         card: {
             width: '95%',
             height: '95%',
@@ -47,7 +51,8 @@ export const styles = StyleSheet.create({
             backgroundColor: '#909090',
         },
 
-        // Camera page redo
+        //RedoComp
+
         image: {
             flex: 1,
             backgroundColor: '#D3D3D3',

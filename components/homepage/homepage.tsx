@@ -1,13 +1,11 @@
 import { CardType } from "@/app/types/card";
 import CameraIcon from "@/assets/icons/camera_icon.svg";
 import { useState } from "react";
-import { Animated, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { ThemedText } from "../themed-text";
 import { CameraCardPrev } from "./camera/cameraCardPrev";
 import { CameraComp } from "./camera/cameraComp";
 import { styles } from "./homepage-styles";
-
-import ScrollView = Animated.ScrollView;
 
 export function Homepage() {
     const [showCamera, setShowCamera] = useState(false);
@@ -15,8 +13,8 @@ export function Homepage() {
     const [cardData, setCardData] = useState<CardType | null>(null);
 
     const closeCamera = (withPreview: boolean = false) => {
+        if (withPreview) { setShowPreview(true); console.log('FotoCheck:', cardData); }
         setShowCamera(false);
-        if (withPreview) { setShowPreview(true); }
     };
 
     const closePreview = () => {
@@ -25,7 +23,7 @@ export function Homepage() {
     }
     
     return (
-        <ScrollView contentContainerStyle={styles.container}>
+        <View style={styles.container}>
             {!showCamera && !showPreview && (
                 <>
                     <View style={styles.cameraPanel}>
@@ -43,17 +41,17 @@ export function Homepage() {
 
             {showCamera && (
                 <CameraComp
-                    onReturn={() => setShowCamera(false)}
+                    onReturn={closeCamera}
                     setCardData={setCardData}
                 />
             )}
 
-            {showPreview && cardData && (
+            {(!showCamera) && showPreview && cardData && (
                 <CameraCardPrev
                     onReturn={closePreview}
                     cardType={cardData}
                 />
             )}
-        </ScrollView>
+        </View>
     );
 }
