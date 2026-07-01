@@ -1,5 +1,6 @@
 import { CardType } from "@/app/types/card";
-import CameraIcon from "@/assets/icons/camera_icon.svg";
+import { useRouter } from 'expo-router';
+import { CameraIcon } from "lucide-react-native";
 import { useState } from "react";
 import { TouchableOpacity, View } from 'react-native';
 import { ThemedText } from "../themed-text";
@@ -8,18 +9,25 @@ import { CameraComp } from "./camera/cameraComp";
 import { styles } from "./homepage-styles";
 
 export function Homepage() {
+    const router = useRouter();
     const [showCamera, setShowCamera] = useState(false);
     const [showPreview, setShowPreview] = useState(false);
     const [cardData, setCardData] = useState<CardType | null>(null);
 
     const closeCamera = (withPreview: boolean = false) => {
-        if (withPreview) { setShowPreview(true); console.log('FotoCheck:', cardData); }
+        if (withPreview) { setShowPreview(true); }
         setShowCamera(false);
     };
 
     const closePreview = () => {
         setCardData(null);
         setShowPreview(false);
+    }
+
+    const closeAndContinuePreview = () => {
+        setCardData(null);
+        setShowPreview(false);
+        router.push('/catalogue');
     }
     
     return (
@@ -48,6 +56,7 @@ export function Homepage() {
 
             {(!showCamera) && showPreview && cardData && (
                 <CameraCardPrev
+                    toCollection={closeAndContinuePreview}
                     onReturn={closePreview}
                     cardType={cardData}
                 />
@@ -55,3 +64,7 @@ export function Homepage() {
         </View>
     );
 }
+/*
+
+                    
+*/

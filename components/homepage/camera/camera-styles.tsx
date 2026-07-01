@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
             transform: [{translateX: '-50%'}],
             justifyContent: 'center',
             paddingVertical: 20,
-            gap: 32,
+            gap: 60,
         },
         mainButton: {
             width: 70,

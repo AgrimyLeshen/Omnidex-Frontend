@@ -68,7 +68,7 @@ export function CameraComp({ onReturn, setCardData }: CameraCompProps) {
             name: "Mint",
             number: "001",
             category: "tiere",
-            description: "...",
+            description: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
             img: "mint",
         };
 

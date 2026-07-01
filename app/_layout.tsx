@@ -15,12 +15,46 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { StyleSheet } from 'react-native';
 import 'react-native-reanimated';
+import { Auth } from './(auth)/auth';
+import { AuthProvider, useAuth } from './(auth)/authContext';
+
 
 SplashScreen.preventAutoHideAsync();
 
 export const unstable_settings = {
   anchor: '(tabs)',
 };
+
+function RootContent() {
+  const { token } = useAuth();
+
+  if (!token) {
+    return (
+    <LinearGradient
+      colors={['#e6c0ff', '#ffffff', '#b1f8ed']}
+      locations={[0, 0.5, 1]}
+      style={styles.container}
+    >
+      <Auth />
+    </LinearGradient>);
+  }
+
+  return (
+    <LinearGradient
+      colors={['#e6c0ff', '#ffffff', '#b1f8ed']}
+      locations={[0, 0.5, 1]}
+      style={styles.container}
+    >
+      <Stack screenOptions={{ contentStyle: { backgroundColor: 'transparent' } }}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+      </Stack>
+      <StatusBar style="auto" />
+    </LinearGradient>
+  );
+}
+
+
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
@@ -40,19 +74,12 @@ export default function RootLayout() {
 
   if (!loaded && !error) return null;
   console.warn('loaded:', loaded, 'error:', error);
+
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <LinearGradient
-        colors={['#e6c0ff', '#ffffff', '#b1f8ed']}
-        locations={[0, 0.5, 1]}
-        style={styles.container}
-      >
-        <Stack screenOptions={{ contentStyle: { backgroundColor: 'transparent' } }}>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-        </Stack>
-        <StatusBar style="auto" />
-      </LinearGradient>
+      <AuthProvider>
+        <RootContent />
+      </AuthProvider>
     </ThemeProvider>
   );
 }

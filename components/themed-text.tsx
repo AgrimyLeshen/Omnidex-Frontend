@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 32,
-    lineHeight: 32,
+    lineHeight: 42,
     fontFamily: 'EncodeSansSemiExpanded_700Bold',
   },
   subtitle: {

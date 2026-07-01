@@ -12,9 +12,9 @@ export const styles = StyleSheet.create({
             height: 75,
             width: 200,
             backgroundColor: 'white',
-            flex: 1,
             justifyContent: "center",
             alignItems: "center",
+            borderRadius: 30,
         }
     }
 )
