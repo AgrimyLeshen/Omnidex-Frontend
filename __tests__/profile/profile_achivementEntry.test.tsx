@@ -25,9 +25,9 @@ beforeEach(() => {
 });
 
 const baseProps = {
-    xpUser: 50,
-    xpForAchievement: 100,
-    xpForAchievementReward: 200,
+    currentProgress: 50,
+    required: 100,
+    achievementReward: 200,
     name: 'Test Achievement',
     isDone: false,
     icon: { uri: 'mocked-icon' },
@@ -45,12 +45,12 @@ describe('AchievementsEntry', () => {
 
     test('renders xp progress correctly', () => {
         const { getByText } = render(<AchievementsEntry {...baseProps} />);
-        expect(getByText(`${baseProps.xpUser}/${baseProps.xpForAchievement}`)).toBeTruthy();
+        expect(getByText(`${baseProps.currentProgress}/${baseProps.required}`)).toBeTruthy();
     });
 
     test('renders xp reward correctly', () => {
         const { getByText } = render(<AchievementsEntry {...baseProps} />);
-        expect(getByText(`+${baseProps.xpForAchievementReward} EXP`)).toBeTruthy();
+        expect(getByText(`+${baseProps.achievementReward} EXP`)).toBeTruthy();
     });
 
     test('uses icon when isDone is false', () => {
@@ -66,19 +66,19 @@ describe('AchievementsEntry', () => {
     });
 
     test('passes correct progress to ProgressBar', () => {
-        render(<AchievementsEntry {...baseProps} xpUser={50} xpForAchievement={100} />);
+        render(<AchievementsEntry {...baseProps} currentProgress={50} required={100} />);
         const props = mockProgressBar.mock.calls[0][0];
         expect(props.progress).toBe(50);
     });
 
     test('passes 0 progress when xpUser is 0', () => {
-        render(<AchievementsEntry {...baseProps} xpUser={0} />);
+        render(<AchievementsEntry {...baseProps} currentProgress={0} />);
         const props = mockProgressBar.mock.calls[0][0];
         expect(props.progress).toBe(0);
     });
 
     test('passes 100 progress when achievement is complete', () => {
-        render(<AchievementsEntry {...baseProps} xpUser={100} xpForAchievement={100} />);
+        render(<AchievementsEntry {...baseProps} currentProgress={100} required={100} />);
         const props = mockProgressBar.mock.calls[0][0];
         expect(props.progress).toBe(100);
     });

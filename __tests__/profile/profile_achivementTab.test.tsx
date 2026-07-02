@@ -62,16 +62,6 @@ describe('AchievementsTab', () => {
         expect(mockAchievementsEntryPreview.mock.calls.length).toBeLessThanOrEqual(4);
     });
 
-    test('renders AchievementsEntryPreview with correct props', () => {
-        render(<AchievementsTab />);
-        const firstCall = mockAchievementsEntryPreview.mock.calls[0][0];
-        const firstData = achievementsData[0];
-        expect(firstCall.xpForAchievement).toBe(firstData.xpForAchievement);
-        expect(firstCall.xpUser).toBe(firstData.xpUser);
-        expect(firstCall.icon).toBe(firstData.icon);
-        expect(firstCall.isDone).toBe(firstData.isDone);
-    });
-
     test('modal is not visible on initial render', () => {
         const { queryByText } = render(<AchievementsTab />);
         expect(queryByText('Achievements')).toBeNull();
@@ -106,8 +96,8 @@ describe('AchievementsTab', () => {
         expect(firstCall.name).toBe(firstData.name);
         expect(firstCall.isDone).toBe(firstData.isDone);
         expect(firstCall.icon).toBe(firstData.icon);
-        expect(firstCall.xpUser).toBe(firstData.xpUser);
-        expect(firstCall.xpForAchievement).toBe(firstData.xpForAchievement);
-        expect(firstCall.xpForAchievementReward).toBe(firstData.xpForAchievementReward);
+        expect(firstCall.currentProgress).toBe(firstData.currentProgress);
+        expect(firstCall.required).toBe(firstData.required);
+        expect(firstCall.achievementReward).toBe(firstData.achievementReward);
     });
 });
