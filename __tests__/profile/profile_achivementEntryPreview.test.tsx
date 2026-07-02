@@ -19,9 +19,9 @@ beforeEach(() => {
 const baseProps = {
     icon: { uri: 'mocked-icon' },
     isDone: false,
-    xpUser: 50,
-    xpForAchievement: 100,
-    xpForAchievementReward: 200,
+    currentProgress: 50,
+    required: 100,
+    achievementReward: 200,
     name: 'Test Achievement',
     id: 1,
 };
@@ -51,19 +51,19 @@ describe('AchievementsEntryPreview', () => {
     });
 
     test('passes correct progress to ProgressBar', () => {
-        render(<AchievementsEntryPreview {...baseProps} xpUser={50} xpForAchievement={100} />);
+        render(<AchievementsEntryPreview {...baseProps} currentProgress={50} required={100} />);
         const props = mockProgressBar.mock.calls[0][0];
         expect(props.progress).toBe(50);
     });
 
     test('passes 0 progress when xpUser is 0', () => {
-        render(<AchievementsEntryPreview {...baseProps} xpUser={0} xpForAchievement={100} />);
+        render(<AchievementsEntryPreview {...baseProps} currentProgress={0} required={100} />);
         const props = mockProgressBar.mock.calls[0][0];
         expect(props.progress).toBe(0);
     });
 
     test('passes 100 progress when xpUser equals xpForAchievement', () => {
-        render(<AchievementsEntryPreview {...baseProps} xpUser={100} xpForAchievement={100} />);
+        render(<AchievementsEntryPreview {...baseProps} currentProgress={100} required={100} />);
         const props = mockProgressBar.mock.calls[0][0];
         expect(props.progress).toBe(100);
     });

@@ -2,7 +2,7 @@
 
 import { act } from 'react';
 import renderer from 'react-test-renderer';
-import Intro from '../app/(tabs)/home';
+import Intro from '../app/(tabs)/Intro';
 
 test('renders correctly', () => {
   let tree;
