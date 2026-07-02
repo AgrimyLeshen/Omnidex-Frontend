@@ -6,4 +6,3 @@ export type Achievements = {
     icon: any,
     achievementReward?: number
 }
-//
