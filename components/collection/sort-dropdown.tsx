@@ -16,6 +16,7 @@ export default function SortDropdown({value,onChange,}: Props) {
   return (
     <View style={styles.container}>
         <Pressable
+            testID="sort-button"
             style={styles.button}
             onPress={() => setOpen(prev => !prev)}
         >
