@@ -8,26 +8,45 @@ type LoginProps = {
     toLogin: () => void;
 }
 
+type Errors = {
+  username?: string;
+  email?: string;
+  password?: string;
+};
+
 export function Register({toLogin}:LoginProps) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [email, setEmail] = useState("");
+    const [errors, setErrors] = useState<Errors>({});
     const { login } = useAuth();
 
     const testUsername = "test"
     const testPassword = "test"
     const testEmail = "test"
-    
-    const handleLogin = async () => {
-        // Später kommt hier der Fetch zum Backend hin.
-        
-        if(username === testUsername && password === testPassword && email === testEmail) {
-            const fakeToken = "123456789abcdef";
 
-            login(fakeToken);
+    const handleRegister = async () => {
+        const newErrors: Errors = {};
+
+        if (!username) newErrors.username = "Bitte Username eingeben";
+        if (!email) newErrors.email = "Bitte Email eingeben";
+        if (!password) newErrors.password = "Bitte Passwort eingeben";
+
+        if (Object.keys(newErrors).length > 0) {
+            setErrors(newErrors);
+            return;
         }
-        else {
 
+        if (username === testUsername && email === testEmail && password === testPassword) {
+            //hier müsste dann euer fetch rein
+            //plus minus anpassen und errors von fetch usw
+            
+            login("fake-token");
+        }
+
+        if (email === testEmail) {
+            setErrors({ email: "Email ist bereits vergeben." });
+            return;
         }
     };
 
@@ -46,6 +65,11 @@ export function Register({toLogin}:LoginProps) {
                     placeholder="Username"
                     autoCapitalize="none"
                 />
+                {errors.username && (
+                    <ThemedText style={{ alignSelf: "center" }} type="error">
+                        {errors.username}
+                    </ThemedText>
+                )}
             </View>
             <View style={styles.inputBlock}>
                 <ThemedText type='subtitle'>Email</ThemedText>
@@ -56,6 +80,11 @@ export function Register({toLogin}:LoginProps) {
                     placeholder="Email"
                     autoCapitalize="none"
                 />
+                {errors.email && (
+                    <ThemedText style={{ alignSelf: "center" }} type="error">
+                        {errors.email}
+                    </ThemedText>
+                )}
             </View>
             <View style={styles.inputBlock}>
                 <ThemedText type='subtitle'>Passwort</ThemedText>
@@ -66,8 +95,13 @@ export function Register({toLogin}:LoginProps) {
                     placeholder="Passwort"
                     autoCapitalize="none"
                 />
+                {errors.password && (
+                    <ThemedText style={{ alignSelf: "center" }} type="error">
+                        {errors.password}
+                    </ThemedText>
+                )}
             </View>
-            <TouchableOpacity onPress={handleLogin} style={styles.commitButton}>
+            <TouchableOpacity onPress={handleRegister} style={styles.commitButton}>
                 <ThemedText>Registrieren</ThemedText>
             </TouchableOpacity>
             <View style={styles.switchArea}>

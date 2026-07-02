@@ -8,25 +8,41 @@ type LoginProps = {
     toRegister: () => void;
 }
 
+type Errors = {
+  email?: string;
+  password?: string;
+};
+
 export function Login({toRegister}:LoginProps) {
-    const [username, setUsername] = useState("");
+    const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [errors, setErrors] = useState<Errors>({});
     const { login } = useAuth();
 
-    const testUsername = "test"
+    const testEmail = "test"
     const testPassword = "test"
     
     const handleLogin = async () => {
-        // Später kommt hier der Fetch zum Backend hin.
-        
-        if(username === testUsername && password === testPassword) {
-            const fakeToken = "123456789abcdef";
+        const newErrors: Errors = {};
 
-            login(fakeToken);
-        }
-        else {
+        if (!email) newErrors.email = "Bitte Email eingeben";
+        if (!password) newErrors.password = "Bitte Passwort eingeben";
 
+        if (Object.keys(newErrors).length > 0) {
+            setErrors(newErrors);
+            return;
         }
+
+        if (email === testEmail && password === testPassword) {
+            setErrors({});
+            login("fake-token");
+            return;
+        }
+
+        setErrors({
+            email: "Email oder Passwort ungültig.",
+            password: "Email oder Passwort ungültig.",
+        });
     };
 
     return (
@@ -36,24 +52,34 @@ export function Login({toRegister}:LoginProps) {
             </View>
             
             <View style={styles.inputBlock}>
-                <ThemedText type='subtitle'>Username</ThemedText>
+                <ThemedText type='subtitle'>Email:</ThemedText>
                 <TextInput
                     style={styles.input}
-                    value={username}
-                    onChangeText={setUsername}
-                    placeholder="Username"
+                    value={email}
+                    onChangeText={setEmail}
+                    placeholder="Email eingeben ..."
                     autoCapitalize="none"
                 />
+                {errors.email && (
+                    <ThemedText style={{ alignSelf: "center" }} type="error">
+                        {errors.email}
+                    </ThemedText>
+                )}
             </View>
             <View style={styles.inputBlock}>
-                <ThemedText type='subtitle'>Passwort</ThemedText>
+                <ThemedText type='subtitle'>Passwort:</ThemedText>
                 <TextInput
                     style={styles.input}
                     value={password}
                     onChangeText={setPassword}
-                    placeholder="Passwort"
+                    placeholder="Passwort eingeben ..."
                     autoCapitalize="none"
                 />
+                {errors.password && (
+                    <ThemedText style={{ alignSelf: "center" }} type="error">
+                        {errors.password}
+                    </ThemedText>
+                )}
             </View>
             <TouchableOpacity onPress={handleLogin} style={styles.commitButton}>
                 <ThemedText>Login</ThemedText>
