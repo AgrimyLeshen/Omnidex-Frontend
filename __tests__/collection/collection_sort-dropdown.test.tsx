@@ -24,7 +24,7 @@ describe("SortDropdown", () => {
     test("calls onChange with name-asc when Alphabetisch is selected", () => {
         const mockChange = jest.fn();
 
-        const { getByTestId } = render(
+        const { getByTestId, getByText } = render(
             <SortDropdown value="newest" onChange={mockChange} />
         );
 
@@ -37,7 +37,7 @@ describe("SortDropdown", () => {
     test("calls onChange with newest when Neueste is selected", () => {
         const mockChange = jest.fn();
 
-        const { getByTestId } = render(
+        const { getByTestId, getByText } = render(
             <SortDropdown value="name-asc" onChange={mockChange} />
         );
 

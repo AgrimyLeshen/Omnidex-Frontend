@@ -91,7 +91,7 @@ export default function Catalogue() {
               icon= {CardCounter}
             />
             <CategoryGrid/>
-            <View style={styles.controls}>
+            <View testID='controls' style={styles.controls}>
               <SortDropdown
                 value={sortBy}
                 onChange={setSortBy}
@@ -117,6 +117,7 @@ export default function Catalogue() {
           </ScrollView>
         </Pressable>
         <Modal
+        testID='card-modal'
           visible={!!editedCard}
           transparent
           animationType='fade'
