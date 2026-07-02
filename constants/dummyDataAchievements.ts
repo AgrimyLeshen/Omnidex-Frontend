@@ -4,7 +4,7 @@ import { Profil } from "@/app/types/profile";
 
 export const achievementsData: Achievements[] = [
   {
-    name: "Goone 5 mal",
+    name: "Mach Fotos 5 mal",
     icon: require('@/assets/images/e2b42504ed5643b.webp'),
     isDone: false,
     xpUser: 30,
