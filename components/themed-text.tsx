@@ -5,7 +5,7 @@ import { useThemeColor } from '@/hooks/use-theme-color';
 export type ThemedTextProps = TextProps & {
   lightColor?: string;
   darkColor?: string;
-  type?: 'default' | 'title' | 'defaultSemiBold' | 'subtitle' | 'link' | 'error';
+  type?: 'default' | 'title' | 'defaultSemiBold' | 'subtitle' | 'link' | 'error' | 'googleText';
 };
 
 export function ThemedText({
@@ -27,6 +27,7 @@ export function ThemedText({
         type === 'subtitle' ? styles.subtitle : undefined,
         type === 'link' ? styles.link : undefined,
         type === 'error' ? styles.error : undefined,
+        type === 'googleText' ? styles.googleText : undefined,
         style,
       ]}
       {...rest}
@@ -65,5 +66,11 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     fontFamily: 'EncodeSansSemiExpanded_400Regular',
     color: "red",
+  },
+  googleText: {
+    fontSize: 16,
+    lineHeight: 24,
+    fontFamily: 'EncodeSansSemiExpanded_400Regular',
+    color: "white",
   },
 });

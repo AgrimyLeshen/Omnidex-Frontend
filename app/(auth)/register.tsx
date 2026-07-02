@@ -1,3 +1,4 @@
+import Google from '@/assets/icons/Google_icon.svg';
 import { ThemedText } from '@/components/themed-text';
 import { useState } from 'react';
 import { TextInput, TouchableOpacity, View } from 'react-native';
@@ -24,6 +25,10 @@ export function Register({toLogin}:LoginProps) {
     const testUsername = "test"
     const testPassword = "test"
     const testEmail = "test"
+
+    const googleLogin = async () => {
+        login("fake-token");
+    };
 
     const handleRegister = async () => {
         const newErrors: Errors = {};
@@ -56,6 +61,10 @@ export function Register({toLogin}:LoginProps) {
                 <ThemedText type='title'>Registrieren</ThemedText>
             </View>
             
+             <TouchableOpacity onPress={googleLogin} style={styles.googleButton}>
+                <Google width={24} height={24}></Google>
+                <ThemedText type='googleText'>Continue with Google</ThemedText>
+            </TouchableOpacity>
             <View style={styles.inputBlock}>
                 <ThemedText type='subtitle'>Username</ThemedText>
                 <TextInput

@@ -1,3 +1,4 @@
+import Google from '@/assets/icons/Google_icon.svg';
 import { ThemedText } from '@/components/themed-text';
 import { useState } from 'react';
 import { TextInput, TouchableOpacity, View } from 'react-native';
@@ -21,6 +22,10 @@ export function Login({toRegister}:LoginProps) {
 
     const testEmail = "test"
     const testPassword = "test"
+
+    const googleLogin = async () => {
+        login("fake-token");
+    };
     
     const handleLogin = async () => {
         const newErrors: Errors = {};
@@ -51,6 +56,10 @@ export function Login({toRegister}:LoginProps) {
                 <ThemedText type='title'>Login</ThemedText>
             </View>
             
+            <TouchableOpacity onPress={googleLogin} style={styles.googleButton}>
+                <Google width={24} height={24}></Google>
+                <ThemedText type='googleText'>Continue with Google</ThemedText>
+            </TouchableOpacity>
             <View style={styles.inputBlock}>
                 <ThemedText type='subtitle'>Email:</ThemedText>
                 <TextInput

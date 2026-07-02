@@ -43,6 +43,17 @@ export const styles = StyleSheet.create({
         alignItems: "center",
         borderRadius: 25,
     },
+    googleButton: {
+        width: "auto",
+        height: "auto",
+        padding: 10,
+        backgroundColor: "#000000",
+        flexDirection: "row",
+        justifyContent: "center",
+        alignItems: "center",
+        borderRadius: 12,
+        gap: 10,
+    },
     switchArea: {
         flexDirection: 'column',
         gap: 4,
