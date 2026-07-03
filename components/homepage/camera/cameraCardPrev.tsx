@@ -18,15 +18,18 @@ export function CameraCardPrev({toCollection, onReturn, cardType}: CameraCardPre
 
     return (
         <View style={styles.container}>
-            <Card {...cardType}/>
-            <TouchableOpacity style={styles.button} onPress={toCollection}>
-                <ThemedText>Zur Collection</ThemedText>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.exitButton} onPress={onReturn}>
-                <Ionicons name="close" size={32} color="#333"/>
-            </TouchableOpacity>
+            <Card {...cardType} />
+
+            <View style={styles.buttonRow}>
+                <TouchableOpacity style={styles.button} onPress={toCollection}>
+                    <ThemedText>Zur Collection</ThemedText>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={styles.exitButton} onPress={onReturn}>
+                    <Ionicons name="close" size={32} color="#333" />
+                </TouchableOpacity>
+            </View>
         </View>
-        
-    )
+    );
 }
 

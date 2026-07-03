@@ -19,6 +19,7 @@ import {SortOption} from '../../lib/types/sort-options';
 import {useFocusEffect} from "expo-router";
 import {useAuth} from "@/app/(auth)/authContext";
 import {Category} from "@/lib/types/categories";
+import { useRef } from "react";
 
 
 export default function Catalogue() {
@@ -27,6 +28,7 @@ export default function Catalogue() {
     const [isEditMode, setIsEditMode] = useState(false);
     const [editedCard, setEditedCard] = useState<CardType | null>(null);
     const [cards, setCards] = useState<CardType[]>([]);
+    const cacheRef = useRef<CardType[] | null>(null);
 
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [search, setSearch] = useState("");
@@ -63,6 +65,7 @@ export default function Catalogue() {
                     style: 'destructive',
                     onPress: () => {
                         setCards(prev => prev.filter(card => card.id !== editedCard.id));
+                        cacheRef.current = null;
                         closeModal();
                     },
                 },
@@ -102,12 +105,21 @@ export default function Catalogue() {
             throw new Error(`Fetch failed: ${response.status}`);
             loginWithRefreshToken();
         }
+        cacheRef.current = null;
     }
 
 
     useFocusEffect(
         useCallback(() => {
+
             const fetchAllCards = async () => {
+
+                // 👉 CACHE HIT → kein fetch
+                if (cacheRef.current) {
+                    setCards(cacheRef.current);
+                    return;
+                }
+
                 const url = `${backendBase}/v1/collection/me`;
 
                 const response = await fetch(url, {
@@ -120,12 +132,11 @@ export default function Catalogue() {
 
                 if (!response.ok) {
                     throw new Error(`Fetch failed: ${response.status}`);
-                    loginWithRefreshToken();
                 }
-                const data = await response.json();
-                console.log("Fetched cards");
 
-                const cards = data.items.map((res: any) => ({
+                const data = await response.json();
+
+                const mapped = data.items.map((res: any) => ({
                     id: res.id,
                     name: res.label,
                     number: res.id,
@@ -134,55 +145,57 @@ export default function Catalogue() {
                     img: res.image_url,
                 }));
 
-                setCards(cards);
-            }
+                // 👉 CACHE SET
+                cacheRef.current = mapped;
+
+                setCards(mapped);
+            };
 
             fetchAllCards();
-        }, []));
+        }, [])
+    );
 
     return (
         <LinearGradient
             colors={['#fdd1fb', '#c5faff']}
             style={{flex: 1}}
         >
-            <SafeAreaView style={styles.container}>
-                <Pressable onPress={closeSearch} style={{flex: 1}}>
-                    <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-                        <CollectionHeader
-                            name="Collection"
-                            totalCards={cards.length}
-                            category='standard'
-                            icon={CardCounter}
+            <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
+                <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+                    <CollectionHeader
+                        name="Collection"
+                        totalCards={cards.length}
+                        category='standard'
+                        icon={CardCounter}
+                    />
+                    <CategoryGrid/>
+                    <View testID='controls' style={styles.controls}>
+                        <SortDropdown
+                            value={sortBy}
+                            onChange={setSortBy}
                         />
-                        <CategoryGrid/>
-                        <View testID='controls' style={styles.controls}>
-                            <SortDropdown
-                                value={sortBy}
-                                onChange={setSortBy}
-                            />
-                            {isSearchOpen ? (
-                                <View style={{flex: 1}}>
-                                    <SearchBar
-                                        value={search}
-                                        onChangeText={setSearch}
-                                        onClose={() => setIsSearchOpen(false)}
-                                    />
-                                </View>
-                            ) : (
-                                <SearchButton
-                                    onPress={() => setIsSearchOpen(true)}
+                        {isSearchOpen ? (
+                            <View style={{flex: 1}}>
+                                <SearchBar
+                                    value={search}
+                                    onChangeText={setSearch}
+                                    onClose={() => setIsSearchOpen(false)}
                                 />
-                            )}
-                        </View>
-                        <CardGrid
-                            cards={filteredCards}
-                            onCardPress={(card) => {
-                                setselectedCard(card);
-                                setEditedCard(card)
-                            }}
-                        />
-                    </ScrollView>
-                </Pressable>
+                            </View>
+                        ) : (
+                            <SearchButton
+                                onPress={() => setIsSearchOpen(true)}
+                            />
+                        )}
+                    </View>
+                    <CardGrid
+                        cards={filteredCards}
+                        onCardPress={(card) => {
+                            setselectedCard(card);
+                            setEditedCard(card)
+                        }}
+                    />
+                </ScrollView>
                 <Modal
                     testID='card-modal'
                     visible={!!editedCard}
@@ -243,7 +256,7 @@ const styles = StyleSheet.create({
     content: {
         paddingTop: 20,
         paddingHorizontal: 16,
-        paddingBottom: 40,
+        paddingBottom: 0,
         gap: 16
     },
 

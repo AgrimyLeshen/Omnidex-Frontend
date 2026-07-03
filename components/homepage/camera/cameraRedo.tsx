@@ -18,14 +18,20 @@ export function CameraRedo({ photoUri, onRetake, onConfirm, onReturn }: CameraRe
             <View style={styles.card}>
                 <Image source={{ uri: photoUri }} style={styles.image} />
                 <View style={styles.controls}>
-                    <TouchableOpacity onPress={onReturn}>
-                        <Ionicons name="close" size={32} color="#333"/>
+                    <TouchableOpacity style={styles.controlSide} onPress={onReturn}>
+                        <Ionicons name="close" size={32} color="#333" />
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.repeatButton} onPress={onRetake}>
+
+                    <View style={styles.divider} />
+
+                    <TouchableOpacity style={styles.controlMiddle} onPress={onRetake}>
                         <ThemedText>Wiederholen</ThemedText>
-                        <Ionicons name="refresh" size={32} color="#333"/>
+                        <Ionicons name="refresh" size={24} color="#333" />
                     </TouchableOpacity>
-                    <TouchableOpacity onPress={onConfirm}>
+
+                    <View style={styles.divider} />
+
+                    <TouchableOpacity style={styles.controlSide} onPress={onConfirm}>
                         <Ionicons name="checkmark" size={32} color="#333" />
                     </TouchableOpacity>
                 </View>

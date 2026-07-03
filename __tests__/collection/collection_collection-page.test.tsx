@@ -1,4 +1,4 @@
-import CategoryPage from "@/app/(tabs)/category/[category]";
+import CategoryPage from "../../app/category/[category]";
 import { act, fireEvent, render } from "@testing-library/react-native";
 import { Alert } from "react-native";
 

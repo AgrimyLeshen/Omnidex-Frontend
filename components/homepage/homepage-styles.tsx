@@ -6,25 +6,27 @@ export const styles = StyleSheet.create({
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        gap: 50,
     },
 
     cameraPanel: {
         width: 250,
         height: 300,
-        backgroundColor: "#fff",
-        borderRadius: 30,
         justifyContent: "space-evenly",
         alignItems: "center",
     },
 
     button: {
-        width: 150,
-        height: 50,
+        width: 200,
+        height: 60,
         borderRadius: 90,
         borderColor: "black",
         backgroundColor: "white",
         justifyContent: "center",
         alignItems: "center",
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.2,
+        shadowRadius: 6,
+        elevation: 6,
     },
 });

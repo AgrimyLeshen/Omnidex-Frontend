@@ -20,7 +20,7 @@ export default function CardGrid({cards, onCardPress}: CardGridType) {
       renderItem={({ item }) => (
         <View style={{ margin: 4, alignItems: "center"
          }}>
-          <Card 
+          <Card
             {...item}
             size="grid"
             onPress={() => onCardPress(item)}

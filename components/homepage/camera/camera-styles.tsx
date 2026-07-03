@@ -28,14 +28,6 @@ export const styles = StyleSheet.create({
             marginBottom: 0,
             borderRadius: 16,
         },
-        controls: {
-            flexDirection: 'row',
-            justifyContent: 'space-evenly',
-            alignItems: 'center',
-            width: '100%',
-            paddingHorizontal: 24,
-            paddingVertical: 20,
-        },
         mainButton: {
             width: 70,
             height: 70,
@@ -50,13 +42,11 @@ export const styles = StyleSheet.create({
             borderRadius: 25,
             backgroundColor: '#909090',
         },
-
-        //RedoComp
-
         image: {
             flex: 1,
             backgroundColor: '#D3D3D3',
             margin: 20,
+            marginBottom: 0,
             borderRadius: 16,
         },
         redoControls: {
@@ -69,13 +59,76 @@ export const styles = StyleSheet.create({
             gap: 12,
             alignItems: 'center',
         },
+        controls: {
+            width: "90%",
+            alignSelf: "center",
+            flexDirection: "row",
+            alignItems: "center",
+            borderWidth: 1,
+            borderColor: "#BDBDBD",
+            borderRadius: 20,
+            overflow: "hidden",
+            margin: 20,
+        },
+
+        controlSide: {
+            width: 60,
+            justifyContent: "center",
+            alignItems: "center",
+            paddingVertical: 14,
+        },
+
+        controlMiddle: {
+            flex: 1,
+            flexDirection: "row",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: 8,
+            paddingVertical: 14,
+        },
+
+        divider: {
+            width: 1,
+            alignSelf: "stretch",
+            backgroundColor: "#BDBDBD",
+        },
+
         repeatButton: {
-            flexDirection: 'row',
-            alignItems: 'center',
-            gap: 6,
-            borderRadius: 16,
-            borderWidth: 3,
-            padding: 6
-        }
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 8,
+            paddingHorizontal: 16,
+            paddingVertical: 10,
+
+            borderWidth: 1.5,
+            borderColor: "#909090",
+            borderRadius: 9999,
+        },
+        bottomBar: {
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-evenly",
+            paddingVertical: 18,
+            paddingHorizontal: 20,
+        },
+        sideButton: {
+            justifyContent: "center",
+            alignItems: "center",
+            padding: 10,
+        },
+        shutterButton: {
+            width: 76,
+            height: 76,
+            borderRadius: 38,
+            backgroundColor: "#D9D9D9",
+            justifyContent: "center",
+            alignItems: "center",
+        },
+        shutterInner: {
+            width: 54,
+            height: 54,
+            borderRadius: 27,
+            backgroundColor: "#909090",
+        },
     }
 )

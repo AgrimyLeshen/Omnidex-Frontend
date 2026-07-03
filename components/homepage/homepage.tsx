@@ -7,6 +7,8 @@ import { ThemedText } from "../themed-text";
 import { CameraCardPrev } from "./camera/cameraCardPrev";
 import { CameraComp } from "./camera/cameraComp";
 import { styles } from "./homepage-styles";
+import { Image } from "expo-image";
+
 
 export function Homepage() {
     const router = useRouter();
@@ -35,14 +37,19 @@ export function Homepage() {
             {!showCamera && !showPreview && (
                 <>
                     <View style={styles.cameraPanel}>
-                        <CameraIcon width={150} height={150} />
+                        <Image
+                            source={require("../../assets/images/omnidex-ico.png")}
+                            style={{ width: 200, height: 200 }}
+                        />
                     </View>
 
                     <TouchableOpacity
                         style={styles.button}
                         onPress={() => setShowCamera(true)}
                     >
-                        <ThemedText>Let&#39;s do it</ThemedText>
+                        <ThemedText style={{ fontSize: 20, fontWeight: "bold" }}>
+                            Let&#39;s go!
+                        </ThemedText>
                     </TouchableOpacity>
                 </>
             )}
