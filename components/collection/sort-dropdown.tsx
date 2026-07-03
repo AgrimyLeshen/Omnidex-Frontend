@@ -1,4 +1,4 @@
-import { SortOption } from "@/app/types/sort-options";
+import { SortOption } from "../../lib/types/sort-options";
 import Arrow from "@/assets/icons/Arrow.svg";
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";

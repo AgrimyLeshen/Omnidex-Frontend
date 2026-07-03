@@ -1,4 +1,4 @@
-import { CardType } from "@/app/types/card";
+import { CardType } from "../../lib/types/card";
 import { FlatList, View } from "react-native";
 import { Card } from "../card";
 

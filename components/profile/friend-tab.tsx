@@ -1,4 +1,4 @@
-import { Friend } from "@/app/types/friend";
+import { Friend } from "../../lib/types/friend";
 import { dummyDataFriends } from "@/constants/dummyDataFriends";
 import { Fonts } from "@/constants/fonts";
 import { Image } from "expo-image";

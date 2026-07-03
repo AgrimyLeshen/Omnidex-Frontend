@@ -1,5 +1,5 @@
-import { CardType } from "@/app/types/card";
-import { Category } from "@/app/types/categories";
+import { CardType } from "../lib/types/card";
+import { Category } from "../lib/types/categories";
 import { CATEGORIES } from "@/constants/categories";
 import { Fonts } from "@/constants/fonts";
 import { Image } from "expo-image";
@@ -30,7 +30,7 @@ const picMap: Record<string, any> = {
             >
                 <Image
                     style={styles.coverImage}
-                    source={picMap[img] ?? picMap["@/assets/images/plant.jpg"]}
+                    source={img ? {uri: img} : require("@/assets/images/plant.jpg")}
                     alt="card-front"
                     contentFit="cover"
                 />
@@ -92,7 +92,7 @@ const createStyles = (scale: number) => {
         container: {
             position: "relative",
             width: s(350),
-            height: s(536),
+            height: "auto",
 
             backgroundColor: "#FFFFFF",
 

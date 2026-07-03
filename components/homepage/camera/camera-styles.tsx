@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import {StyleSheet} from "react-native";
 
 
 export const styles = StyleSheet.create({
@@ -8,10 +8,11 @@ export const styles = StyleSheet.create({
         },
 
         cameraContainer: {
-            height: "100%",
-            width: "100%",
+            flex: 1,
+            justifyContent: "center",
+            alignItems: "center",
         },
-        
+
         card: {
             width: '95%',
             height: '95%',

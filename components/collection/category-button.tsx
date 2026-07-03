@@ -1,4 +1,4 @@
-import { CategoryButtonType } from '@/app/types/category-button';
+import { CategoryButtonType } from '../../lib/types/category-button';
 import { CATEGORIES } from "@/constants/categories";
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';

@@ -1,4 +1,4 @@
-import { Friend } from "@/app/types/friend";
+import { Friend } from "../../lib/types/friend";
 import { Fonts } from "@/constants/fonts";
 import { Image } from "expo-image";
 import { StyleSheet, View } from "react-native";

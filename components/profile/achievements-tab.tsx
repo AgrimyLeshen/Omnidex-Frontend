@@ -1,16 +1,87 @@
-import { Achievements } from "@/app/types/achievement";
+import { Achievements } from "../../lib/types/achievement";
 import { achievementsData } from "@/constants/dummyDataAchievements";
 import { Fonts } from "@/constants/fonts";
 import { ArrowRight, X } from "lucide-react-native";
-import { useState } from "react";
+import {useEffect, useState} from "react";
 import { Modal, ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ThemedText } from "../themed-text";
 import AchievementsEntry from "./achievements-entry";
 import AchievementsEntryPreview from "./achievements-entry-preview";
+import {useAuth} from "@/app/(auth)/authContext";
 
 function AchievementsTab() {
     const [modalVisible, setModalVisible] = useState(false);
+    const {userId, accessToken, loginWithRefreshToken} = useAuth();
+    const backendBase = process.env.EXPO_PUBLIC_BACKEND_URL;
+    const [achievements, setAchievements] = useState<Achievements[]>([]);
+
+    useEffect(() => {
+        const assembleAchievements = async () => {
+            let achievements = []
+            let progress = []
+
+            try {
+                const response = await fetch(`${backendBase}/v1/achievements`, {
+                    method: "GET",
+                    headers: {
+                        Authorization: `Bearer ${accessToken}`,
+                        "Content-Type": "application/json",
+                    },
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch achievements");
+                    loginWithRefreshToken();
+                }
+
+                const data = await response.json();
+                achievements = data.achievements;
+
+            } catch (error) {
+                console.error("Error fetching achievements:", error);
+            }
+
+            try {
+                const response = await fetch(`${backendBase}/v1/achievements/progress`, {
+                    method: "GET",
+                    headers: {
+                        Authorization: `Bearer ${accessToken}`,
+                        "Content-Type": "application/json",
+                    },
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch achievements");
+                    loginWithRefreshToken();
+                }
+
+                const data = await response.json();
+                progress = data["achievement progress"];
+                console.log("Progress:", progress);
+
+            } catch (error) {
+                console.error("Error fetching achievements:", error);
+            }
+
+            const merged: Achievements[] = achievements.map((a: { id: any; name: any; required: any; icon: any; achievementReward: any; }) => {
+                const p = progress.find((x: { achievement_id: any; }) => x.achievement_id === a.id);
+
+                return {
+                    name: a.name,
+                    required: a.required,
+                    icon: a.icon,
+                    achievementReward: a.achievementReward,
+                    currentProgress: p?.currentProgress ?? 0,
+                    isDone: p?.isDone ?? false,
+                };
+            });
+            setAchievements(merged);
+        }
+
+        assembleAchievements();
+    }, [])
+
     return(
         <View style={styles.wrapper}>
             <View style={styles.previewSection}>
@@ -25,7 +96,7 @@ function AchievementsTab() {
                 >
                     <View style={styles.rowContent}>
                         <View style={styles.achievementRow}>
-                            {achievementsData.slice(0, 4).map((achievement: Achievements, id: number) => (
+                            {achievements.slice(0, 4).map((achievement: Achievements, id: number) => (
                                 <AchievementsEntryPreview 
                                     key={id}
                                     {...achievement}
@@ -56,7 +127,7 @@ function AchievementsTab() {
                             </View>
 
                             <ScrollView>
-                                {achievementsData.map((achievement: Achievements, id: number) => (
+                                {achievements.map((achievement: Achievements, id: number) => (
                                     <AchievementsEntry
                                         key={id}
                                         {...achievement}

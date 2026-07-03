@@ -1,32 +1,39 @@
 import Google from '@/assets/icons/Google_icon.svg';
-import { ThemedText } from '@/components/themed-text';
-import { useState } from 'react';
-import { TextInput, TouchableOpacity, View } from 'react-native';
-import { useAuth } from '../(auth)/authContext';
-import { styles } from './auth-styles';
+import {ThemedText} from '@/components/themed-text';
+import {useEffect, useState} from 'react';
+import {TextInput, TouchableOpacity, View} from 'react-native';
+import {useAuth} from '../(auth)/authContext';
+import {styles} from './auth-styles';
+import * as WebBrowser from "expo-web-browser";
+import * as Linking from "expo-linking";
 
 type LoginProps = {
     toRegister: () => void;
 }
 
 type Errors = {
-  email?: string;
-  password?: string;
+    email?: string;
+    password?: string;
 };
 
-export function Login({toRegister}:LoginProps) {
+export function Login({toRegister}: LoginProps) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [errors, setErrors] = useState<Errors>({});
-    const { login } = useAuth();
+    const {login, loginWithRefreshToken, loginWithGoogle} = useAuth();
 
-    const testEmail = "test"
-    const testPassword = "test"
+    useEffect(() => {
+        loginWithRefreshToken()
+
+        return () => {
+
+        };
+    }, []);
 
     const googleLogin = async () => {
-        login("fake-token");
+        await loginWithGoogle()
     };
-    
+
     const handleLogin = async () => {
         const newErrors: Errors = {};
 
@@ -38,9 +45,8 @@ export function Login({toRegister}:LoginProps) {
             return;
         }
 
-        if (email === testEmail && password === testPassword) {
-            setErrors({});
-            login("fake-token");
+        setErrors({});
+        if (await login(email, password)) {
             return;
         }
 
@@ -55,7 +61,7 @@ export function Login({toRegister}:LoginProps) {
             <View style={styles.titleArea}>
                 <ThemedText type='title'>Login</ThemedText>
             </View>
-            
+
             <TouchableOpacity onPress={googleLogin} style={styles.googleButton}>
                 <Google width={24} height={24}></Google>
                 <ThemedText type='googleText'>Continue with Google</ThemedText>
@@ -70,7 +76,7 @@ export function Login({toRegister}:LoginProps) {
                     autoCapitalize="none"
                 />
                 {errors.email && (
-                    <ThemedText style={{ alignSelf: "center" }} type="error">
+                    <ThemedText style={{alignSelf: "center"}} type="error">
                         {errors.email}
                     </ThemedText>
                 )}
@@ -85,7 +91,7 @@ export function Login({toRegister}:LoginProps) {
                     autoCapitalize="none"
                 />
                 {errors.password && (
-                    <ThemedText style={{ alignSelf: "center" }} type="error">
+                    <ThemedText style={{alignSelf: "center"}} type="error">
                         {errors.password}
                     </ThemedText>
                 )}

@@ -1,4 +1,4 @@
-import { Achievements } from "@/app/types/achievement";
+import { Achievements } from "../../lib/types/achievement";
 import { Fonts } from "@/constants/fonts";
 import { Image } from "expo-image";
 import { StyleSheet, View } from "react-native";

@@ -1,4 +1,4 @@
-import { CardType } from "@/app/types/card";
+import { CardType } from "../lib/types/card";
 
 
 export const cards: CardType[] = [

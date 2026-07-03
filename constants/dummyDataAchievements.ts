@@ -1,6 +1,6 @@
 
-import { Achievements } from "@/app/types/achievement";
-import { Profil } from "@/app/types/profile";
+import { Achievements } from "../lib/types/achievement";
+import { Profil } from "../lib/types/profile";
 
 export const achievementsData: Achievements[] = [
   {

@@ -1,4 +1,4 @@
-import { CardType } from "@/app/types/card";
+import { CardType } from "../../lib/types/card";
 import { useRouter } from 'expo-router';
 import { CameraIcon } from "lucide-react-native";
 import { useState } from "react";
@@ -42,7 +42,7 @@ export function Homepage() {
                         style={styles.button}
                         onPress={() => setShowCamera(true)}
                     >
-                        <ThemedText>Lez do it</ThemedText>
+                        <ThemedText>Let&#39;s do it</ThemedText>
                     </TouchableOpacity>
                 </>
             )}

@@ -1,16 +1,14 @@
-import { StyleSheet } from "react-native";
+import {StyleSheet} from "react-native";
 
 
 export const styles = StyleSheet.create({
         container: {
-            height: "100%",
-            width: "100%",
             flex: 1,
-            justifyContent: "flex-end",
+            justifyContent: "center",
             alignItems: "center",
             backgroundColor: "gray",
             gap: 10,
-            paddingBottom: 10,
+            padding: 10,
         },
         headerPill: {
             width: "50%",
