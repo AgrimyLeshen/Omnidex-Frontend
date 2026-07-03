@@ -26,7 +26,7 @@ export default function Catalogue() {
     const [selectedCard, setselectedCard] = useState<CardType | null>(null);
     const [isEditMode, setIsEditMode] = useState(false);
     const [editedCard, setEditedCard] = useState<CardType | null>(null);
-    const [cards, setCards] = useState(initialCards);
+    const [cards, setCards] = useState<CardType[]>([]);
 
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [search, setSearch] = useState("");
@@ -43,7 +43,9 @@ export default function Catalogue() {
 
     const handleEditPress = () => {
         if (isEditMode && editedCard) {
-            setCards(prev => prev.map(card => card.id === editedCard.id ? editedCard : card));
+            setCards(prev =>
+                prev.map(card => card.id === editedCard.id ? editedCard : card)
+            );
         }
         setIsEditMode(prev => !prev);
     };
