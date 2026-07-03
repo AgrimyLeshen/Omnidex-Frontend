@@ -8,7 +8,6 @@ import SearchButton from '@/components/collection/search-button';
 import SortDropdown from '@/components/collection/sort-dropdown';
 import DeleteButton from '@/components/delete-button';
 import EditButton from '@/components/edit-button';
-import {cards as initialCards} from "@/constants/dummyCards";
 import {LinearGradient} from 'expo-linear-gradient';
 import {useCallback, useState} from 'react';
 import {Alert, Modal, Pressable, ScrollView, StyleSheet, View} from 'react-native';
@@ -114,12 +113,6 @@ export default function Catalogue() {
 
             const fetchAllCards = async () => {
 
-                // 👉 CACHE HIT → kein fetch
-                if (cacheRef.current) {
-                    setCards(cacheRef.current);
-                    return;
-                }
-
                 const url = `${backendBase}/v1/collection/me`;
 
                 const response = await fetch(url, {
@@ -144,8 +137,6 @@ export default function Catalogue() {
                     description: res.card_summary,
                     img: res.image_url,
                 }));
-
-                // 👉 CACHE SET
                 cacheRef.current = mapped;
 
                 setCards(mapped);

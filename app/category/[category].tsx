@@ -99,10 +99,6 @@ export default function CategoryPage() {
 
     useFocusEffect(
         useCallback(() => {
-            if (!hasValidCategory) {
-                return;
-            }
-
             const fetchAllCards = async () => {
                 console.log(key)
                 const url = `${backendBase}/v1/collection/me?category=${key}`;
@@ -120,7 +116,7 @@ export default function CategoryPage() {
                     loginWithRefreshToken();
                 }
                 const data = await response.json();
-                console.log("Fetched cards: ", data);
+                console.log("Fetched cards for category: ",key, data);
 
                 const cards = data.items.map((res: any) => ({
                     id: res.id,
@@ -135,7 +131,7 @@ export default function CategoryPage() {
             }
 
             fetchAllCards();
-        }, [hasValidCategory, key, backendBase, accessToken]));
+        }, []));
 
     const updateCard = async (category: Category) => {
         console.log("Changing category")

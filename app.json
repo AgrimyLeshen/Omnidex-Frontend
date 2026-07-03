@@ -17,9 +17,7 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/omnidex-ico.png",
-        "backgroundImage": "./assets/images/omnidex-ico.png",
-        "monochromeImage": "./assets/images/omnidex-ico.png"
+        "foregroundImage": "./assets/images/omnidex-ico-app.png"
       },
       "permissions": [
         "CAMERA"
