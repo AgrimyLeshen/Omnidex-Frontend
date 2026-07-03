@@ -3,12 +3,14 @@ import AchievementsTab from "@/components/profile/achievements-tab";
 import FriendTab from "@/components/profile/friend-tab";
 import Profile from "@/components/profile/profile";
 import {LinearGradient} from 'expo-linear-gradient';
-import {ScrollView, StyleSheet} from 'react-native';
+import {Alert, ScrollView, StyleSheet} from 'react-native';
 import {SafeAreaView} from "react-native-safe-area-context";
 import {useAuth} from "@/app/(auth)/authContext"
 import {useCallback, useEffect, useState} from "react";
 import {useFocusEffect} from "expo-router";
 import {Achievements} from "@/lib/types/achievement";
+import { Pressable } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 
 
 type UserProfile = {
@@ -28,7 +30,7 @@ type Achievement = {
 }
 
 export default function TabTwoScreen() {
-    const {userId, accessToken, loginWithRefreshToken} = useAuth();
+    const {userId, accessToken, loginWithRefreshToken, logout} = useAuth();
     const backendBase = process.env.EXPO_PUBLIC_BACKEND_URL;
 
     const [user, setUser] = useState<UserProfile | null>(null);
@@ -211,33 +213,57 @@ export default function TabTwoScreen() {
                 fetchUserProfile();
                 fetchAchievementProgress();
                 fetchTopAchievement();
-            }
-            ,
-            []
-        ))
-    ;
+            }, []));
+
+    const onLogout = async () => {
+        Alert.alert('Wirkich ausloggen?', `Möchtest du dich wirklich ausloggen?`,
+            [
+                {
+                    text: 'Abbrechen',
+                    style: 'cancel',
+                },
+                {
+                    text: 'Ausloggen',
+                    style: 'destructive',
+                    onPress: () => {
+                        logout()
+                    },
+                },
+            ]
+        );
+    }
 
 
     return (
         <LinearGradient
             colors={['#fdd1fb', '#c5faff']}
-            style={{flex: 1}}
+            style={{ flex: 1 }}
         >
-            <SafeAreaView style={{flex: 1}}>
-                <ScrollView contentContainerStyle={style.placeholder}>
+            <SafeAreaView style={{ flex: 1 }}>
+                <Pressable
+                    style={style.logoutButton}
+                    onPress={onLogout}
+                >
+                    <Ionicons
+                        name="log-out-outline"
+                        size={28}
+                        color="#444"
+                    />
+                </Pressable>
 
+                <ScrollView contentContainerStyle={style.placeholder}>
                     <Profile
                         xp={xp % 100}
                         profilePic={
                             user?.profile_picture_key
-                                ? {uri: user.profile_picture_key}
+                                ? { uri: user.profile_picture_key }
                                 : require("../../assets/images/PICA.jpg")
                         }
                         name={user?.name ?? "Loading..."}
                         level={Math.floor(xp / 100)}
                     />
 
-                    <FriendTab/>
+                    <FriendTab />
 
                     <AchievementsEntry
                         isDone={false}
@@ -247,7 +273,8 @@ export default function TabTwoScreen() {
                         achievementReward={achievements?.achievement_reward ?? 0}
                         icon={achievements?.icon ?? ""}
                     />
-                    <AchievementsTab/>
+
+                    <AchievementsTab />
                 </ScrollView>
             </SafeAreaView>
         </LinearGradient>
@@ -257,8 +284,25 @@ const style = StyleSheet.create({
     placeholder: {
         paddingTop: 90,
         gap: 15,
-        justifyContent: 'center',
+        justifyContent: "center",
         marginHorizontal: 16,
-        alignItems: 'center',
-    }
-})
+        alignItems: "center",
+    },
+    logoutButton: {
+        position: "absolute",
+        top: 32,
+        right: 32,
+        zIndex: 100,
+        width: 44,
+        height: 44,
+        borderRadius: 22,
+        justifyContent: "center",
+        alignItems: "center",
+        backgroundColor: "#fff",
+        elevation: 4, // Android
+        shadowColor: "#000", // iOS
+        shadowOpacity: 0.15,
+        shadowRadius: 6,
+        shadowOffset: { width: 0, height: 2 },
+    },
+});
