@@ -30,12 +30,11 @@ export const styles = StyleSheet.create({
         },
         controls: {
             flexDirection: 'row',
+            justifyContent: 'space-evenly',
             alignItems: 'center',
-            left: '50%',
-            transform: [{translateX: '-50%'}],
-            justifyContent: 'center',
+            width: '100%',
+            paddingHorizontal: 24,
             paddingVertical: 20,
-            gap: 60,
         },
         mainButton: {
             width: 70,

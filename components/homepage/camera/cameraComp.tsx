@@ -117,7 +117,7 @@ export function CameraComp({onReturn, setCardData}: CameraCompProps) {
                 name: res.label,
                 number: res.id,
                 category: res.category.toLowerCase(),
-                description: res.description,
+                description: res.card_summary,
                 img: res.image_reference,
             };
 
