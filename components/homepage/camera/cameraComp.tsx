@@ -108,8 +108,8 @@ export function CameraComp({onReturn, setCardData}: CameraCompProps) {
             if (!response.ok) {
                 console.log("Error fetching card data:", response.status);
                 console.log("Error fetching card data:", response.json());
+                await loginWithRefreshToken();
                 throw new Error("Failed to fetch card data");
-                loginWithRefreshToken();
             }
             const res = await response.json()
             const newCard = {

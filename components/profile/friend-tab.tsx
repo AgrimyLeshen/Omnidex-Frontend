@@ -5,7 +5,7 @@ import {useCallback, useState} from "react";
 import {
     Modal,
     ScrollView,
-    StyleSheet,
+    StyleSheet, TextInput,
     TouchableOpacity,
     View
 } from "react-native";
@@ -14,13 +14,8 @@ import {ThemedText} from "../themed-text";
 import FriendEntry from "./friend-entry";
 import {useAuth} from "@/app/(auth)/authContext";
 import {useFocusEffect} from "expo-router";
-
-type Friend = {
-    id: number;
-    name: string;
-    profilePic: string;
-    status: string;
-}
+import {Friend} from "@/lib/types/friend";
+import {Ionicons} from "@expo/vector-icons";
 
 export default function FriendTab() {
     const [modalVisible, setModalVisible] = useState(false);
@@ -28,6 +23,85 @@ export default function FriendTab() {
     const backendBase = process.env.EXPO_PUBLIC_BACKEND_URL;
     const [friendCode, setFriendCode] = useState<string>("");
     const [friends, setFriends] = useState<Friend[]>([]);
+    const [requestModalVisible, setRequestModalVisible] = useState(false);
+    const [friendCodeInput, setFriendCodeInput] = useState("");
+
+    const loadFriends = useCallback(async () => {
+        try {
+            const response = await fetch(`${backendBase}/v1/friends`, {
+                method: "GET",
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                    "Content-Type": "application/json",
+                },
+            });
+
+            if (!response.ok) {
+                await loginWithRefreshToken();
+                throw new Error(`${response.status} ${response.statusText}`);
+            }
+
+            const response2 = await fetch(`${backendBase}/v1/friends/requests`, {
+                method: "GET",
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                    "Content-Type": "application/json",
+                },
+            });
+
+            if (!response2.ok) {
+                await loginWithRefreshToken();
+                throw new Error(`${response2.status} ${response2.statusText}`);
+            }
+
+            const data = await response.json();
+            const data2 = await response2.json();
+
+            const merged = [
+                ...data.friends,
+                ...data2.requests.map((res: { sender_id: number; status: string }) => ({
+                    friend_id: res.sender_id,
+                    status: res.status,
+                })),
+            ];
+
+            const friends = merged.map(async (res) => {
+                try {
+                    const response = await fetch(`${backendBase}/v1/users/${res.friend_id}`, {
+                        method: "GET",
+                        headers: {
+                            Authorization: `Bearer ${accessToken}`,
+                            "Content-Type": "application/json",
+                        },
+                    });
+
+                    if (!response.ok) {
+                        await loginWithRefreshToken();
+                        throw new Error("Failed to fetch user profile");
+                    }
+
+                    const data = await response.json();
+
+                    return {
+                        id: res.friend_id,
+                        name: data.user.name,
+                        profilePic: data.user.profile_picture_key,
+                        status: res.status,
+                    };
+                } catch (error) {
+                    console.error(error);
+                    return null;
+                }
+            });
+
+            const resolved = (await Promise.all(friends))
+                .filter((f): f is Friend => f !== null);
+
+            setFriends(resolved);
+        } catch (error) {
+            console.error("Error fetching friends:", error);
+        }
+    }, [accessToken, backendBase, loginWithRefreshToken]);
 
     useFocusEffect(
         useCallback(() => {
@@ -54,59 +128,106 @@ export default function FriendTab() {
                 }
             }
 
-            const fetchFriendList = async () => {
-                try {
-                    const response = await fetch(`${backendBase}/v1/friends`, {
-                        method: "GET",
-                        headers: {
-                            Authorization: `Bearer ${accessToken}`,
-                            "Content-Type": "application/json",
-                        },
-                    });
+            fetchFriendCode();
+            loadFriends();
+        }, [loadFriends])
+    );
 
-                    if (!response.ok) {
-                        throw new Error("Failed to fetch friends");
-                        loginWithRefreshToken();
-                    }
-
-                    const data = await response.json();
-                    const friends = data.friends.map(async (res: { friend_id: number, status: string }) => {
-                        try {
-                            const response = await fetch(`${backendBase}/v1/users/${res.friend_id}`, {
-                                method: "GET",
-                                headers: {
-                                    Authorization: `Bearer ${accessToken}`,
-                                    "Content-Type": "application/json",
-                                },
-                            });
-
-                            if (!response.ok) {
-                                throw new Error("Failed to fetch user profile");
-                                loginWithRefreshToken();
-                            }
-
-                            const data = await response.json();
-                            return {
-                                id: res.friend_id,
-                                name: data.user.name,
-                                profilePic: data.user.profile_picture_key,
-                                status: res.status,
-                            }
-                        } catch (error) {
-                            console.error("Error fetching user profile:", error);
-                        }
-                    })
-                    setFriends(await Promise.all(friends));
-                    console.log("Friends:", data.friends);
-                } catch (error) {
-                    console.error("Error fetching friends:", error);
+    const handleAcceptFriend = async (friendId: number) => {
+        try {
+            const response = await fetch(`${backendBase}/v1/friends/requests/accept/${friendId}`, {
+                method: "POST",
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                    "Content-Type": "application/json",
                 }
+            });
+
+            if (!response.ok) {
+                await loginWithRefreshToken();
+                throw new Error(`${response.status} ${response.statusText}`);
             }
 
-            fetchFriendCode();
-            fetchFriendList();
-        }, [])
-    )
+            const data = await response.json();
+            console.log("Friend request accepted:", data);
+            setFriends((prevFriends) =>
+                prevFriends.map((friend) =>
+                    friend.id === friendId ? {...friend, status: "accepted"} : friend
+                )
+            )
+        } catch (error) {
+            console.error("Error accepting friend request:", error);
+        }
+    }
+
+    const handleDeclineFriend = async (friendId: number) => {
+        try {
+            const response = await fetch(`${backendBase}/v1/friends/requests/decline/${friendId}`, {
+                method: "POST",
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                    "Content-Type": "application/json",
+                }
+            });
+            if (!response.ok) {
+                await loginWithRefreshToken();
+                throw new Error("Failed to decline friend request");
+            }
+            const data = await response.json();
+            console.log("Friend request declined:", data);
+            setFriends((prevFriends) =>
+                prevFriends.filter((friend) => friend.id !== friendId)
+            );
+        } catch (error) {
+            console.error("Error declining friend request:", error);
+        }
+    }
+
+    const handleDeleteFriend = async (friendId: number) => {
+        try {
+            const response = await fetch(`${backendBase}/v1/friends/${friendId}`, {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                    "Content-Type": "application/json",
+                }
+            });
+            if (!response.ok) {
+                await loginWithRefreshToken();
+                throw new Error("Failed to delete friend");
+            }
+            const data = await response.json();
+            console.log("Friend deleted:", data);
+            setFriends((prevFriends) =>
+                prevFriends.filter((friend) => friend.id !== friendId)
+            );
+        } catch (error) {
+            console.error("Error deleting friend:", error);
+        }
+    }
+
+    const sendFriendRequest = async () => {
+        try {
+            const response = await fetch(`${backendBase}/v1/friends/requests/send/${friendCodeInput}`, {
+                method: "POST",
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                    "Content-Type": "application/json",
+                }
+            });
+
+            if (!response.ok) {
+                await loginWithRefreshToken();
+                throw new Error("Failed to send friend request");
+            }
+
+            setFriendCodeInput("");
+            setRequestModalVisible(false);
+            loadFriends();
+        } catch (e) {
+            console.error(e);
+        }
+    };
 
     return (
         <View style={styles.wrapper}>
@@ -134,6 +255,13 @@ export default function FriendTab() {
                             ))}
                         </View>
 
+                        <TouchableOpacity
+                            onPress={() => setRequestModalVisible(true)}
+                            style={styles.addFriendButton}
+                        >
+                            <ThemedText style={styles.addFriendText}>+ Add Friend</ThemedText>
+                        </TouchableOpacity>
+
                         <TouchableOpacity onPress={() => setModalVisible(true)} style={styles.seeAllRow}
                                           testID="close-button">
                             <ThemedText style={styles.seeAllText}>Mehr</ThemedText>
@@ -153,18 +281,31 @@ export default function FriendTab() {
                 <View style={styles.overlay}>
                     <SafeAreaView style={styles.modalContainer}>
                         <View style={styles.header}>
-                            <ThemedText style={styles.title}>Freunde</ThemedText>
-                            <ThemedText style={styles.friendCode}>Friend Code: {friendCode}</ThemedText>
+                            <View style={styles.headerLeft}>
+                                <ThemedText style={styles.title}>Freunde</ThemedText>
+                                <ThemedText style={styles.friendCode}>
+                                    Friend Code: {friendCode}
+                                </ThemedText>
+                            </View>
 
-                            <TouchableOpacity onPress={() => setModalVisible(false)}>
-                                <ThemedText style={styles.closeButton}><X></X></ThemedText>
-                            </TouchableOpacity>
+                            <View style={styles.headerActions}>
+                                <TouchableOpacity onPress={loadFriends}>
+                                    <Ionicons name="refresh" size={22} color="#333" />
+                                </TouchableOpacity>
+
+                                <TouchableOpacity onPress={() => setModalVisible(false)}>
+                                    <Ionicons name="close" size={22} color="#333" />
+                                </TouchableOpacity>
+                            </View>
                         </View>
 
                         <ScrollView>
                             {friends.map((friend: Friend) => (
                                 <FriendEntry
                                     key={friend.id}
+                                    onAccept={handleAcceptFriend}
+                                    onDelete={handleDeleteFriend}
+                                    onReject={handleDeclineFriend}
                                     {...friend}
                                 />
                             ))}
@@ -172,8 +313,46 @@ export default function FriendTab() {
                     </SafeAreaView>
                 </View>
             </Modal>
+            <Modal
+                transparent
+                animationType="fade"
+                visible={requestModalVisible}
+                onRequestClose={() => setRequestModalVisible(false)}
+            >
+                <View style={styles.promptOverlay}>
+                    <View style={styles.promptBox}>
+                        <ThemedText style={styles.promptTitle}>
+                            Friend Request senden
+                        </ThemedText>
+
+                        <TextInput
+                            value={friendCodeInput}
+                            onChangeText={setFriendCodeInput}
+                            placeholder="Friend Code eingeben"
+                            style={styles.input}
+                        />
+
+                        <View style={styles.promptActions}>
+                            <TouchableOpacity
+                                onPress={() => setRequestModalVisible(false)}
+                            >
+                                <ThemedText>Cancel</ThemedText>
+                            </TouchableOpacity>
+
+                            <TouchableOpacity
+                                onPress={sendFriendRequest}
+                            >
+                                <ThemedText style={{ color: "green" }}>
+                                    Send
+                                </ThemedText>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </View>
+            </Modal>
         </View>
-    );
+    )
+        ;
 }
 
 const styles = StyleSheet.create({
@@ -229,13 +408,6 @@ const styles = StyleSheet.create({
         maxHeight: "50%",
     },
 
-    header: {
-        flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "center",
-        marginBottom: 16,
-    },
-
     title: {
         fontFamily: Fonts.semiBold
     },
@@ -288,7 +460,69 @@ const styles = StyleSheet.create({
     friendCode: {
         fontSize: 12,
         color: "#888",
-    }
+        paddingRight: 80
+    },
+    headerActions: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 12,
+        position: "absolute",
+        right: 10,
+        top: 10,
+    },
+    header: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "flex-start",
+        marginBottom: 16,
+    },
 
+    headerLeft: {
+        flex: 1,
+        paddingRight: 10,
+    },
+    promptOverlay: {
+        flex: 1,
+        backgroundColor: "rgba(0,0,0,0.5)",
+        justifyContent: "center",
+        alignItems: "center",
+    },
+
+    promptBox: {
+        width: "80%",
+        backgroundColor: "#fff",
+        padding: 20,
+        borderRadius: 12,
+        gap: 12,
+    },
+
+    promptTitle: {
+        fontSize: 16,
+        fontFamily: Fonts.semiBold,
+    },
+
+    input: {
+        borderWidth: 1,
+        borderColor: "#ddd",
+        borderRadius: 8,
+        padding: 10,
+    },
+
+    promptActions: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+    },
+
+    addFriendButton: {
+        marginTop: 10,
+        padding: 8,
+        backgroundColor: "#eee",
+        borderRadius: 8,
+        alignItems: "center",
+    },
+
+    addFriendText: {
+        fontWeight: "600",
+    },
 
 });

@@ -31,8 +31,8 @@ function AchievementsTab() {
                 });
 
                 if (!response.ok) {
+                    await loginWithRefreshToken();
                     throw new Error("Failed to fetch achievements");
-                    loginWithRefreshToken();
                 }
 
                 const data = await response.json();

@@ -1,6 +1,6 @@
 export type Friend = {
-    name: string
-    profilePic: string | number;
-    id?: number
+    id: number;
+    name: string;
+    profilePic: string;
+    status: string;
 }
-

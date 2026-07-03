@@ -51,8 +51,8 @@ export default function TabTwoScreen() {
                         });
 
                         if (!response.ok) {
+                            await loginWithRefreshToken();
                             throw new Error("Failed to fetch user profile");
-                            loginWithRefreshToken();
                         }
 
                         const data = await response.json();
