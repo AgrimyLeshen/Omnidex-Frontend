@@ -77,12 +77,12 @@ export default function TabTwoScreen() {
                     });
 
                     if (!response.ok) {
+                        await loginWithRefreshToken();
                         throw new Error("Failed to fetch achievements");
-                        loginWithRefreshToken();
                     }
 
                     const data = await response.json();
-                    achievements = data.achievements;
+                    achievements = data;
 
                 } catch (error) {
                     console.error("Error fetching achievements:", error);
@@ -98,12 +98,12 @@ export default function TabTwoScreen() {
                     });
 
                     if (!response.ok) {
+                        await loginWithRefreshToken();
                         throw new Error("Failed to fetch achievements");
-                        loginWithRefreshToken();
                     }
 
                     const data = await response.json();
-                    progress = data["achievement progress"];
+                    progress = data
                     console.log("Progress:", progress);
 
                 } catch (error) {
@@ -130,6 +130,7 @@ export default function TabTwoScreen() {
                 });
                 let xp = 0
                 console.log("Progress for xp:", progress);
+                console.log("Merged achievements:", merged);
                 merged.forEach((x) => {
                     if (!x.isDone) return;
                     xp += x.achievementReward ? x.achievementReward : 0;
@@ -153,12 +154,12 @@ export default function TabTwoScreen() {
                     });
 
                     if (!response.ok) {
+                        await loginWithRefreshToken();
                         throw new Error("Failed to fetch achievements");
-                        loginWithRefreshToken();
                     }
 
                     const data = await response.json();
-                    achievements = data.achievements;
+                    achievements = data;
 
                 } catch (error) {
                     console.error("Error fetching achievements:", error);
@@ -174,12 +175,12 @@ export default function TabTwoScreen() {
                     });
 
                     if (!response.ok) {
+                        await loginWithRefreshToken();
                         throw new Error("Failed to fetch achievements");
-                        loginWithRefreshToken();
                     }
 
                     const data = await response.json();
-                    progress = data["achievement progress"];
+                    progress = data
                     console.log("Progress:", progress);
 
                 } catch (error) {

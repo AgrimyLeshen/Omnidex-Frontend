@@ -26,7 +26,7 @@ export function AuthProvider({children}: { children: ReactNode }) {
 
     const login = async (email: string, password: string) => {
         try {
-            const res = await fetch(`${backendBase}/v1/users/login`, {
+            const res = await fetch(`${backendBase}/v1/users/auth`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -59,7 +59,7 @@ export function AuthProvider({children}: { children: ReactNode }) {
         WebBrowser.maybeCompleteAuthSession();
 
         const authUrl =
-            `${backendBase}/v1/users/google/login`;
+            `${backendBase}/v1/users/google/auth`;
 
         const result = await WebBrowser.openAuthSessionAsync(
             authUrl,
@@ -89,7 +89,7 @@ export function AuthProvider({children}: { children: ReactNode }) {
 
     const loginWithRefreshToken = async () => {
         try {
-            const res = await fetch(`${backendBase}/v1/users/login`, {
+            const res = await fetch(`${backendBase}/v1/users/auth`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

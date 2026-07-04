@@ -73,7 +73,18 @@ export default function CategoryPage() {
                 {
                     text: 'Löschen',
                     style: 'destructive',
-                    onPress: () => {
+                    onPress: async () => {
+                        const response = await fetch(`${backendBase}/v1/collections/${editedCard?.id}`, {
+                            method: "DELETE",
+                            headers: {
+                                "Content-Type": "application/json",
+                                Authorization: `Bearer ${accessToken}`,
+                            }
+                        });
+                        if (!response.ok) {
+                            await loginWithRefreshToken();
+                            throw new Error(`Delete failed: ${response.status}`);
+                        }
                         setCards(prev => prev.filter(card => card.id !== editedCard.id));
                         closeModal();
                     },
@@ -101,7 +112,7 @@ export default function CategoryPage() {
         useCallback(() => {
             const fetchAllCards = async () => {
                 console.log(key)
-                const url = `${backendBase}/v1/collection/me?category=${key}`;
+                const url = `${backendBase}/v1/collections?category=${key}`;
 
                 const response = await fetch(url, {
                     method: "GET",
@@ -112,8 +123,8 @@ export default function CategoryPage() {
                 });
 
                 if (!response.ok) {
+                    await loginWithRefreshToken();
                     throw new Error(`Fetch failed: ${response.status}`);
-                    loginWithRefreshToken();
                 }
                 const data = await response.json();
                 console.log("Fetched cards for category: ",key, data);
@@ -137,7 +148,7 @@ export default function CategoryPage() {
         console.log("Changing category")
         console.log("category: ", category)
         console.log("editedCard: ", editedCard)
-        const response = await fetch(`${backendBase}/v1/collection/me/${editedCard?.id}/category`, {
+        const response = await fetch(`${backendBase}/v1/collections/${editedCard?.id}/categories`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json",
@@ -148,8 +159,8 @@ export default function CategoryPage() {
             })
         });
         if (!response.ok) {
+            await loginWithRefreshToken();
             throw new Error(`Fetch failed: ${response.status}`);
-            loginWithRefreshToken();
         }
     }
 
@@ -285,7 +296,9 @@ const styles = StyleSheet.create({
     },
 
     cardWrapper: {
-        alignItems: "center"
+        alignItems: "center",
+        width: "100%",
+        transform: [{scale: 0.9}],
     },
 
     editContainer: {

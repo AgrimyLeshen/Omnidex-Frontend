@@ -2,21 +2,22 @@ import { Achievements } from "../../lib/types/achievement";
 import { achievementsData } from "@/constants/dummyDataAchievements";
 import { Fonts } from "@/constants/fonts";
 import { ArrowRight, X } from "lucide-react-native";
-import {useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import { Modal, ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ThemedText } from "../themed-text";
 import AchievementsEntry from "./achievements-entry";
 import AchievementsEntryPreview from "./achievements-entry-preview";
 import {useAuth} from "@/app/(auth)/authContext";
+import {useFocusEffect} from "expo-router";
 
 function AchievementsTab() {
     const [modalVisible, setModalVisible] = useState(false);
     const {userId, accessToken, loginWithRefreshToken} = useAuth();
     const backendBase = process.env.EXPO_PUBLIC_BACKEND_URL;
     const [achievements, setAchievements] = useState<Achievements[]>([]);
-
-    useEffect(() => {
+    useFocusEffect(
+        useCallback(() => {
         const assembleAchievements = async () => {
             let achievements = []
             let progress = []
@@ -36,7 +37,7 @@ function AchievementsTab() {
                 }
 
                 const data = await response.json();
-                achievements = data.achievements;
+                achievements = data
 
             } catch (error) {
                 console.error("Error fetching achievements:", error);
@@ -57,7 +58,7 @@ function AchievementsTab() {
                 }
 
                 const data = await response.json();
-                progress = data["achievement progress"];
+                progress = data
                 console.log("Progress:", progress);
 
             } catch (error) {
@@ -80,7 +81,7 @@ function AchievementsTab() {
         }
 
         assembleAchievements();
-    }, [])
+    }, []));
 
     return(
         <View style={styles.wrapper}>

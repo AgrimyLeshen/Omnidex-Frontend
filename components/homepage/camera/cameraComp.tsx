@@ -144,7 +144,7 @@ export function CameraComp({onReturn, setCardData}: CameraCompProps) {
         console.log(manipulated.base64?.slice(0, 100));
 
         try {
-            const response = await fetch(`${backendBase}/v1/scan`, {
+            const response = await fetch(`${backendBase}/v1/scans`, {
                 method: "POST",
                 headers: {
                     Authorization: `Bearer ${accessToken}`,

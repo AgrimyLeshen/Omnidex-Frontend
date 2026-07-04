@@ -4,10 +4,12 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import HomeScreen from '@/app/(tabs)/home';
 import CatalogueScreen from '@/app/(tabs)/catalogue';
 import ProfileScreen from '@/app/(tabs)/profile';
+import FeedScreen from '@/app/(tabs)/feed';
 
 import Home from "@/assets/icons/Home Icon.svg";
 import Catalogue from "@/assets/icons/Catalogue Icon.svg";
 import Profile from "@/assets/icons/Profile.svg";
+import {Ionicons} from "@expo/vector-icons";
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -63,6 +65,16 @@ export default function TabLayout() {
                 options={{
                     tabBarIcon: ({ color }) => (
                         <Profile height={28} width={28} color={color} />
+                    ),
+                }}
+            />
+
+            <Tab.Screen
+                name="Feed"
+                component={FeedScreen}
+                options={{
+                    tabBarIcon: ({ color }) => (
+                        <Ionicons name="people-outline" size={28} color={color} />
                     ),
                 }}
             />

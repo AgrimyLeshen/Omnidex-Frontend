@@ -25,6 +25,7 @@ export function Register({toLogin}: LoginProps) {
 
     const handleRegister = async () => {
         const newErrors: Errors = {};
+        console.log("Registering user with email: ", email)
 
         if (!username) newErrors.username = "Bitte Username eingeben";
         if (!email) newErrors.email = "Bitte Email eingeben";
@@ -35,7 +36,7 @@ export function Register({toLogin}: LoginProps) {
             return;
         }
 
-        const res = await fetch(`${backendBase}/v1/users/create`, {
+        const res = await fetch(`${backendBase}/v1/users`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -47,11 +48,12 @@ export function Register({toLogin}: LoginProps) {
             }),
         });
 
-        if (res.ok) {
+        console.log("Register response: ", res.status, res)
+        if (res.status === 201) {
             await login(email, password);
             return
         } else if (res.status === 400) {
-            setErrors({email: "Email ist bereits vergeben."});
+            setErrors({email: "Email ist bereits vergeben. Oder keine valide Email"});
             return;
         }
     };

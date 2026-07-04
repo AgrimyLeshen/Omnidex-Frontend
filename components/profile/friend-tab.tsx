@@ -58,12 +58,17 @@ export default function FriendTab() {
             const data2 = await response2.json();
 
             const merged = [
-                ...data.friends,
+                ...data.friends.map((res: { friendId: number; status: string }) => ({
+                    friend_id: res.friendId,
+                    status: res.status,
+                })),
                 ...data2.requests.map((res: { sender_id: number; status: string }) => ({
                     friend_id: res.sender_id,
                     status: res.status,
                 })),
             ];
+
+            console.log("Merged data:", merged);
 
             const friends = merged.map(async (res) => {
                 try {
@@ -77,7 +82,7 @@ export default function FriendTab() {
 
                     if (!response.ok) {
                         await loginWithRefreshToken();
-                        throw new Error("Failed to fetch user profile");
+                        throw new Error(`Failed to fetch user profile, status: ${response.status} ${response.statusText}`);
                     }
 
                     const data = await response.json();
@@ -135,12 +140,13 @@ export default function FriendTab() {
 
     const handleAcceptFriend = async (friendId: number) => {
         try {
-            const response = await fetch(`${backendBase}/v1/friends/requests/accept/${friendId}`, {
-                method: "POST",
+            const response = await fetch(`${backendBase}/v1/friends/requests/${friendId}`, {
+                method: "PATCH",
                 headers: {
                     Authorization: `Bearer ${accessToken}`,
                     "Content-Type": "application/json",
-                }
+                },
+                body: JSON.stringify({status: "DECLINED"})
             });
 
             if (!response.ok) {
@@ -162,12 +168,13 @@ export default function FriendTab() {
 
     const handleDeclineFriend = async (friendId: number) => {
         try {
-            const response = await fetch(`${backendBase}/v1/friends/requests/decline/${friendId}`, {
-                method: "POST",
+            const response = await fetch(`${backendBase}/v1/friends/requests/${friendId}`, {
+                method: "PATCH",
                 headers: {
                     Authorization: `Bearer ${accessToken}`,
                     "Content-Type": "application/json",
-                }
+                },
+                body: JSON.stringify({status: "DECLINED"})
             });
             if (!response.ok) {
                 await loginWithRefreshToken();
@@ -208,7 +215,7 @@ export default function FriendTab() {
 
     const sendFriendRequest = async () => {
         try {
-            const response = await fetch(`${backendBase}/v1/friends/requests/send/${friendCodeInput}`, {
+            const response = await fetch(`${backendBase}/v1/friends/requests/${friendCodeInput}`, {
                 method: "POST",
                 headers: {
                     Authorization: `Bearer ${accessToken}`,

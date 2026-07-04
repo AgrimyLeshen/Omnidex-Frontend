@@ -62,7 +62,18 @@ export default function Catalogue() {
                 {
                     text: 'Löschen',
                     style: 'destructive',
-                    onPress: () => {
+                    onPress: async () => {
+                        const response = await fetch(`${backendBase}/v1/collections/${editedCard?.id}`, {
+                            method: "DELETE",
+                            headers: {
+                                "Content-Type": "application/json",
+                                Authorization: `Bearer ${accessToken}`,
+                            }
+                        });
+                        if (!response.ok) {
+                            await loginWithRefreshToken();
+                            throw new Error(`Delete failed: ${response.status}`);
+                        }
                         setCards(prev => prev.filter(card => card.id !== editedCard.id));
                         cacheRef.current = null;
                         closeModal();
@@ -90,7 +101,7 @@ export default function Catalogue() {
         console.log("Changing category")
         console.log("category: ", category)
         console.log("editedCard: ", editedCard)
-        const response = await fetch(`${backendBase}/v1/collection/me/${editedCard?.id}/category`, {
+        const response = await fetch(`${backendBase}/v1/collections/${editedCard?.id}/categories`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json",
@@ -101,8 +112,8 @@ export default function Catalogue() {
             })
         });
         if (!response.ok) {
+            await loginWithRefreshToken();
             throw new Error(`Fetch failed: ${response.status}`);
-            loginWithRefreshToken();
         }
         cacheRef.current = null;
     }
@@ -113,7 +124,7 @@ export default function Catalogue() {
 
             const fetchAllCards = async () => {
 
-                const url = `${backendBase}/v1/collection/me`;
+                const url = `${backendBase}/v1/collections`;
 
                 const response = await fetch(url, {
                     method: "GET",
@@ -265,7 +276,9 @@ const styles = StyleSheet.create({
         alignItems: "center"
     },
     cardWrapper: {
-        alignItems: "center"
+        alignItems: "center",
+        width: "100%",
+        transform: [{scale: 0.9}],
     },
 
     editContainer: {
