@@ -1,14 +1,15 @@
-import { Achievements } from "@/app/types/achievement";
+import { Achievements } from "../../lib/types/achievement";
 import { Fonts } from "@/constants/fonts";
-import { Image, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Image } from "expo-image";
 import ProgressBar from "../ui/progressBar";
 
 function AchievementsEntryPreview({icon, isDone, currentProgress, required}:Achievements) {
     return(
         <View style={styles.wrapper}>
             <View style={styles.colStyles}>
-                <Image 
-                    source={isDone ? require('@/assets/images/TaskDone.png') : icon} 
+                <Image
+                    source={isDone ? require('@/assets/images/TaskDone.png') : icon}
                     style={styles.image} 
                     accessibilityLabel="AchievementsEntry Picture"
                 >

@@ -1,4 +1,4 @@
-import { CardType } from "@/app/types/card";
+import { CardType } from "../../lib/types/card";
 import { FlatList, View } from "react-native";
 import { Card } from "../card";
 
@@ -20,7 +20,7 @@ export default function CardGrid({cards, onCardPress}: CardGridType) {
       renderItem={({ item }) => (
         <View style={{ margin: 4, alignItems: "center"
          }}>
-          <Card 
+          <Card
             {...item}
             size="grid"
             onPress={() => onCardPress(item)}

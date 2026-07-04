@@ -1,4 +1,4 @@
-import { Profil } from '@/app/types/profile';
+import { Profil } from '../../lib/types/profile';
 import { Fonts } from '@/constants/fonts';
 import { Image } from 'expo-image';
 import React from 'react';

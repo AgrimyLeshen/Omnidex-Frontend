@@ -1,4 +1,4 @@
-import { CollectionType } from "@/app/types/collection-header";
+import { CollectionType } from "../../lib/types/collection-header";
 import { CATEGORIES } from "@/constants/categories";
 import { StyleSheet, View } from 'react-native';
 import { ThemedText } from "../themed-text";

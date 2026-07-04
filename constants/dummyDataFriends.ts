@@ -1,4 +1,4 @@
-import { Profil } from "@/app/types/profile";
+import { Profil } from "../lib/types/profile";
 import FriendPic from "@/assets/images/FriendPic.gif";
 import PeterGriffin from "@/assets/images/PeterGriffin.gif";
 
