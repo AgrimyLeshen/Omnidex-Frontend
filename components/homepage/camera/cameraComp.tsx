@@ -1,13 +1,12 @@
-import {CardType} from '../../../lib/types/card';
-import {CameraType, CameraView, useCameraPermissions} from 'expo-camera';
-import {useEffect, useRef, useState} from 'react';
-import {ActivityIndicator, Animated, Easing, Image, TouchableOpacity, View} from 'react-native';
-import {ThemedText} from "../../themed-text";
-import {Camera} from './camera';
-import {styles} from "./cameraComp-styles";
-import {CameraRedo} from "./cameraRedo";
-import {useAuth} from "@/app/(auth)/authContext";
+import { useAuth } from "@/app/(auth)/authContext";
+import { CameraType, CameraView, useCameraPermissions } from 'expo-camera';
 import * as ImageManipulator from 'expo-image-manipulator';
+import { useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, Animated, Easing, Image, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { CardType } from '../../../lib/types/card';
+import { ThemedText } from "../../themed-text";
+import { Camera } from './camera';
+import { CameraRedo } from "./cameraRedo";
 
 const loadingMessages = [
     "Analysiere dein Fundstück ...",
@@ -291,3 +290,20 @@ export function CameraComp({onReturn, setCardData}: CameraCompProps) {
         </View>
     );
 }
+
+const styles = StyleSheet.create({
+    componentContainer: {
+            width: "100%",
+            flex: 1,
+            justifyContent: "center",
+            alignItems: "center",
+        },
+        permissionButton: {
+            height: 75,
+            width: 200,
+            backgroundColor: 'white',
+            justifyContent: "center",
+            alignItems: "center",
+            borderRadius: 30,
+        }
+});

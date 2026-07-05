@@ -1,9 +1,8 @@
+import * as SecureStore from "expo-secure-store";
 import { useState } from "react";
-import { View } from 'react-native';
-import { styles } from './auth-styles';
+import { StyleSheet, View } from 'react-native';
 import { Login } from './login';
 import { Register } from './register';
-import * as SecureStore from "expo-secure-store";
 
 export function Auth() {
     const [toLogin, setLogin] = useState(true);
@@ -39,3 +38,13 @@ export async function getRefreshToken(): Promise<string | null> {
 export async function removeRefreshToken(): Promise<void> {
     await SecureStore.deleteItemAsync(TOKEN_KEY);
 }
+
+const styles = StyleSheet.create({
+    container: {
+        width: "100%",
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        gap: 50,
+    }
+})

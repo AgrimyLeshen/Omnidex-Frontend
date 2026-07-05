@@ -1,9 +1,7 @@
-import Google from '@/assets/icons/Google_icon.svg';
-import {ThemedText} from '@/components/themed-text';
-import {useState} from 'react';
-import {TextInput, TouchableOpacity, View} from 'react-native';
-import {useAuth} from '../(auth)/authContext';
-import {styles} from './auth-styles';
+import { ThemedText } from '@/components/themed-text';
+import { useState } from 'react';
+import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
+import { useAuth } from '../(auth)/authContext';
 
 type LoginProps = {
     toLogin: () => void;
@@ -121,3 +119,50 @@ export function Register({toLogin}: LoginProps) {
         </View>
     )
 }
+
+const styles = StyleSheet.create({
+    loginPanel: {
+        width: "80%",
+        height: "auto",
+        backgroundColor: "white",
+        justifyContent: "center",
+        alignItems: "center",
+        paddingVertical: 20,
+        borderRadius: 30,
+        gap: 20,
+    },
+    titleArea: {
+        height: "auto",
+    },
+    inputBlock: {
+        width: "100%",
+        paddingHorizontal: 20
+    },
+    commitButton: {
+        width: "50%",
+        height: "auto",
+        padding: 10,
+        backgroundColor: "#D9D9D9",
+        justifyContent: "center",
+        alignItems: "center",
+        borderRadius: 25,
+    },
+    switchArea: {
+        flexDirection: 'column',
+        gap: 4,
+    },
+    switchButton: {
+        width: "auto",
+        height: "auto",
+        justifyContent: "center",
+        alignItems: "center",
+    },
+    input: {
+        width: '100%',
+        height: 50,
+        borderRadius: 12,
+        paddingHorizontal: 16,
+        backgroundColor: '#D9D9D9',
+        fontSize: 16,
+    },
+})

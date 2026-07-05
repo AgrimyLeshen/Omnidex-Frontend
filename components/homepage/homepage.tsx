@@ -1,14 +1,11 @@
-import { CardType } from "../../lib/types/card";
-import { useRouter } from 'expo-router';
-import { CameraIcon } from "lucide-react-native";
+import { TabActions, useNavigation } from '@react-navigation/native';
+import { Image } from "expo-image";
 import { useState } from "react";
-import { TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { CardType } from "../../lib/types/card";
 import { ThemedText } from "../themed-text";
 import { CameraCardPrev } from "./camera/cameraCardPrev";
 import { CameraComp } from "./camera/cameraComp";
-import { styles } from "./homepage-styles";
-import { Image } from "expo-image";
-import {TabActions, useNavigation} from '@react-navigation/native';
 
 
 export function Homepage() {
@@ -72,7 +69,34 @@ export function Homepage() {
         </View>
     );
 }
-/*
 
-                    
-*/
+const styles = StyleSheet.create({
+    container: {
+        width: "100%",
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+    },
+
+    cameraPanel: {
+        width: 250,
+        height: 300,
+        justifyContent: "space-evenly",
+        alignItems: "center",
+    },
+
+    button: {
+        width: 200,
+        height: 60,
+        borderRadius: 90,
+        borderColor: "black",
+        backgroundColor: "white",
+        justifyContent: "center",
+        alignItems: "center",
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.2,
+        shadowRadius: 6,
+        elevation: 6,
+    },
+});

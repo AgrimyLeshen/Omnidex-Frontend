@@ -1,7 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { CameraType, CameraView } from 'expo-camera';
-import { TouchableOpacity, View } from "react-native";
-import { styles } from "./camera-styles";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
 
 type CameraProps = {
     cameraRef: React.RefObject<CameraView | null>;
@@ -32,3 +31,47 @@ export function Camera({ cameraRef, facing, onReturn, onTakePicture, onSwitchCam
         </View>
     );
 }
+
+const styles = StyleSheet.create({
+    card: {
+        width: '95%',
+        height: '95%',
+        backgroundColor: 'white',
+        borderRadius: 25,
+        overflow: 'hidden',
+        flexDirection: 'column',
+    },
+    camera: {
+        flex: 1,
+        backgroundColor: '#D3D3D3',
+        margin: 20,
+        marginBottom: 0,
+        borderRadius: 16,
+    },
+    bottomBar: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-evenly",
+        paddingVertical: 18,
+        paddingHorizontal: 20,
+    },
+    sideButton: {
+        justifyContent: "center",
+        alignItems: "center",
+        padding: 10,
+    },
+    shutterButton: {
+        width: 76,
+        height: 76,
+        borderRadius: 38,
+        backgroundColor: "#D9D9D9",
+        justifyContent: "center",
+        alignItems: "center",
+    },
+    shutterInner: {
+        width: 54,
+        height: 54,
+        borderRadius: 27,
+        backgroundColor: "#909090",
+    },
+});
