@@ -212,25 +212,27 @@ export default function FeedScreen() {
                                 </View>
 
                                 <View style={styles.cardWrapper}>
-                                    <Card
-                                        id={item.id}
-                                        name={item.name}
-                                        number={String(item.id)}
-                                        category={item.category}
-                                        description={item.description}
-                                        img={item.pictureUrl}
-                                        size="grid"
-                                        onPress={() => {
-                                            setSelectedCard({
-                                                id: item.id,
-                                                name: item.name,
-                                                number: String(item.id),
-                                                category: item.category,
-                                                description: item.description,
-                                                img: item.pictureUrl,
-                                            });
-                                        }}
-                                    />
+                                    <View style={styles.cardShadow}>
+                                        <Card
+                                            id={item.id}
+                                            name={item.name}
+                                            number={String(item.id)}
+                                            category={item.category}
+                                            description={item.description}
+                                            img={item.pictureUrl}
+                                            size="grid"
+                                            onPress={() => {
+                                                setSelectedCard({
+                                                    id: item.id,
+                                                    name: item.name,
+                                                    number: String(item.id),
+                                                    category: item.category,
+                                                    description: item.description,
+                                                    img: item.pictureUrl,
+                                                });
+                                            }}
+                                        />
+                                    </View>
                                 </View>
                             </View>
                         )}
@@ -294,26 +296,31 @@ const styles = StyleSheet.create({
     },
 
     feedEntry: {
-        backgroundColor: "rgba(255,255,255,0.92)",
+        backgroundColor: "transparent",
         borderRadius: 28,
-        padding: 16,
+        padding: 0,
+        elevation: 0,
+    },
+
+    userRow: {
+        flexDirection: "row",
+        alignItems: "center",
+        marginBottom: 28,
+        gap: 12,
+        backgroundColor: "rgba(255,255,255,0.92)",
+        borderRadius: 24,
+        paddingVertical: 12,
+        paddingHorizontal: 14,
 
         shadowColor: "#000",
         shadowOffset: {
             width: 0,
             height: 4,
         },
-        shadowOpacity: 0.1,
-        shadowRadius: 10,
+        shadowOpacity: 0.08,
+        shadowRadius: 8,
 
-        elevation: 4,
-    },
-
-    userRow: {
-        flexDirection: "row",
-        alignItems: "center",
-        marginBottom: 14,
-        gap: 12,
+        elevation: 3,
     },
 
     profileImage: {
@@ -343,7 +350,26 @@ const styles = StyleSheet.create({
 
     cardWrapper: {
         alignItems: "center",
-        paddingTop: 4,
+        justifyContent: "center",
+        paddingTop: 20,
+        paddingBottom: 42,
+        minHeight: 285,
+    },
+
+    cardShadow: {
+        borderRadius: 18,
+        backgroundColor: "#ffffff",
+        transform: [{scale: 1.3}],
+
+        shadowColor: "#000",
+        shadowOffset: {
+            width: 0,
+            height: 12,
+        },
+        shadowOpacity: 0.35,
+        shadowRadius: 18,
+
+        elevation: 16,
     },
 
     overlay: {

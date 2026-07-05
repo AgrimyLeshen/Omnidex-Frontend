@@ -16,7 +16,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#c5faff",
         "foregroundImage": "./assets/images/omnidex-ico-app.png"
       },
       "permissions": [

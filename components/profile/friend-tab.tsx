@@ -146,7 +146,7 @@ export default function FriendTab() {
                     Authorization: `Bearer ${accessToken}`,
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify({status: "DECLINED"})
+                body: JSON.stringify({status: "ACCEPTED"})
             });
 
             if (!response.ok) {
