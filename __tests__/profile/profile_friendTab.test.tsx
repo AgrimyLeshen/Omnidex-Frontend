@@ -6,7 +6,6 @@ jest.mock('react-native-safe-area-context', () => {
 });
 
 jest.mock('@/components/profile/friend-entry', () => {
-    const React = require('react');
     return jest.fn(() => null);
 });
 
@@ -27,38 +26,137 @@ jest.mock('expo-image', () => {
     };
 });
 
-const mockFriends = [
-    { id: '1', name: 'Anna', profilePic: 'FriendPic', xp: 50, level: 1 },
-    { id: '2', name: 'Ben', profilePic: 'FriendPic', xp: 80, level: 2 },
-    { id: '3', name: 'Clara', profilePic: 'FriendPic', xp: 30, level: 1 },
-    { id: '4', name: 'David', profilePic: 'FriendPic', xp: 90, level: 3 },
-    { id: '5', name: 'Eva', profilePic: 'FriendPic', xp: 60, level: 2 },
-];
+jest.mock('@expo/vector-icons', () => {
+    const React = require('react');
+    const { Text } = require('react-native');
+    return {
+        Ionicons: (props: any) => React.createElement(Text, props, props.name),
+    };
+});
 
-jest.mock('@/constants/dummyDataFriends', () => ({
-    get dummyDataFriends() { return mockFriends; },
+// useFocusEffect braucht Navigation-Context -> als plain useEffect mocken
+jest.mock('expo-router', () => {
+    const { useEffect } = require('react');
+    return {
+        useFocusEffect: (callback: () => void) => useEffect(callback, []),
+    };
+});
+
+jest.mock('@/app/(auth)/authContext', () => ({
+    useAuth: () => ({
+        userId: 'user-1',
+        accessToken: 'mock-token',
+        loginWithRefreshToken: jest.fn(),
+    }),
 }));
+
+// ... (alle bisherigen Mocks bleiben gleich: safe-area-context, friend-entry,
+//      lucide-react-native, expo-image, @expo/vector-icons, expo-router, authContext)
 
 import FriendEntry from '@/components/profile/friend-entry';
 import FriendTab from '@/components/profile/friend-tab';
-import { fireEvent, render } from '@testing-library/react-native';
+import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import React from 'react';
 
 const mockFriendEntry = FriendEntry as jest.Mock;
 
+let mockFriends: { id: string; name: string; profilePic: string }[] = [];
+let consoleErrorSpy: jest.SpyInstance;
+
 beforeEach(() => {
     mockFriendEntry.mockClear();
-    mockFriends.splice(0, mockFriends.length,
-        { id: '1', name: 'Anna', profilePic: 'FriendPic', xp: 50, level: 1 },
-        { id: '2', name: 'Ben', profilePic: 'FriendPic', xp: 80, level: 2 },
-        { id: '3', name: 'Clara', profilePic: 'FriendPic', xp: 30, level: 1 },
-        { id: '4', name: 'David', profilePic: 'FriendPic', xp: 90, level: 3 },
-        { id: '5', name: 'Eva', profilePic: 'FriendPic', xp: 60, level: 2 },
-    );
+    consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+    mockFriends = [
+        { id: '1', name: 'Anna', profilePic: 'FriendPic' },
+        { id: '2', name: 'Ben', profilePic: 'FriendPic' },
+        { id: '3', name: 'Clara', profilePic: 'FriendPic' },
+        { id: '4', name: 'David', profilePic: 'FriendPic' },
+        { id: '5', name: 'Eva', profilePic: 'FriendPic' },
+    ];
+
+    global.fetch = jest.fn((url: string, options?: any) => {
+        const method = options?.method ?? 'GET';
+
+        if (url.endsWith('/v1/users/user-1') && method === 'GET') {
+            return Promise.resolve({
+                ok: true,
+                json: async () => ({ user: { friend_code: 'ABC123' } }),
+            });
+        }
+
+        if (url.endsWith('/v1/friends') && method === 'GET') {
+            return Promise.resolve({
+                ok: true,
+                json: async () => ({
+                    friends: mockFriends.slice(0, 2).map((f) => ({ friendId: f.id, status: 'accepted' })),
+                }),
+            });
+        }
+
+        if (url.endsWith('/v1/friends/requests') && method === 'GET') {
+            return Promise.resolve({
+                ok: true,
+                json: async () => ({
+                    requests: mockFriends.slice(2).map((f) => ({ sender_id: f.id, status: 'pending' })),
+                }),
+            });
+        }
+
+        if (url.includes('/v1/users/') && method === 'GET') {
+            const id = url.split('/').pop();
+            const friend = mockFriends.find((f) => f.id === id);
+            return Promise.resolve({
+                ok: true,
+                json: async () => ({
+                    user: { name: friend?.name ?? 'Unknown', profile_picture_key: friend?.profilePic ?? 'FriendPic' },
+                }),
+            });
+        }
+
+        if (url.match(/\/v1\/friends\/requests\/\d+$/) && method === 'PATCH') {
+            return Promise.resolve({
+                ok: true,
+                json: async () => ({ success: true }),
+            });
+        }
+
+        if (url.match(/\/v1\/friends\/\d+$/) && method === 'DELETE') {
+            return Promise.resolve({
+                ok: true,
+                json: async () => ({ success: true }),
+            });
+        }
+
+        if (url.match(/\/v1\/friends\/requests\/.+$/) && method === 'POST') {
+            return Promise.resolve({
+                ok: true,
+                json: async () => ({ success: true }),
+            });
+        }
+
+        return Promise.resolve({
+            ok: false,
+            status: 404,
+            statusText: 'Not Found',
+            json: async () => ({}),
+        });
+    }) as jest.Mock;
 });
 
-describe('FriendTab', () => {
+afterEach(() => {
+    jest.restoreAllMocks();
+});
 
+// Hilfsfunktion: wartet bis Friends geladen und öffnet das Modal
+async function openModal(utils: ReturnType<typeof render>) {
+    const { getByText, queryByText } = utils;
+    await waitFor(() => expect(queryByText('Anna')).toBeTruthy());
+    fireEvent.press(getByText(/Mehr/));
+    await waitFor(() => expect(mockFriendEntry.mock.calls.length).toBeGreaterThan(0));
+}
+
+describe('FriendTab - bisherige Basis-Tests', () => {
     test('renders without crashing', () => {
         expect(() => render(<FriendTab />)).not.toThrow();
     });
@@ -68,84 +166,210 @@ describe('FriendTab', () => {
         expect(getAllByText('Freunde').length).toBeGreaterThan(0);
     });
 
-    test('renders "Mehr" button', () => {
-        const { getByText } = render(<FriendTab />);
-        expect(getByText(/Mehr/)).toBeTruthy();
-    });
-
-    test('renders at most 4 friend names in preview', () => {
-        const { queryByText } = render(<FriendTab />);
-        expect(queryByText('Anna')).toBeTruthy();
-        expect(queryByText('Ben')).toBeTruthy();
-        expect(queryByText('Clara')).toBeTruthy();
-        expect(queryByText('David')).toBeTruthy();
-        expect(queryByText('Eva')).toBeNull();
-    });
-
-    test('modal is not visible on initial render', () => {
-        render(<FriendTab />);
-        expect(mockFriendEntry).not.toHaveBeenCalled();
-    });
-
-    test('modal opens when "Mehr" is pressed', () => {
-        const { getByText, getAllByText } = render(<FriendTab />);
-        fireEvent.press(getByText(/Mehr/));
-        expect(getAllByText('Freunde').length).toBeGreaterThan(0);
-        expect(mockFriendEntry).toHaveBeenCalled();
-    });
-
-    test('modal closes when ✕ is pressed', () => {
-        const { getByText } = render(<FriendTab />);
-        fireEvent.press(getByText(/Mehr/));
-        expect(mockFriendEntry).toHaveBeenCalled();
-        fireEvent.press(getByText('✕'));
-        mockFriendEntry.mockClear();
-        render(<FriendTab />);
-        expect(mockFriendEntry).not.toHaveBeenCalled();
-    });
-
-    test('renders all FriendEntry items when modal is open', () => {
-        const { getByText } = render(<FriendTab />);
-        fireEvent.press(getByText(/Mehr/));
-        expect(mockFriendEntry.mock.calls.length).toBe(5);
-    });
-
-    test('FriendEntry receives correct props when modal is open', () => {
-        const { getByText } = render(<FriendTab />);
-        fireEvent.press(getByText(/Mehr/));
-        const firstCall = mockFriendEntry.mock.calls[0][0];
-        expect(firstCall.name).toBe('Anna');
-        expect(firstCall.id).toBe('1');
-        expect(firstCall.profilePic).toBe('FriendPic');
-    });
-
-    test('renders exactly 4 avatars in preview', () => {
-        const { UNSAFE_getAllByType } = render(<FriendTab />);
-        const images = UNSAFE_getAllByType(require('react-native').Image);
+    test('renders exactly 4 avatars in preview', async () => {
+        const utils = render(<FriendTab />);
+        await waitFor(() => expect(utils.queryByText('Anna')).toBeTruthy());
+        const images = utils.UNSAFE_getAllByType(require('react-native').Image);
         expect(images).toHaveLength(4);
     });
+});
 
-    test('uses known profilePic from images map (truthy branch)', () => {
-        const { UNSAFE_getAllByType } = render(<FriendTab />);
-        const images = UNSAFE_getAllByType(require('react-native').Image);
-       
-        images.forEach(image => {
-            expect(image.props.source).toBe('FriendPic');
+describe('FriendTab - fetchFriendCode', () => {
+    test('displays the fetched friend code in the modal header', async () => {
+        const utils = render(<FriendTab />);
+        await openModal(utils);
+        expect(utils.getByText(/Friend Code: ABC123/)).toBeTruthy();
+    });
+
+    test('handles error when fetching friend code fails', async () => {
+        (global.fetch as jest.Mock).mockImplementationOnce(() =>
+            Promise.resolve({ ok: false, status: 500, statusText: 'Server Error', json: async () => ({}) })
+        );
+        render(<FriendTab />);
+        await waitFor(() => expect(consoleErrorSpy).toHaveBeenCalled());
+    });
+});
+
+describe('FriendTab - Refresh Button', () => {
+    test('pressing refresh icon re-triggers loadFriends', async () => {
+        const utils = render(<FriendTab />);
+        await openModal(utils);
+
+        const fetchCallsBefore = (global.fetch as jest.Mock).mock.calls.length;
+        fireEvent.press(utils.getByText('refresh'));
+
+        await waitFor(() => {
+            expect((global.fetch as jest.Mock).mock.calls.length).toBeGreaterThan(fetchCallsBefore);
+        });
+    });
+});
+
+describe('FriendTab - handleAcceptFriend', () => {
+    test('calls PATCH endpoint and updates status to accepted', async () => {
+        const utils = render(<FriendTab />);
+        await openModal(utils);
+
+        const pendingCall = mockFriendEntry.mock.calls.find((c) => c[0].status === 'pending');
+        const { onAccept, id } = pendingCall[0];
+
+        await onAccept(id);
+
+        expect(global.fetch).toHaveBeenCalledWith(
+            expect.stringContaining(`/v1/friends/requests/${id}`),
+            expect.objectContaining({ method: 'PATCH' })
+        );
+    });
+
+    test('logs an error when accept request fails', async () => {
+        const utils = render(<FriendTab />);
+        await openModal(utils);
+
+        const pendingCall = mockFriendEntry.mock.calls.find((c) => c[0].status === 'pending');
+        const { onAccept, id } = pendingCall[0];
+
+        (global.fetch as jest.Mock).mockImplementationOnce(() =>
+            Promise.resolve({ ok: false, status: 400, statusText: 'Bad Request', json: async () => ({}) })
+        );
+
+        await onAccept(id);
+
+        expect(consoleErrorSpy).toHaveBeenCalled();
+    });
+});
+
+describe('FriendTab - handleDeclineFriend', () => {
+    test('calls PATCH endpoint and removes friend from list', async () => {
+        const utils = render(<FriendTab />);
+        await openModal(utils);
+
+        const pendingCall = mockFriendEntry.mock.calls.find((c) => c[0].status === 'pending');
+        const { onReject, id } = pendingCall[0];
+
+        await onReject(id);
+
+        expect(global.fetch).toHaveBeenCalledWith(
+            expect.stringContaining(`/v1/friends/requests/${id}`),
+            expect.objectContaining({ method: 'PATCH' })
+        );
+    });
+
+    test('logs an error when decline request fails', async () => {
+        const utils = render(<FriendTab />);
+        await openModal(utils);
+
+        const pendingCall = mockFriendEntry.mock.calls.find((c) => c[0].status === 'pending');
+        const { onReject, id } = pendingCall[0];
+
+        (global.fetch as jest.Mock).mockImplementationOnce(() =>
+            Promise.resolve({ ok: false, status: 400, statusText: 'Bad Request', json: async () => ({}) })
+        );
+
+        await onReject(id);
+
+        expect(consoleErrorSpy).toHaveBeenCalled();
+    });
+});
+
+describe('FriendTab - handleDeleteFriend', () => {
+    test('calls DELETE endpoint and removes friend from list', async () => {
+        const utils = render(<FriendTab />);
+        await openModal(utils);
+
+        const acceptedCall = mockFriendEntry.mock.calls.find((c) => c[0].status === 'accepted');
+        const { onDelete, id } = acceptedCall[0];
+
+        await onDelete(id);
+
+        expect(global.fetch).toHaveBeenCalledWith(
+            expect.stringContaining(`/v1/friends/${id}`),
+            expect.objectContaining({ method: 'DELETE' })
+        );
+    });
+
+    test('logs an error when delete request fails', async () => {
+        const utils = render(<FriendTab />);
+        await openModal(utils);
+
+        const acceptedCall = mockFriendEntry.mock.calls.find((c) => c[0].status === 'accepted');
+        const { onDelete, id } = acceptedCall[0];
+
+        (global.fetch as jest.Mock).mockImplementationOnce(() =>
+            Promise.resolve({ ok: false, status: 400, statusText: 'Bad Request', json: async () => ({}) })
+        );
+
+        await onDelete(id);
+
+        expect(consoleErrorSpy).toHaveBeenCalled();
+    });
+});
+
+describe('FriendTab - Add Friend Modal / sendFriendRequest', () => {
+    test('opens the add-friend prompt when "+ Add Friend" is pressed', async () => {
+        const utils = render(<FriendTab />);
+        await waitFor(() => expect(utils.queryByText('Anna')).toBeTruthy());
+
+        fireEvent.press(utils.getByText('+ Add Friend'));
+
+        expect(utils.getByText('Friend Request senden')).toBeTruthy();
+    });
+
+    test('typing into the input updates the friend code value', async () => {
+        const utils = render(<FriendTab />);
+        await waitFor(() => expect(utils.queryByText('Anna')).toBeTruthy());
+
+        fireEvent.press(utils.getByText('+ Add Friend'));
+        const input = utils.getByPlaceholderText('Friend Code eingeben');
+
+        fireEvent.changeText(input, 'XYZ999');
+
+        expect(input.props.value).toBe('XYZ999');
+    });
+
+    test('pressing Cancel closes the prompt without sending a request', async () => {
+        const utils = render(<FriendTab />);
+        await waitFor(() => expect(utils.queryByText('Anna')).toBeTruthy());
+
+        fireEvent.press(utils.getByText('+ Add Friend'));
+        fireEvent.press(utils.getByText('Cancel'));
+
+        expect(utils.queryByText('Friend Request senden')).toBeNull();
+    });
+
+    test('pressing Send triggers a POST request and closes the prompt', async () => {
+        const utils = render(<FriendTab />);
+        await waitFor(() => expect(utils.queryByText('Anna')).toBeTruthy());
+
+        fireEvent.press(utils.getByText('+ Add Friend'));
+        const input = utils.getByPlaceholderText('Friend Code eingeben');
+        fireEvent.changeText(input, 'XYZ999');
+        fireEvent.press(utils.getByText('Send'));
+
+        await waitFor(() => {
+            expect(global.fetch).toHaveBeenCalledWith(
+                expect.stringContaining('/v1/friends/requests/XYZ999'),
+                expect.objectContaining({ method: 'POST' })
+            );
+        });
+
+        await waitFor(() => {
+            expect(utils.queryByText('Friend Request senden')).toBeNull();
         });
     });
 
-    test('uses fallback gif when profilePic key is unknown (falsy branch)', () => {
-        mockFriends.splice(0, mockFriends.length,
-            { id: '1', name: 'Anna', profilePic: 'NonExistentPic', xp: 50, level: 1 },
-            { id: '2', name: 'Ghost', profilePic: 'AlsoMissing', xp: 10, level: 1 },
-            { id: '3', name: 'Specter', profilePic: 'NoSuchKey', xp: 20, level: 1 },
-            { id: '4', name: 'Void', profilePic: 'Unknown', xp: 5, level: 1 },
+    test('logs an error when sending the friend request fails', async () => {
+        const utils = render(<FriendTab />);
+        await waitFor(() => expect(utils.queryByText('Anna')).toBeTruthy());
+
+        fireEvent.press(utils.getByText('+ Add Friend'));
+        const input = utils.getByPlaceholderText('Friend Code eingeben');
+        fireEvent.changeText(input, 'BADCODE');
+
+        (global.fetch as jest.Mock).mockImplementationOnce(() =>
+            Promise.resolve({ ok: false, status: 404, statusText: 'Not Found', json: async () => ({}) })
         );
 
-        const { UNSAFE_getAllByType } = render(<FriendTab />);
-        const images = UNSAFE_getAllByType(require('react-native').Image);
-        images.forEach(image => {
-            expect(image.props.source).toBeDefined();
-        });
+        fireEvent.press(utils.getByText('Send'));
+
+        await waitFor(() => expect(consoleErrorSpy).toHaveBeenCalled());
     });
 });

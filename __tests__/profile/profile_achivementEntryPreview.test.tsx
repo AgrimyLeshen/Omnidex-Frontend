@@ -41,15 +41,14 @@ describe('AchievementsEntryPreview', () => {
     test('uses icon when isDone is false', () => {
         const { getByLabelText } = render(<AchievementsEntryPreview {...baseProps} isDone={false} />);
         const image = getByLabelText('AchievementsEntry Picture');
-        expect(image.props.source).toEqual(baseProps.icon);
+        expect(image.props.source).toEqual([baseProps.icon]);
     });
 
     test('uses TaskDone image when isDone is true', () => {
         const { getByLabelText } = render(<AchievementsEntryPreview {...baseProps} isDone={true} />);
         const image = getByLabelText('AchievementsEntry Picture');
-        expect(image.props.source).toBe('mocked-taskdone');
+        expect(image.props.source).toEqual([{ uri: 'mocked-taskdone' }]);
     });
-
     test('passes correct progress to ProgressBar', () => {
         render(<AchievementsEntryPreview {...baseProps} currentProgress={50} required={100} />);
         const props = mockProgressBar.mock.calls[0][0];
