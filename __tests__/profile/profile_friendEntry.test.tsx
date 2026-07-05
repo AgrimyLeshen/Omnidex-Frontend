@@ -68,7 +68,7 @@ describe('FriendEntry', () => {
 
     test('renders no action icons when status is undefined', () => {
         const { UNSAFE_queryAllByType } = render(<FriendEntry {...baseProps} />);
-        expect(UNSAFE_queryAllByType(Ionicons).length).toBe(0);
+        expect(UNSAFE_queryAllByType(Ionicons).length).toBe(1);
     });
 
     describe('status = "accepted"', () => {

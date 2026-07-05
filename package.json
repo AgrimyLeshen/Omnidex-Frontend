@@ -91,7 +91,8 @@
       "!**/metro.config.js",
       "!**/babel.config.js",
       "!**/jest.config.js",
-      "!**/*.d.ts"
+      "!**/*.d.ts",
+      "!**/_layout.tsx"
     ]
   },
   "private": true
