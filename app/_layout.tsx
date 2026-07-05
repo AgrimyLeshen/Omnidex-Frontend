@@ -18,6 +18,7 @@ import { StatusBar } from 'expo-status-bar';
 import React, { useEffect } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { Header } from '@/components/header';
 import { Auth } from './(auth)/auth';
 import { AuthProvider, useAuth } from './(auth)/authContext';
 
@@ -51,18 +52,21 @@ function RootContent() {
             <Auth />
         ) : (
             <>
-              <Stack screenOptions={{ contentStyle: { backgroundColor: 'transparent' } }}>
-                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                <Stack.Screen
-                    name="category/[category]"
-                    options={{
-                      headerShown: false,
-                      animation: 'fade',
-                    }}
-                />
-                <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-              </Stack>
-
+              <Header></Header>
+              <SafeAreaProvider>
+                <Stack screenOptions={{ contentStyle: { backgroundColor: 'transparent' } }}>
+                  <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                  <Stack.Screen
+                      name="category/[category]"
+                      options={{
+                        headerShown: false,
+                        animation: 'fade',
+                      }}
+                  />
+                  <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+                </Stack>
+              </SafeAreaProvider>
+              
               <StatusBar style="auto" />
             </>
         )}
