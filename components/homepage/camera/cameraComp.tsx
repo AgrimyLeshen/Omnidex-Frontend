@@ -213,74 +213,24 @@ export function CameraComp({onReturn, setCardData}: CameraCompProps) {
 
             {loading && (
                 <View
-                    style={{
-                        position: "absolute",
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        justifyContent: "center",
-                        alignItems: "center",
-                        backgroundColor: "rgba(0,0,0,0.58)",
-                        paddingHorizontal: 28,
-                    }}
+                    style={styles.loadingViewbox}
                 >
-                    <Animated.View
-                        style={{
-                            width: "100%",
-                            maxWidth: 330,
-                            borderRadius: 28,
-                            paddingVertical: 28,
-                            paddingHorizontal: 22,
-                            alignItems: "center",
-                            backgroundColor: "rgba(255,255,255,0.94)",
-                            shadowColor: "#000",
-                            shadowOffset: {
-                                width: 0,
-                                height: 10,
-                            },
-                            shadowOpacity: 0.24,
-                            shadowRadius: 18,
-                            elevation: 10,
-                            transform: [{scale: popupScale}],
-                        }}
-                    >
+                    <Animated.View style={[styles.animatedViewbox, { transform: [{ scale: popupScale }] }]}>
                         <View
-                            style={{
-                                width: 70,
-                                height: 70,
-                                borderRadius: 35,
-                                justifyContent: "center",
-                                alignItems: "center",
-                                marginBottom: 18,
-                                backgroundColor: "#91cacf",
-                            }}
+                            style={styles.activeIndicatorBox}
                         >
                             <ActivityIndicator size="large" color="#ffffff" />
                         </View>
 
                         <Animated.View style={{opacity: messageOpacity}}>
                             <ThemedText
-                                style={{
-                                    textAlign: "center",
-                                    fontSize: 18,
-                                    fontWeight: "800",
-                                    color: "#24343d",
-                                    marginBottom: 8,
-                                }}
+                                style={styles.loadingMessagebox}
                             >
                                 {loadingMessages[loadingMessageIndex]}
                             </ThemedText>
                         </Animated.View>
 
-                        <ThemedText
-                            style={{
-                                textAlign: "center",
-                                fontSize: 13,
-                                color: "#667780",
-                                lineHeight: 19,
-                            }}
-                        >
+                        <ThemedText style={styles.waitingTextbox}>
                             Dein Bild wird verarbeitet. Du kannst gerne in deine Collection schauen oder die App minimieren!
                         </ThemedText>
                     </Animated.View>
@@ -305,5 +255,55 @@ const styles = StyleSheet.create({
             justifyContent: "center",
             alignItems: "center",
             borderRadius: 30,
+        },
+        activeIndicatorBox: {
+            width: 70,
+            height: 70,
+            borderRadius: 35,
+            justifyContent: "center",
+            alignItems: "center",
+            marginBottom: 18,
+            backgroundColor: "#91cacf",
+        },
+        animatedViewbox: {
+            width: "100%",
+            maxWidth: 330,
+            borderRadius: 28,
+            paddingVertical: 28,
+            paddingHorizontal: 22,
+            alignItems: "center",
+            backgroundColor: "rgba(255,255,255,0.94)",
+            shadowColor: "#000",
+            shadowOffset: {
+                width: 0,
+                height: 10,
+            },
+            shadowOpacity: 0.24,
+            shadowRadius: 18,
+            elevation: 10,
+        },
+        loadingViewbox: {
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            justifyContent: "center",
+            alignItems: "center",
+            backgroundColor: "rgba(0,0,0,0.58)",
+            paddingHorizontal: 28,
+        },
+        loadingMessagebox: {
+            textAlign: "center",
+            fontSize: 18,
+            fontWeight: "800",
+            color: "#24343d",
+            marginBottom: 8,
+        },
+        waitingTextbox: {
+            textAlign: "center",
+            fontSize: 13,
+            color: "#667780",
+            lineHeight: 19,
         }
 });
