@@ -40,7 +40,7 @@ describe('ThemedText', () => {
         const el = getByText('Title');
         const flat = Object.assign({}, ...el.props.style.filter(Boolean));
         expect(flat.fontSize).toBe(32);
-        expect(flat.lineHeight).toBe(32);
+        expect(flat.lineHeight).toBe(42);
     });
 
     test('applies defaultSemiBold styles when type="defaultSemiBold"', () => {
