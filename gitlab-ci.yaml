@@ -11,12 +11,10 @@ test:
   before_script:
     - node --version
     - npm --version
-    - npm install
+    - npm install --legacy-peer-deps
   script:
-    - npm test:ci
-  
+    - npx jest --coverage --watchAll=false
   coverage: '/All files.*\s+(\d+\.\d+)%/'
-  
   artifacts:
     when: always
     paths:
