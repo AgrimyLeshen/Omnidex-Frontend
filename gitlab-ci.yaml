@@ -1,0 +1,23 @@
+stages:
+  - test
+
+default:
+  image: node:22
+  tags:
+    - agile
+
+test:
+  stage: test
+  before_script:
+    - node --version
+    - npm --version
+    - npm install
+  script:
+    - npm test:ci
+  
+  coverage: '/All files.*\s+(\d+\.\d+)%/'
+  
+  artifacts:
+    when: always
+    paths:
+      - coverage/
