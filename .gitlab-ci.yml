@@ -23,12 +23,12 @@ test:feature_to_dev:
   extends: .base_test
   stage: test
   rules:
-    - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "development"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "development"'
   allow_failure: true
 
 test:dev_to_main:
   extends: .base_test
   stage: test
   rules:
-    - if: '$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "development" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "development" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
   allow_failure: false
