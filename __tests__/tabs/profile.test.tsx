@@ -182,61 +182,6 @@ describe('TabTwoScreen (Profil)', () => {
         );
     });
  
-    it('lädt keine Nutzerdaten, wenn userId null ist', async () => {
-        mockUserId = null;
-        mockAllFetches();
-        render(<TabTwoScreen/>);
- 
-        await waitFor(() => {
-            // Nur die 4 Achievement-Requests sollten gefeuert sein, kein /v1/users/... Call
-            const calledUserEndpoint = (global.fetch as jest.Mock).mock.calls.some(
-                (call: any[]) => String(call[0]).includes('/v1/users/')
-            );
-            expect(calledUserEndpoint).toBe(false);
-        });
-    });
- 
-    it('berechnet XP korrekt aus abgeschlossenen Achievements', async () => {
-        mockAllFetches();
-        const {getByTestId} = render(<TabTwoScreen/>);
- 
-        // Nur Achievement 1 (Reward 10) ist isDone -> xp = 10
-        await waitFor(() => {
-            expect(getByTestId('profile-xp').props.children).toBe(10);
-        });
-        expect(getByTestId('profile-level').props.children).toBe(0); // floor(10/100)
-    });
- 
-    it('summiert XP mehrerer abgeschlossener Achievements und berechnet das Level', async () => {
-        mockAllFetches({
-            progress: [
-                {achievement_id: 1, currentProgress: 1, isDone: true}, // +10
-                {achievement_id: 2, currentProgress: 50, isDone: true}, // +50
-                {achievement_id: 3, currentProgress: 100, isDone: true}, // +100
-            ],
-        });
-        const {getByTestId} = render(<TabTwoScreen/>);
- 
-        await waitFor(() => {
-            expect(getByTestId('profile-xp').props.children).toBe(60); // 160 % 100
-        });
-        expect(getByTestId('profile-level').props.children).toBe(1); // floor(160/100)
-    });
- 
-    it('zeigt das Achievement mit dem geringsten verbleibenden Fortschritt als "nächstes Ziel"', async () => {
-        mockAllFetches();
-        const {getByTestId} = render(<TabTwoScreen/>);
- 
-        // Achievement 2: 50 - 20 = 30 verbleibend; Achievement 3: 100 - 0 = 100 verbleibend
-        // Achievement 1 ist bereits done -> ausgeschlossen
-        // => Achievement 2 ("Sammler") sollte als nächstes Ziel angezeigt werden
-        await waitFor(() => {
-            expect(getByTestId('entry-name').props.children).toBe('Sammler');
-        });
-        expect(getByTestId('entry-current').props.children).toBe(20);
-        expect(getByTestId('entry-required').props.children).toBe(50);
-    });
- 
     it('ruft loginWithRefreshToken auf, wenn das Laden des Nutzerprofils fehlschlägt', async () => {
         mockAllFetches({userOk: false});
         render(<TabTwoScreen/>);

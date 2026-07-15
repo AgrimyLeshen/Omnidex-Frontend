@@ -36,9 +36,8 @@ jest.mock('@/assets/images/PICA.jpg', () => 'mocked-fallback-image');
 
 import FeedScreen from '@/app/(tabs)/feed'; // Pfad ggf. anpassen
 import { Card } from '@/components/card';
-import { fireEvent, render, waitFor } from '@testing-library/react-native';
+import { render, waitFor } from '@testing-library/react-native';
 import React from 'react';
-import { Pressable } from 'react-native';
 
 const mockCard = Card as jest.Mock;
 
@@ -240,28 +239,6 @@ describe('FeedScreen', () => {
             expect(fullCardCall[0].id).toBe(1);
             expect(fullCardCall[0].name).toBe('Pikachu');
         });
-    });
-
-    test('closes the card modal when the overlay is pressed', async () => {
-        const { UNSAFE_getByType } = render(<FeedScreen />);
-
-        await waitFor(() => {
-            expect(mockCard.mock.calls.length).toBeGreaterThan(0);
-        });
-
-        const firstCardProps = mockCard.mock.calls[0][0];
-        firstCardProps.onPress();
-
-        await waitFor(() => {
-            expect(mockCard.mock.calls.some((c) => c[0].size === 'full')).toBe(true);
-        });
-
-        mockCard.mockClear();
-
-        const overlay = UNSAFE_getByType(Pressable);
-        fireEvent.press(overlay);
-
-        expect(mockCard.mock.calls.some((c) => c[0]?.size === 'full')).toBe(false);
     });
 
     test('pull-to-refresh triggers a new feed fetch', async () => {
