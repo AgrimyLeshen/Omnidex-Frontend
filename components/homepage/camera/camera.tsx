@@ -14,17 +14,17 @@ export function Camera({ cameraRef, facing, onReturn, onTakePicture, onSwitchCam
 
     return (
         <View style={styles.card}>
-            <CameraView ref={cameraRef} style={styles.camera} facing={facing}/>
+            <CameraView testID="camera-view" ref={cameraRef} style={styles.camera} facing={facing}/>
             <View style={styles.bottomBar}>
-                <TouchableOpacity style={styles.sideButton} onPress={onReturn}>
+                <TouchableOpacity testID="return-button" style={styles.sideButton} onPress={onReturn}>
                     <Ionicons name="close" size={32} color="#333" />
                 </TouchableOpacity>
 
-                <TouchableOpacity style={styles.shutterButton} onPress={onTakePicture}>
+                <TouchableOpacity testID="take-picture-button" style={styles.shutterButton} onPress={onTakePicture}>
                     <View style={styles.shutterInner} />
                 </TouchableOpacity>
 
-                <TouchableOpacity style={styles.sideButton} onPress={onSwitchCamera}>
+                <TouchableOpacity testID="switch-camera-button" style={styles.sideButton} onPress={onSwitchCamera}>
                     <Ionicons name="camera-reverse-outline" size={32} color="#333" />
                 </TouchableOpacity>
             </View>

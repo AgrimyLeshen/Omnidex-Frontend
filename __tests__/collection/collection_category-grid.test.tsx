@@ -3,6 +3,14 @@ import { CATEGORIES } from "@/constants/categories";
 import { render } from "@testing-library/react-native";
 import React from "react";
 
+jest.mock("@react-navigation/native", () => ({
+    useNavigation: () => ({
+        getParent: () => ({
+            navigate: jest.fn(),
+        }),
+    }),
+}));
+
 describe("CategoryGrid", () => {
 
     test("renders without crashing", () => {
