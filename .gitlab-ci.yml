@@ -1,0 +1,36 @@
+stages:
+  - test
+
+default:
+  image: node:22
+  tags:
+    - agile
+
+.base_test:
+  before_script:
+    - node --version
+    - npm --version
+    - npm install --legacy-peer-deps
+  script:
+    - npx jest --coverage --watchAll=false
+  coverage: '/All files.*\s+(\d+\.\d+)%/'
+  artifacts:
+    when: always
+    paths:
+      - coverage/
+
+test:feature_to_dev:
+  extends: .base_test
+  stage: test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "Development"'
+  allow_failure: true
+
+test:dev_to_main:
+  extends: .base_test
+  stage: test
+  script:
+    - npx jest --coverage --watchAll=false --coverageThreshold='{"global":{"lines":80,"functions":80,"branches":80,"statements":80}}'
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "Development" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+  allow_failure: false

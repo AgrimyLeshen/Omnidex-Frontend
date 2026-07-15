@@ -1,16 +1,88 @@
-import { Achievements } from "@/app/types/achievement";
+import { Achievements } from "../../lib/types/achievement";
 import { achievementsData } from "@/constants/dummyDataAchievements";
 import { Fonts } from "@/constants/fonts";
-import { ArrowRight } from "lucide-react-native";
-import { useState } from "react";
+import { ArrowRight, X } from "lucide-react-native";
+import {useCallback, useEffect, useState} from "react";
 import { Modal, ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ThemedText } from "../themed-text";
 import AchievementsEntry from "./achievements-entry";
 import AchievementsEntryPreview from "./achievements-entry-preview";
+import {useAuth} from "@/app/(auth)/authContext";
+import {useFocusEffect} from "expo-router";
 
 function AchievementsTab() {
     const [modalVisible, setModalVisible] = useState(false);
+    const {userId, accessToken, loginWithRefreshToken} = useAuth();
+    const backendBase = process.env.EXPO_PUBLIC_BACKEND_URL;
+    const [achievements, setAchievements] = useState<Achievements[]>([]);
+    useFocusEffect(
+        useCallback(() => {
+        const assembleAchievements = async () => {
+            let achievements = []
+            let progress = []
+
+            try {
+                const response = await fetch(`${backendBase}/v1/achievements`, {
+                    method: "GET",
+                    headers: {
+                        Authorization: `Bearer ${accessToken}`,
+                        "Content-Type": "application/json",
+                    },
+                });
+
+                if (!response.ok) {
+                    await loginWithRefreshToken();
+                    throw new Error("Failed to fetch achievements");
+                }
+
+                const data = await response.json();
+                achievements = data
+
+            } catch (error) {
+                console.error("Error fetching achievements:", error);
+            }
+
+            try {
+                const response = await fetch(`${backendBase}/v1/achievements/progress`, {
+                    method: "GET",
+                    headers: {
+                        Authorization: `Bearer ${accessToken}`,
+                        "Content-Type": "application/json",
+                    },
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch achievements");
+                    loginWithRefreshToken();
+                }
+
+                const data = await response.json();
+                progress = data
+                console.log("Progress:", progress);
+
+            } catch (error) {
+                console.error("Error fetching achievements:", error);
+            }
+
+            const merged: Achievements[] = achievements.map((a: { id: any; name: any; required: any; icon: any; achievementReward: any; }) => {
+                const p = progress.find((x: { achievement_id: any; }) => x.achievement_id === a.id);
+
+                return {
+                    name: a.name,
+                    required: a.required,
+                    icon: a.icon,
+                    achievementReward: a.achievementReward,
+                    currentProgress: p?.currentProgress ?? 0,
+                    isDone: p?.isDone ?? false,
+                };
+            });
+            setAchievements(merged);
+        }
+
+        assembleAchievements();
+    }, []));
+
     return(
         <View style={styles.wrapper}>
             <View style={styles.previewSection}>
@@ -20,17 +92,15 @@ function AchievementsTab() {
                     horizontal
                     showsHorizontalScrollIndicator={false}
                     style={styles.previewRow}
-                    contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
+                    contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', paddingHorizontal: 10, }}
                     
                 >
                     <View style={styles.rowContent}>
-                        <View style={styles.avatarRow}>
-                            {achievementsData.slice(0, 4).map((achievement: Achievements, id: number) => (
+                        <View style={styles.achievementRow}>
+                            {achievements.slice(0, 4).map((achievement: Achievements, id: number) => (
                                 <AchievementsEntryPreview 
-                                    xpForAchievement={achievement.xpForAchievement} 
-                                    xp={achievement.xp} 
-                                    icon={achievement.icon} 
-                                    isDone={achievement.isDone}
+                                    key={id}
+                                    {...achievement}
                                 />
                             ))}
                         </View>     
@@ -52,21 +122,16 @@ function AchievementsTab() {
                             <View style={styles.header}>
                                 <ThemedText style={styles.title}>Achievements</ThemedText>
 
-                                <TouchableOpacity onPress={() => setModalVisible(false)}>
-                                    <ThemedText style={styles.closeButton}>✕</ThemedText>
+                                <TouchableOpacity onPress={() => setModalVisible(false)} testID="close-button">
+                                    <ThemedText style={styles.closeButton}> <X /> </ThemedText>
                                 </TouchableOpacity>
                             </View>
 
                             <ScrollView>
-                                {achievementsData.map((achievement: Achievements, id: number) => (
+                                {achievements.map((achievement: Achievements, id: number) => (
                                     <AchievementsEntry
                                         key={id}
-                                        name={achievement.name}
-                                        isDone={achievement.isDone}
-                                        icon={achievement.icon}
-                                        xp={achievement.xp}
-                                        xpForAchievement={achievement.xpForAchievement}
-                                        xpForAchievementDone={achievement.xpForAchievementDone}
+                                        {...achievement}
                                     />
                                 ))}
                             </ScrollView>
@@ -82,12 +147,11 @@ const styles = StyleSheet.create({
     wrapper: {
         alignItems: 'center',
         justifyContent: 'center',
-        height:'auto',
     },
 
     previewSection: {
-        width: "90%",
-        padding: 10,
+        width: "100%",
+        marginBottom: 10,
         borderRadius: 16,
         backgroundColor: "#fff",
         display:'flex',
@@ -109,16 +173,6 @@ const styles = StyleSheet.create({
 
     previewRow: {
         width: "100%",
-    },
-
-    previewRowContent: {      
-        justifyContent: 'center',
-        alignItems: 'center',
-     },
-
-    friendItem: {
-        alignItems: "center",
-        marginRight: 2,
     },
 
     overlay: {
@@ -158,32 +212,17 @@ const styles = StyleSheet.create({
         width: '100%'
     },
 
-    avatarRow: {
+    achievementRow: {
         flexDirection: "row",
         alignItems:'center',
         justifyContent:'center',
-        gap: 18, 
+        gap: 6, 
         width: '100%' 
     },
 
     rowContainerStyle: {
         alignItems:'center',
         justifyContent:'center'
-    },
-
-    avatar: {
-        width: 60,
-        height: 60,
-        borderRadius: 40,
-        borderWidth: 2,
-        backgroundColor: "#E5E7EB",
-    },
-
-    friendName: {
-        fontSize: 11,
-        color: "#111",
-        width: 52,          
-        textAlign: "center",
     },
 
     seeAllText: {
@@ -197,8 +236,6 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         marginTop: 10, 
     }
-
-
 });
 
 export default AchievementsTab;
