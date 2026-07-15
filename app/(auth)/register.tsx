@@ -107,12 +107,12 @@ export function Register({toLogin}: LoginProps) {
                     </ThemedText>
                 )}
             </View>
-            <TouchableOpacity onPress={handleRegister} style={styles.commitButton}>
+            <TouchableOpacity testID="register-button" onPress={handleRegister} style={styles.commitButton}>
                 <ThemedText>Registrieren</ThemedText>
             </TouchableOpacity>
             <View style={styles.switchArea}>
                 <ThemedText>Du hast schon einen Account?</ThemedText>
-                <TouchableOpacity onPress={toLogin} style={styles.switchButton}>
+                <TouchableOpacity testID="login-button" onPress={toLogin} style={styles.switchButton}>
                     <ThemedText type="link">Logge dich hier ein!</ThemedText>
                 </TouchableOpacity>
             </View>
