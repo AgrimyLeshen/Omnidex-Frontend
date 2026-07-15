@@ -20,11 +20,11 @@ export function CameraCardPrev({toCollection, onReturn, cardType}: CameraCardPre
             <Card {...cardType} />
 
             <View style={styles.buttonRow}>
-                <TouchableOpacity style={styles.button} onPress={toCollection}>
+                <TouchableOpacity testID="to-collection-button" style={styles.button} onPress={toCollection}>
                     <ThemedText>Zur Collection</ThemedText>
                 </TouchableOpacity>
 
-                <TouchableOpacity style={styles.exitButton} onPress={onReturn}>
+                <TouchableOpacity testID="return-button" style={styles.exitButton} onPress={onReturn}>
                     <Ionicons name="close" size={32} color="#333" />
                 </TouchableOpacity>
             </View>

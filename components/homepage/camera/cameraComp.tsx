@@ -84,6 +84,7 @@ export function CameraComp({onReturn, setCardData}: CameraCompProps) {
         return (
             <View style={styles.componentContainer}>
                 <TouchableOpacity
+                    testID="camera-permission-button"
                     style={styles.permissionButton}
                     onPress={requestPermission}
                 >
@@ -99,8 +100,6 @@ export function CameraComp({onReturn, setCardData}: CameraCompProps) {
         const photo = await cameraRef.current.takePictureAsync();
 
         setPhotoUri(photo.uri);
-
-        console.log(photo);
     };
 
     const retakePicture = () => {
@@ -108,7 +107,6 @@ export function CameraComp({onReturn, setCardData}: CameraCompProps) {
     };
 
     const confirmPicture = async () => {
-        console.log('Foto bestätigt:', photoUri);
         if (!photoUri) return;
 
         setLoading(true);
@@ -140,8 +138,6 @@ export function CameraComp({onReturn, setCardData}: CameraCompProps) {
             }
         );
 
-        console.log(manipulated.base64?.slice(0, 100));
-
         try {
             const response = await fetch(`${backendBase}/v1/scans`, {
                 method: "POST",
@@ -168,8 +164,6 @@ export function CameraComp({onReturn, setCardData}: CameraCompProps) {
                 description: res.card_summary,
                 img: res.image_reference,
             };
-
-            console.log(newCard);
 
             setCard(newCard);
             setCardData(newCard);
@@ -213,6 +207,7 @@ export function CameraComp({onReturn, setCardData}: CameraCompProps) {
 
             {loading && (
                 <View
+                    testID="loading-overlay"
                     style={{
                         position: "absolute",
                         top: 0,

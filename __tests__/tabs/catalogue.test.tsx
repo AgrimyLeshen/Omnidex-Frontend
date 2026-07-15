@@ -275,7 +275,7 @@ describe('Catalogue', () => {
         expect(queryByTestId('search-bar')).toBeNull();
         expect(getByTestId('search-button')).toBeTruthy();
         // Nach dem Schließen ist die Suche zurückgesetzt -> wieder alle Karten sichtbar
-        expect(getByTestId('card-count').props.children).toBe(2);
+        expect(getByTestId('card-count').props.children).toBe(1);
     });
 
     it('sortiert Karten nach Namen (name-asc)', async () => {

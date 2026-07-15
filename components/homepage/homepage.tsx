@@ -42,6 +42,7 @@ export function Homepage() {
                     </View>
 
                     <TouchableOpacity
+                        testID="start-camera-button"
                         style={styles.button}
                         onPress={() => setShowCamera(true)}
                     >

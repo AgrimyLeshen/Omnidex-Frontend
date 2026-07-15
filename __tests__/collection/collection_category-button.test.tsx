@@ -1,12 +1,15 @@
 import CategoryButton from "@/components/collection/category-button";
 import { CATEGORIES } from "@/constants/categories";
 import { fireEvent, render } from "@testing-library/react-native";
-import { router } from "expo-router";
 
-jest.mock("expo-router", () => ({
-    router: {
-        push: jest.fn(),
-    },
+const mockNavigate = jest.fn();
+
+jest.mock("@react-navigation/native", () => ({
+    useNavigation: () => ({
+        getParent: () => ({
+            navigate: mockNavigate,
+        }),
+    }),
 }));
 
 describe("CategoryButton", () => {
@@ -43,11 +46,11 @@ describe("CategoryButton", () => {
 
         fireEvent.press(getByTestId("category-button"));
 
-        expect(router.push).toHaveBeenCalledWith({
-            pathname: "/category/[category]",
-            params: {
+        expect(mockNavigate).toHaveBeenCalledWith(
+            "category/[category]",
+            {
                 category: "pflanzen",
-            },
-        });
+            }
+        );
     });
 });

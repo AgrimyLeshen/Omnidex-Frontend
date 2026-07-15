@@ -59,7 +59,7 @@ export function Login({toRegister}: LoginProps) {
                 <ThemedText type='title'>Login</ThemedText>
             </View>
 
-            <TouchableOpacity onPress={googleLogin} style={styles.googleButton}>
+            <TouchableOpacity testID="google-login-button" onPress={googleLogin} style={styles.googleButton}>
                 <Google width={24} height={24}></Google>
                 <ThemedText type='googleText'>Continue with Google</ThemedText>
             </TouchableOpacity>
@@ -93,12 +93,12 @@ export function Login({toRegister}: LoginProps) {
                     </ThemedText>
                 )}
             </View>
-            <TouchableOpacity onPress={handleLogin} style={styles.commitButton}>
+            <TouchableOpacity testID="login-button" onPress={handleLogin} style={styles.commitButton}>
                 <ThemedText>Login</ThemedText>
             </TouchableOpacity>
             <View style={styles.switchArea}>
                 <ThemedText>Noch keinen Account?</ThemedText>
-                <TouchableOpacity onPress={toRegister} style={styles.switchButton}>
+                <TouchableOpacity testID="register-button" onPress={toRegister} style={styles.switchButton}>
                     <ThemedText type="link">Registrier dich einfach!</ThemedText>
                 </TouchableOpacity>
             </View>

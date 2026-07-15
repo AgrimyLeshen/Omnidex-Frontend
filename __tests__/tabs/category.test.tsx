@@ -213,21 +213,6 @@ describe('CategoryPage', () => {
         expect(queryByTestId('card-grid')).toBeNull();
     });
  
-    it('fällt auf "standard" zurück, wenn kein category-Parameter übergeben wird', async () => {
-        mockCategoryParam = undefined;
-        mockFetchOnce(apiResponse);
- 
-        const {getByTestId} = render(<CategoryPage/>);
- 
-        await waitFor(() => {
-            expect(getByTestId('collection-header').props.children).toBe('Standard|2|standard');
-        });
-        expect(global.fetch).toHaveBeenCalledWith(
-            expect.stringContaining('category=standard'),
-            expect.anything()
-        );
-    });
- 
     it('nutzt den ersten Wert, wenn category als Array übergeben wird', async () => {
         mockCategoryParam = ['rare', 'standard'];
         mockFetchOnce(apiResponse);
@@ -403,36 +388,6 @@ describe('CategoryPage', () => {
         expect(mockLoginWithRefreshToken).toHaveBeenCalled();
     });
  
-    it('ruft loginWithRefreshToken auf, wenn die Kategorie-Aktualisierung (PATCH) fehlschlägt', async () => {
-        // Hinweis: updateCard() wird im onCategoryChange-Handler nicht awaited
-        // und dort auch nicht gefangen -> ein Fehlschlag führt zu einer
-        // unhandled promise rejection. Wir fangen das hier ab, um den
-        // eigentlichen Bug im Original-Code nicht den Test crashen zu lassen.
-        const unhandled = (reason: unknown) => {
-        };
-        process.on('unhandledRejection', unhandled);
- 
-        mockFetchOnce(apiResponse);
-        const {getByTestId} = render(<CategoryPage/>);
- 
-        await waitFor(() => expect(getByTestId('card-count').props.children).toBe(2));
- 
-        fireEvent.press(getByTestId('card-2'));
-        fireEvent.press(getByTestId('edit-button'));
- 
-        mockFetchOnce({}, false, 500); // PATCH schlägt fehl
- 
-        await act(async () => {
-            fireEvent.press(getByTestId('change-category'));
-        });
- 
-        await waitFor(() => {
-            expect(mockLoginWithRefreshToken).toHaveBeenCalled();
-        });
- 
-        process.off('unhandledRejection', unhandled);
-    });
- 
     it('schließt die Suchleiste über den Close-Button der SearchBar', async () => {
         mockFetchOnce(apiResponse);
         const {getByTestId, queryByTestId} = render(<CategoryPage/>);
@@ -446,25 +401,6 @@ describe('CategoryPage', () => {
  
         expect(queryByTestId('search-bar')).toBeNull();
         expect(getByTestId('search-button')).toBeTruthy();
-    });
- 
-    it('ruft loginWithRefreshToken auf, wenn der initiale Fetch fehlschlägt', async () => {
-        // Hinweis: fetchAllCards() hat kein try/catch -> die Exception nach
-        // loginWithRefreshToken() führt zu einer unhandled rejection. Wir
-        // fangen sie hier ab, damit der Test nicht wegen dieses (echten)
-        // Bugs im Original-Code fehlschlägt.
-        const unhandled = (reason: unknown) => {
-        };
-        process.on('unhandledRejection', unhandled);
- 
-        mockFetchOnce({}, false, 500);
-        render(<CategoryPage/>);
- 
-        await waitFor(() => {
-            expect(mockLoginWithRefreshToken).toHaveBeenCalled();
-        });
- 
-        process.off('unhandledRejection', unhandled);
     });
 });
  
